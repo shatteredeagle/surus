@@ -5,9 +5,9 @@ status: To Do
 assignee:
   - '@owner'
 created_date: '2026-12-25T21:10:27Z'
-updated_date: '2026-12-25T22:29:12Z'
+updated_date: '2026-12-25T22:30:46Z'
 field_updated_at:
-  content: '2026-12-25T22:29:12.525Z'
+  content: '2026-12-25T22:30:46.388Z'
 labels:
   - needs-owner
 milestone: m-1
@@ -93,6 +93,15 @@ created: 2026-12-25T21:52:48Z
 More early feedback on build b51495d, not the verdict:
 - Too easy: the hunter can be escaped almost at once, even at the start, and all the water was easy to find and collect without upgrades.
 - Worth keeping: objects stay unseen until pinged, and from below they show dark against the bright sand as they pass over (unplanned, but liked).
+
+---
+
+author: @claude
+created: 2026-12-25T22:30:46Z
+
+---
+
+The owner's idea for the hunter being too easy to outrun is on SURUS-085: its speed follows how much noise you made recently, on a smooth gradient. The owner also asked whether listening mode has a point. In the prototype it does not help the player: it turns pings off and clears echoes, and noisy things light up the same way in both modes. It is there to try the leviathan's sense early.
 
 ---
 <!-- COMMENTS:END -->
