@@ -1,0 +1,116 @@
+extends SceneTree
+## Plays the hoarder phase for ten game minutes with a scripted player, faster than real time.
+## It fails if the player cannot find water, buy upgrades and get chased, or if objects or
+## memory keep growing. Usage: tools/soak.sh [game minutes]
+
+const SCENE := "res://src/hoarder/hoarder_phase.tscn"
+const FPS := 60
+
+var _phase: HoarderPhase
+var _minutes := 10
+var _frame := 0
+var _target: WaterPocket
+var _chases := 0
+var _was_chasing := false
+var _pockets := 0
+var _bought := 0
+var _objects_early := 0
+var _memory_early := 0.0
+var _stuck_frames := 0
+var _last_place := Vector3.ZERO
+var _detour := 0
+
+
+func _initialize() -> void:
+	var args := OS.get_cmdline_user_args()
+	if args.size() > 0:
+		_minutes = maxi(args[0].to_int(), 3)
+	_phase = (load(SCENE) as PackedScene).instantiate() as HoarderPhase
+	_phase.player_controlled = false
+	root.add_child(_phase)
+
+
+func _physics_process(_delta: float) -> bool:
+	_frame += 1
+	if _frame < 5:
+		return false
+	_steer()
+	if _frame % (FPS * 3) == 0:
+		_phase.ping()
+	if _frame % (FPS * 5) == 0:
+		_shop()
+	if _frame % (FPS * 45) == 0:
+		_phase.toggle_listening()
+		_phase.toggle_listening()
+	var chasing := _phase.hunter.brain.state == HunterBrain.State.INVESTIGATE
+	if chasing and not _was_chasing:
+		_chases += 1
+	_was_chasing = chasing
+	if _frame == FPS * 120:
+		_objects_early = int(Performance.get_monitor(Performance.OBJECT_COUNT))
+		_memory_early = Performance.get_monitor(Performance.MEMORY_STATIC)
+	if _frame >= FPS * 60 * _minutes:
+		_report()
+		return true
+	return false
+
+
+## Swims to the nearest pocket it could plausibly know about, and sidesteps when stuck.
+func _steer() -> void:
+	var hoarder := _phase.hoarder
+	if not is_instance_valid(_target) or _target.is_queued_for_deletion():
+		_pockets += 1 if _frame > 10 else 0
+		_target = _nearest()
+	if hoarder.global_position.distance_to(_last_place) < 0.02:
+		_stuck_frames += 1
+	_last_place = hoarder.global_position
+	var gap := _target.global_position - hoarder.global_position
+	if _stuck_frames > 40 and gap.length() > 3.0:
+		_stuck_frames = 0
+		_detour = FPS * 2
+	_detour -= 1
+	var way := gap
+	if _detour > 0:
+		way = gap.cross(Vector3.UP) + Vector3.UP * 12.0
+	hoarder.controls.aim(way)
+	hoarder.controls.thrust = 1.0 if gap.length() > 1.5 or _detour > 0 else 0.0
+
+
+func _nearest() -> WaterPocket:
+	var best: WaterPocket = _phase.water.pockets()[0]
+	for pocket: WaterPocket in _phase.water.pockets():
+		var place := _phase.hoarder.global_position
+		if (
+			pocket.global_position.distance_to(place) < best.global_position.distance_to(place)
+			and not pocket.is_queued_for_deletion()
+		):
+			best = pocket
+	return best
+
+
+func _shop() -> void:
+	for index: int in _phase.shop.defs.size():
+		if _phase.shop.can_buy(_phase.shop.defs[index]) and _phase.buy_upgrade(index):
+			_bought += 1
+
+
+func _report() -> void:
+	var objects := int(Performance.get_monitor(Performance.OBJECT_COUNT))
+	var memory := Performance.get_monitor(Performance.MEMORY_STATIC)
+	print(
+		(
+			"Soak: %d min, %d pockets, %d upgrades, %d chases, %d catches"
+			% [_minutes, _pockets, _bought, _chases, _phase.times_caught]
+		)
+	)
+	print(
+		(
+			"Objects %d -> %d, memory %.1f -> %.1f MB"
+			% [_objects_early, objects, _memory_early / 1e6, memory / 1e6]
+		)
+	)
+	var steady := objects < _objects_early * 1.05 and memory < _memory_early * 1.05
+	var played := _pockets > 0 and _bought > 0 and _chases > 0
+	if not steady or not played:
+		printerr("SOAK FAILED")
+	quit(0 if steady and played else 1)

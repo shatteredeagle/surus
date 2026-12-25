@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="HoarderTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/rules/hoarder_tuning.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+burrow_speed = 9.0
+response = 2.2
+coast = 0.9
+grip = 2.6
+turn_rate = 170.0
+pitch_limit = 75.0
+mouse_sensitivity = 0.12
+stick_turn_rate = 150.0
+stick_curve = 1.6
+invert_pitch = false
+camera_distance = 7.0
+camera_height = 2.6
+camera_follow = 7.0
+bank_degrees = 14.0
+hearing_range = 30.0
+echo_fade = 4.0
+ping_speed = 38.0
+ping_cooldown = 0.7
+ping_loudness = 1.0
+ambient_brightness = 0.02
+pocket_count = 12
+pocket_water = 12.0
+drain_per_second = 5.0
+drain_reach = 14.0
+drain_loudness = 0.35

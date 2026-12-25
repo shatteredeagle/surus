@@ -1,0 +1,40 @@
+class_name InputHints
+extends RefCounted
+## Names the controls for the device in use. Godot numbers buttons by position, so the same
+## button has a different name on each maker's controller.
+
+enum Pad { XBOX, PLAYSTATION, NINTENDO }
+
+const KEYBOARD := (
+	"Mouse steer   W burrow   Space ping   L listen   " + "1 2 3 upgrade   Tab tuning   "
+)
+## Ping, listen, burrow and tuning, in that order.
+const PAD_NAMES: Dictionary[Pad, Array] = {
+	Pad.XBOX: ["A", "Y", "RT", "View"],
+	Pad.PLAYSTATION: ["Cross", "Triangle", "R2", "Create"],
+	Pad.NINTENDO: ["B", "X", "ZR", "Minus"],
+}
+
+
+static func keyboard(in_browser: bool) -> String:
+	# A browser only gives the game the mouse after a click, and Escape hands it back.
+	return KEYBOARD + ("Click to steer   Esc to stop" if in_browser else "Esc twice to quit")
+
+
+static func pad_from_name(joy_name: String) -> Pad:
+	var lower := joy_name.to_lower()
+	for word: String in ["dualsense", "dualshock", "playstation", "ps4", "ps5", "sony"]:
+		if lower.contains(word):
+			return Pad.PLAYSTATION
+	for word: String in ["nintendo", "switch", "joy-con", "joycon"]:
+		if lower.contains(word):
+			return Pad.NINTENDO
+	return Pad.XBOX
+
+
+static func controller(joy_name: String) -> String:
+	var names := PAD_NAMES[pad_from_name(joy_name)]
+	return (
+		"Stick steer   %s burrow   %s ping   %s listen   D-pad upgrade   %s tuning"
+		% [names[2], names[0], names[1], names[3]]
+	)

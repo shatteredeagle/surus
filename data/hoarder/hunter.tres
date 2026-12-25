@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="HunterTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/rules/hunter_tuning.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+wander_speed = 3.0
+investigate_speed = 7.5
+lunge_speed = 11.0
+touch_range = 5.0
+catch_range = 1.8
+search_radius = 6.0
+search_seconds = 6.0
+back_off_seconds = 6.0
+interest_half_life = 2.0
+patience_seconds = 14.0
+dig_interval = 0.9
+dig_reach = 26.0
+dig_loudness = 0.6
+water_lost = 0.5

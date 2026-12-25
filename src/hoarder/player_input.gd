@@ -1,0 +1,113 @@
+class_name PlayerInput
+extends Node
+## Turns keyboard, mouse and gamepad into controls for the hoarder.
+
+signal ping_pressed
+signal listen_pressed
+signal upgrade_pressed(index: int)
+signal tuning_pressed
+## Sent when the player picks up another device. The name is empty for keyboard and mouse.
+signal device_changed(pad_name: String)
+
+## A resting stick drifts a little, so only a real push counts as using the controller.
+const PICKED_UP := 0.5
+const NUDGE_REPEAT_SECONDS := 0.12
+
+var _hoarder: Hoarder
+var _tuning: HoarderTuning
+var _panel: TuningPanel
+var _using_pad := false
+var _until_nudge := 0.0
+
+
+func setup(hoarder: Hoarder, tuning: HoarderTuning, panel: TuningPanel) -> void:
+	_hoarder = hoarder
+	_tuning = tuning
+	_panel = panel
+
+
+func _process(delta: float) -> void:
+	var controls := _hoarder.controls
+	controls.thrust = Input.get_action_strength(&"thrust")
+	var stick := StickResponse.shape(
+		Input.get_vector(&"steer_left", &"steer_right", &"steer_down", &"steer_up"),
+		_tuning.stick_curve
+	)
+	var step := deg_to_rad(_tuning.stick_turn_rate) * delta
+	controls.yaw -= stick.x * step
+	controls.pitch += stick.y * step * _pitch_sign()
+	_repeat_nudge(delta)
+
+
+func _input(event: InputEvent) -> void:
+	var axis := event as InputEventJoypadMotion
+	if event is InputEventJoypadButton or (axis != null and absf(axis.axis_value) > PICKED_UP):
+		if not _using_pad:
+			_using_pad = true
+			var pad_name := Input.get_joy_name(event.device)
+			device_changed.emit(pad_name if pad_name != "" else "Controller")
+	elif event is InputEventKey or event is InputEventMouse:
+		if _using_pad:
+			_using_pad = false
+			device_changed.emit("")
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	var motion := event as InputEventMouseMotion
+	if motion != null and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		var turn := motion.screen_relative * deg_to_rad(_tuning.mouse_sensitivity)
+		_hoarder.controls.yaw -= turn.x
+		_hoarder.controls.pitch -= turn.y * _pitch_sign()
+	elif event is InputEventMouseButton and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		# The click that returns to the game only returns to the game.
+		if event.is_pressed():
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	elif event.is_action_pressed(&"ping"):
+		ping_pressed.emit()
+	elif event.is_action_pressed(&"listen"):
+		listen_pressed.emit()
+	elif event.is_action_pressed(&"tuning"):
+		tuning_pressed.emit()
+	elif event.is_action_pressed(&"release_mouse"):
+		# Escape only. Godot's own cancel action includes a controller button, which would
+		# let a stray press quit the game.
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		elif not OS.has_feature("web"):
+			# In a browser, quitting would leave a frozen page. Closing the tab is enough.
+			get_tree().quit()
+	elif event is InputEventJoypadButton and _panel.visible:
+		_steer_panel(event)
+	else:
+		for index: int in 3:
+			if event.is_action_pressed(StringName("upgrade_%d" % (index + 1))):
+				upgrade_pressed.emit(index)
+
+
+## While the panel is open the D-pad works the panel and does not buy upgrades.
+func _steer_panel(event: InputEvent) -> void:
+	if event.is_action_pressed(&"panel_up"):
+		_panel.move_selection(-1)
+	elif event.is_action_pressed(&"panel_down"):
+		_panel.move_selection(1)
+	elif event.is_action_pressed(&"panel_left"):
+		_until_nudge = NUDGE_REPEAT_SECONDS * 3.0
+		_panel.nudge(-1)
+	elif event.is_action_pressed(&"panel_right"):
+		_until_nudge = NUDGE_REPEAT_SECONDS * 3.0
+		_panel.nudge(1)
+
+
+## Holding left or right keeps moving a slider, as it does in any menu.
+func _repeat_nudge(delta: float) -> void:
+	var direction := roundi(Input.get_axis(&"panel_left", &"panel_right"))
+	if not _panel.visible or direction == 0 or not _panel.is_slider_selected():
+		return
+	_until_nudge -= delta
+	if _until_nudge <= 0.0:
+		_until_nudge = NUDGE_REPEAT_SECONDS
+		_panel.nudge(direction)
+
+
+func _pitch_sign() -> float:
+	return -1.0 if _tuning.invert_pitch else 1.0

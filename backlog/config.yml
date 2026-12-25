@@ -1,0 +1,25 @@
+project_name: "Surus"
+backlog_data_version: "v2.0.2"
+default_status: "To Do"
+statuses: ["To Do", "In Progress", "Done"]
+date_format: "yyyy-mm-dd"
+max_column_width: 20
+auto_open_browser: false
+default_port: 6420
+browser_hostname: "127.0.0.1"
+remote_operations: true
+auto_commit: false
+filesystem_only: false
+bypass_git_hooks: false
+auto_assign_document_ids: true
+check_active_branches: true
+active_branch_days: 0
+task_prefix: "surus"
+zero_padded_ids: 3
+labels: ["needs-owner", "decision", "tooling", "rules", "mote", "hoarder", "leviathan", "sound-sense", "sand", "economy", "planets", "ui", "audio", "art", "release", "homemade", "proposed"]
+definition_of_done:
+  - "tools/check.sh passes locally (format, lint, import, full GUT suite) and CI is green on the pushed commit"
+  - "Game rules live in node-free scripts under src/rules with GUT tests; tunable numbers live in data files, not code"
+  - "Anything visible was run and looked at (tools/capture.sh or a real play session), not only tested headless"
+  - "Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade"
+  - "Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names"

@@ -1,0 +1,34 @@
+shader_type spatial;
+render_mode unshaded;
+// Any solid thing underground. Dark until sound reaches it.
+
+#include "echo.gdshaderinc"
+
+instance uniform vec4 echo_color : source_color = vec4(0.55, 0.62, 0.75, 1.0);
+instance uniform float echo_boost = 1.0;
+// Things that answer pings from farther away than rock does.
+instance uniform float reach_scale = 1.0;
+// Moving things fade within this time even when echoes last forever, or a single ping would
+// track them live.
+instance uniform float longest_fade = 0.0;
+// Light from the thing's own noise: x when it was heard, y how loudly.
+instance uniform vec2 own_noise = vec2(-1000.0, 0.0);
+instance uniform float own_noise_fade = 1.2;
+instance uniform float glow = 0.0;
+
+varying vec3 world;
+
+void vertex() {
+	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+
+void fragment() {
+	float facing = clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0);
+	float shape = mix(0.35, 1.0, facing) + 0.9 * pow(1.0 - facing, 3.0);
+	vec2 echo = echo_at(world, longest_fade, reach_scale);
+	float own = own_noise.y * fade_for(max(now - own_noise.x, 0.0), own_noise_fade);
+	float speckle = mix(0.3, 1.25, grain(world, length(VERTEX)));
+	float lit = (echo.x * echo_boost + own) * shape * speckle + echo.y * 0.8;
+	float nearby = ambient * shape * exp(-length(VERTEX) * 0.14);
+	ALBEDO = echo_color.rgb * screen_light(lit + nearby + glow * shape * shape);
+}

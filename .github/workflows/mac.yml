@@ -1,0 +1,31 @@
+name: Mac app
+
+# Off for now: started by hand only. The browser version is the one in use.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    name: Mac app
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-templates-${{ hashFiles('tools/install_godot.sh') }}
+      - run: tools/install_godot.sh ~/godot --templates
+      - run: GODOT=~/godot/godot tools/export_mac.sh "${GITHUB_SHA::7}"
+      # The zip is uploaded as it is. Zipping it again would hide the app one level deeper.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: build/Surus-mac-*.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 14

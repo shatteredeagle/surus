@@ -1,0 +1,89 @@
+class_name EchoField
+extends Node
+## Turns noises into light. Pings light everything they reach. Any other noise lights only the
+## thing that made it, and only if the listener could hear it.
+
+enum Mode { SPEAK, LISTEN }
+
+const MAX_PINGS := 32
+
+@export var body_material: ShaderMaterial
+@export var surface_material: ShaderMaterial
+
+var mode := Mode.SPEAK:
+	set(value):
+		mode = value
+		if mode == Mode.LISTEN:
+			_origins.clear()
+			_reaches.clear()
+## Game time in seconds. It stops when the game pauses, unlike the shader's own clock.
+var now := 0.0
+
+var _stats: HoarderStats
+var _listener: Node3D
+var _bodies: Dictionary[int, EchoBody] = {}
+var _origins: Array[Vector4] = []
+var _reaches: Array[Vector4] = []
+
+
+func setup(bus: NoiseBus, stats: HoarderStats, listener: Node3D) -> void:
+	_stats = stats
+	_listener = listener
+	bus.noise_made.connect(_on_noise)
+	_send_uniforms()
+
+
+func _process(delta: float) -> void:
+	now += delta
+	_send_uniforms()
+
+
+## Lets [param body] light up when the maker with [param maker_id] is heard.
+func register(maker_id: int, body: EchoBody) -> void:
+	_bodies[maker_id] = body
+
+
+func unregister(maker_id: int) -> void:
+	_bodies.erase(maker_id)
+
+
+func ping_count() -> int:
+	return _origins.size()
+
+
+func _on_noise(noise: NoiseEvent) -> void:
+	if noise.kind == NoiseEvent.Kind.PING:
+		_add_ping(noise)
+		return
+	var body: EchoBody = _bodies.get(noise.maker_id)
+	if body == null:
+		return
+	var heard := noise.loudness_at(_listener.global_position, _stats.hearing())
+	if heard > 0.0:
+		body.sounded(now, sqrt(heard))
+
+
+func _add_ping(noise: NoiseEvent) -> void:
+	if _origins.size() == MAX_PINGS:
+		_origins.pop_front()
+		_reaches.pop_front()
+	var at := noise.position
+	_origins.append(Vector4(at.x, at.y, at.z, now))
+	_reaches.append(Vector4(noise.reach, noise.loudness, 0.0, 0.0))
+
+
+func _send_uniforms() -> void:
+	for material: ShaderMaterial in [body_material, surface_material]:
+		material.set_shader_parameter(&"now", now)
+		material.set_shader_parameter(&"ping_count", _origins.size())
+		material.set_shader_parameter(&"ping_origin_time", _padded(_origins))
+		material.set_shader_parameter(&"ping_reach_strength", _padded(_reaches))
+		material.set_shader_parameter(&"echo_fade", _stats.echo_fade())
+		material.set_shader_parameter(&"ping_speed", _stats.tuning.ping_speed)
+		material.set_shader_parameter(&"ambient", _stats.tuning.ambient_brightness)
+
+
+func _padded(values: Array[Vector4]) -> PackedVector4Array:
+	var packed := PackedVector4Array(values)
+	packed.resize(MAX_PINGS)
+	return packed
