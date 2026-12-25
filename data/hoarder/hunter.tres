@@ -5,7 +5,10 @@
 [resource]
 script = ExtResource("1")
 wander_speed = 3.0
-investigate_speed = 7.5
+investigate_speed = 7.0
+chase_fastest = 11.0
+noise_fade = 6.0
+noise_curve = 1.0
 lunge_speed = 11.0
 touch_range = 5.0
 catch_range = 1.8
@@ -16,5 +19,10 @@ interest_half_life = 2.0
 patience_seconds = 14.0
 dig_interval = 0.9
 dig_reach = 26.0
-dig_loudness = 0.6
+dig_loudness = 0.4
+rest_after = 8.0
+rest_show_range = 5.0
+rest_touch_range = 2.5
+rest_faintness = 0.25
+wake_seconds = 1.2
 water_lost = 0.5

@@ -31,3 +31,8 @@ func set_longest_fade(seconds: float) -> void:
 
 func set_glow(glow: float) -> void:
 	set_instance_shader_parameter(&"glow", glow)
+
+
+## How much of the faint light around the hoarder it catches, from 0 to 1.
+func set_ambient_share(share: float) -> void:
+	set_instance_shader_parameter(&"ambient_share", share)

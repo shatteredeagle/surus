@@ -11,6 +11,16 @@ uniform float ping_speed = 38.0;
 uniform float echo_fade = 4.0; // zero or less: never fades
 uniform float ambient = 0.02;
 
+// Ripples from hunters. A separate short list, so they never crowd out pings.
+const int MAX_RINGS = 8;
+uniform vec4 ring_origin_time[MAX_RINGS]; // xyz origin, w start time
+uniform vec4 ring_reach_strength[MAX_RINGS]; // x reach, y strength
+uniform int ring_count = 0;
+uniform float ring_speed = 12.0;
+uniform float ring_fade = 1.5;
+uniform float ring_brightness = 0.8;
+uniform vec3 ring_color : source_color = vec3(1.0, 0.24, 0.16);
+
 float fade_for(float age, float seconds) {
 	return seconds <= 0.0 ? 1.0 : pow(clamp(1.0 - age / seconds, 0.0, 1.0), 1.5);
 }
@@ -34,6 +44,22 @@ vec2 echo_at(vec3 world, float longest_fade, float reach_scale) {
 		}
 	}
 	return light;
+}
+
+// What hunters' ripples light up here: a flash as the edge passes, then a short fade.
+float ring_light(vec3 world) {
+	float light = 0.0;
+	for (int i = 0; i < ring_count; i++) {
+		float dist = distance(world, ring_origin_time[i].xyz);
+		float reach = ring_reach_strength[i].x;
+		float age = now - ring_origin_time[i].w - dist / ring_speed;
+		if (dist < reach && age >= 0.0) {
+			float edge = 1.0 - smoothstep(0.5, 1.0, dist / reach);
+			float shown = 0.6 * fade_for(age, ring_fade) + 0.6 * smoothstep(0.15, 0.0, age);
+			light = max(light, ring_reach_strength[i].y * edge * shown);
+		}
+	}
+	return light * ring_brightness;
 }
 
 float hash13(vec3 p) {

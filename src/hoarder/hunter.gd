@@ -5,6 +5,10 @@ extends CharacterBody3D
 signal caught_hoarder(hunter: Hunter)
 
 const RADIUS := 1.0
+const BRIGHTNESS := 1.5
+## Seconds to go fully dark or fully bright.
+const SETTLE_SECONDS := 1.5
+const CLOSE_GLOW := 0.5
 
 var brain: HunterBrain
 
@@ -14,6 +18,8 @@ var _hoarder: Hoarder
 var _model: EchoBody
 var _until_dig := 0.0
 var _stuck := 0.0
+## How brightly echoes show it: 1 while it moves, less at rest.
+var _shown := 1.0
 
 
 func setup(
@@ -42,7 +48,7 @@ func setup(
 	spike.height = 3.4
 	_model = EchoBody.create(spike, material, Palette.DANGER)
 	_model.rotation.x = -PI / 2.0
-	_model.set_boost(1.5)
+	_model.set_boost(BRIGHTNESS)
 	_model.set_longest_fade(1.6)
 	add_child(_model)
 	field.register(get_instance_id(), _model)
@@ -51,12 +57,14 @@ func setup(
 
 func _physics_process(delta: float) -> void:
 	var gap := global_position.distance_to(_hoarder.global_position)
-	var touching := gap < _tuning.touch_range
+	var resting := brain.is_resting()
+	var touching := gap < (_tuning.rest_touch_range if resting else _tuning.touch_range)
 	# The live position is passed on only while touching. Everything else is hearsay.
 	var felt := _hoarder.global_position if touching else Vector3.ZERO
 	brain.tick(delta, global_position, touching, felt)
 	_move(delta)
 	_dig(delta)
+	_show(delta, gap)
 	if gap < _tuning.catch_range and brain.state == HunterBrain.State.LUNGE:
 		brain.back_off(_hoarder.global_position)
 		caught_hoarder.emit(self)
@@ -82,7 +90,21 @@ func _move(delta: float) -> void:
 		look_at(global_position + velocity, Vector3.UP)
 
 
+## A resting hunter is dark, faint under a ping, and visible to a hoarder right beside it.
+func _show(delta: float, gap: float) -> void:
+	var resting := brain.is_resting()
+	var wanted := _tuning.rest_faintness if resting else 1.0
+	_shown = move_toward(_shown, wanted, delta / SETTLE_SECONDS)
+	_model.set_boost(BRIGHTNESS * _shown)
+	_model.set_ambient_share(0.0 if resting else _shown)
+	var closeness := clampf(1.0 - gap / maxf(_tuning.rest_show_range, 0.1), 0.0, 1.0)
+	_model.set_glow(CLOSE_GLOW * sqrt(closeness) if resting else 0.0)
+
+
 func _dig(delta: float) -> void:
+	if brain.is_resting():
+		_until_dig = 0.0
+		return
 	_until_dig -= delta
 	if _until_dig > 0.0:
 		return
@@ -92,7 +114,7 @@ func _dig(delta: float) -> void:
 		NoiseEvent.Kind.DIG,
 		global_position,
 		_tuning.dig_reach,
-		_tuning.dig_loudness,
+		brain.dig_loudness(),
 		get_instance_id()
 	)
 
@@ -100,6 +122,7 @@ func _dig(delta: float) -> void:
 func _on_noise(noise: NoiseEvent) -> void:
 	if noise.maker_id != _hoarder.get_instance_id():
 		return
+	brain.stir()
 	var loudness := noise.loudness_at(global_position, 1.4)
 	if loudness > 0.0:
 		brain.hear(noise.position, loudness)

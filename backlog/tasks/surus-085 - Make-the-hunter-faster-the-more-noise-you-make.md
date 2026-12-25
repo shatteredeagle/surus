@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T22:30:45Z'
-updated_date: '2026-12-25T22:42:40Z'
+updated_date: '2026-12-25T22:54:16Z'
 field_updated_at:
-  content: '2026-12-25T22:42:40.623Z'
   status: '2026-12-25T22:42:40.623Z'
   assignee: '2026-12-25T22:42:40.623Z'
+  content: '2026-12-25T22:54:16.275Z'
 labels:
   - hoarder
   - homemade
@@ -26,6 +26,8 @@ workflow_history:
   - at: '2026-12-25T22:42:40Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-25T22:54:16Z'
+    checked: {ac: [1, 2, 3, 4, 5, 7]}
 ---
 
 ## Description
@@ -53,13 +55,13 @@ The owner found the hunter far too easy to outrun: it can be escaped almost at o
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Each noise the hunter hears raises a recent-noise value, louder noise by more, and the value drains smoothly to zero in silence, checked in tests
-- [ ] #2 Chasing speed rises smoothly with that value between a lowest and a highest speed, and a test finds no jump anywhere along the range
-- [ ] #3 After repeated pings, the hunter catches up with a hoarder that has no speed upgrade and moves in a straight line
-- [ ] #4 After the player goes quiet and leaves the place it heard, the hunter slows down and loses them
-- [ ] #5 Lowest speed, highest speed, fading time and curve are in the data file, and can be changed in the tuning panel
+- [x] #1 Each noise the hunter hears raises a recent-noise value, louder noise by more, and the value drains smoothly to zero in silence, checked in tests
+- [x] #2 Chasing speed rises smoothly with that value between a lowest and a highest speed, and a test finds no jump anywhere along the range
+- [x] #3 After repeated pings, the hunter catches up with a hoarder that has no speed upgrade and moves in a straight line
+- [x] #4 After the player goes quiet and leaves the place it heard, the hunter slows down and loses them
+- [x] #5 Lowest speed, highest speed, fading time and curve are in the data file, and can be changed in the tuning panel
 - [ ] #6 Soak results before and after are in the notes, and the owner has played it and judged the difficulty
-- [ ] #7 Burrowing faster than a set speed makes noise that the hunter hears, louder with speed, and coasting or drifting is silent, checked in tests
+- [x] #7 Burrowing faster than a set speed makes noise that the hunter hears, louder with speed, and coasting or drifting is silent, checked in tests
 <!-- AC:END -->
 
 ## Definition of Done
@@ -75,4 +77,6 @@ The owner found the hunter far too easy to outrun: it can be escaped almost at o
 
 <!-- SECTION:NOTES:BEGIN -->
 The owner approved building this before the play verdict on SURUS-023, so that the test build includes it. It no longer waits for SURUS-024.
+
+Checked with tools/check.sh (74 tests), captures from tools/capture/hunter_ripples.gd and the browser build. Soak, same scripted player: before 84 chases and 20 catches, after 47 chases and 29 catches in 10 minutes. Starting values: 7 to 11 m/s, noise forgotten in 6 s, an even curve. Burrowing is silent below half speed and heard within 18 m at full speed, in practice 25 m by the hunter. The hunter now goes on to a quieter sound it heard on the way, or it would stop and search at every ping. A noisy hoarder in a straight line is caught after about 45 metres. On a keyboard, burrowing is all or nothing, so being quiet means tapping W or drifting. Still open: the owner plays it and judges the difficulty.
 <!-- SECTION:NOTES:END -->

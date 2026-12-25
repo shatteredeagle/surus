@@ -68,5 +68,6 @@ void fragment() {
 	light *= 1.0 + mound(world.xz) * 1.2;
 	light += echo_at(world, 2.0, 1.0).x * 0.12;
 	light *= mix(0.55, 1.3, grain(world, length(VERTEX))) * exp(-length(VERTEX) * 0.012);
-	ALBEDO = surface_color * screen_light(light);
+	float ring = ring_light(world) * 0.3;
+	ALBEDO = surface_color * screen_light(light) + ring_color * screen_light(ring);
 }

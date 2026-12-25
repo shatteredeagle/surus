@@ -9,6 +9,7 @@ const WALKERS := 4
 @export var upgrades: Array[UpgradeDef] = []
 @export var body_material: ShaderMaterial
 @export var surface_material: ShaderMaterial
+@export var shell_material: ShaderMaterial
 ## Off for scripted runs, which steer the hoarder themselves.
 @export var player_controlled := true
 @export var play_seed := 1
@@ -27,10 +28,12 @@ var panel := TuningPanel.new()
 var times_caught := 0
 
 var _until_ping := 0.0
+var _until_burrow_noise := 0.0
 
 
 func _ready() -> void:
 	tuning = tuning.duplicate() as HoarderTuning
+	hunter_tuning = hunter_tuning.duplicate() as HunterTuning
 	shop = UpgradeShop.new(upgrades)
 	stats = HoarderStats.new(tuning, shop)
 	var rng := RandomNumberGenerator.new()
@@ -47,6 +50,7 @@ func _ready() -> void:
 
 	field.body_material = body_material
 	field.surface_material = surface_material
+	field.shell_material = shell_material
 	add_child(field)
 	field.setup(bus, stats, hoarder)
 
@@ -74,13 +78,14 @@ func _ready() -> void:
 	add_child(hud)
 	hud.setup(shop)
 	add_child(panel)
-	panel.setup(tuning)
+	panel.setup(tuning, hunter_tuning)
 	if player_controlled:
 		_add_player()
 
 
 func _physics_process(delta: float) -> void:
 	_until_ping -= delta
+	_make_burrow_noise(delta)
 
 
 ## Sends a ping if the sense and the cooldown allow it.
@@ -93,6 +98,20 @@ func ping() -> bool:
 		hoarder.global_position,
 		stats.ping_reach(),
 		tuning.ping_loudness,
+		hoarder.get_instance_id()
+	)
+	return true
+
+
+## A fast, loud burst forward. Hunters in range hear where it began.
+func dash() -> bool:
+	if not hoarder.dash():
+		return false
+	bus.make(
+		NoiseEvent.Kind.DASH,
+		hoarder.global_position,
+		tuning.dash_reach,
+		tuning.dash_loudness,
 		hoarder.get_instance_id()
 	)
 	return true
@@ -118,6 +137,23 @@ func toggle_tuning() -> void:
 	Input.mouse_mode = (Input.MOUSE_MODE_VISIBLE if panel.visible else Input.MOUSE_MODE_CAPTURED)
 
 
+func _make_burrow_noise(delta: float) -> void:
+	_until_burrow_noise -= delta
+	var loudness := BurrowNoise.loudness(
+		hoarder.speed() / stats.burrow_speed(), hoarder.controls.thrust, tuning.burrow_quiet_share
+	)
+	if loudness <= 0.0 or _until_burrow_noise > 0.0:
+		return
+	_until_burrow_noise = tuning.burrow_noise_interval
+	bus.make(
+		NoiseEvent.Kind.BURROW,
+		hoarder.global_position,
+		tuning.burrow_reach * loudness,
+		tuning.burrow_loudness * loudness,
+		hoarder.get_instance_id()
+	)
+
+
 func _on_caught(by: Hunter) -> void:
 	times_caught += 1
 	var lost := shop.lose_share(hunter_tuning.water_lost)
@@ -131,6 +167,7 @@ func _add_player() -> void:
 	input.setup(hoarder, tuning, panel)
 	input.device_changed.connect(hud.show_controls)
 	input.ping_pressed.connect(ping)
+	input.dash_pressed.connect(dash)
 	input.listen_pressed.connect(toggle_listening)
 	input.upgrade_pressed.connect(buy_upgrade)
 	input.tuning_pressed.connect(toggle_tuning)

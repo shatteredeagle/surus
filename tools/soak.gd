@@ -14,8 +14,8 @@ var _chases := 0
 var _was_chasing := false
 var _pockets := 0
 var _bought := 0
-var _objects_early := 0
-var _memory_early := 0.0
+var _early := Vector2.INF
+var _late := Vector2.INF
 var _stuck_frames := 0
 var _last_place := Vector3.ZERO
 var _detour := 0
@@ -46,9 +46,8 @@ func _physics_process(_delta: float) -> bool:
 	if chasing and not _was_chasing:
 		_chases += 1
 	_was_chasing = chasing
-	if _frame == FPS * 120:
-		_objects_early = int(Performance.get_monitor(Performance.OBJECT_COUNT))
-		_memory_early = Performance.get_monitor(Performance.MEMORY_STATIC)
+	if _frame % FPS == 0:
+		_measure()
 	if _frame >= FPS * 60 * _minutes:
 		_report()
 		return true
@@ -94,9 +93,21 @@ func _shop() -> void:
 			_bought += 1
 
 
+## Keeps the lowest object count and memory of the second minute and of the last one. Sounds
+## are freed on the audio thread's own clock, so one instant can be hundreds of objects off,
+## but a leak lifts the lowest count too.
+func _measure() -> void:
+	var now := Vector2(
+		Performance.get_monitor(Performance.OBJECT_COUNT),
+		Performance.get_monitor(Performance.MEMORY_STATIC)
+	)
+	if _frame >= FPS * 60 and _frame < FPS * 120:
+		_early = _early.min(now)
+	if _frame >= FPS * 60 * (_minutes - 1):
+		_late = _late.min(now)
+
+
 func _report() -> void:
-	var objects := int(Performance.get_monitor(Performance.OBJECT_COUNT))
-	var memory := Performance.get_monitor(Performance.MEMORY_STATIC)
 	print(
 		(
 			"Soak: %d min, %d pockets, %d upgrades, %d chases, %d catches"
@@ -106,10 +117,10 @@ func _report() -> void:
 	print(
 		(
 			"Objects %d -> %d, memory %.1f -> %.1f MB"
-			% [_objects_early, objects, _memory_early / 1e6, memory / 1e6]
+			% [_early.x, _late.x, _early.y / 1e6, _late.y / 1e6]
 		)
 	)
-	var steady := objects < _objects_early * 1.05 and memory < _memory_early * 1.05
+	var steady := _late.x < _early.x * 1.05 and _late.y < _early.y * 1.05
 	var played := _pockets > 0 and _bought > 0 and _chases > 0
 	if not steady or not played:
 		printerr("SOAK FAILED")

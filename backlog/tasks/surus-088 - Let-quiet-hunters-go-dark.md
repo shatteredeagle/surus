@@ -5,12 +5,12 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T22:38:14Z'
-updated_date: '2026-12-25T22:42:41Z'
+updated_date: '2026-12-25T22:54:16Z'
 field_updated_at:
-  labels: '2026-12-25T22:38:27.104Z'
-  content: '2026-12-25T22:42:41.508Z'
   status: '2026-12-25T22:42:41.508Z'
   assignee: '2026-12-25T22:42:41.508Z'
+  labels: '2026-12-25T22:38:27.104Z'
+  content: '2026-12-25T22:54:16.555Z'
 labels:
   - hoarder
   - homemade
@@ -27,6 +27,8 @@ workflow_history:
   - at: '2026-12-25T22:42:41Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-25T22:54:16Z'
+    checked: {ac: [1, 2, 3, 4, 5]}
 ---
 
 ## Description
@@ -52,11 +54,11 @@ Silence should feel safe without being safe. The owner wants quiet to lull the p
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 After the player has been quiet for a set time, a hunter with nothing to chase stops, makes no noise and goes completely dark, checked in tests
-- [ ] #2 Within a set short distance, a resting hunter can be seen without a ping
-- [ ] #3 A ping shows a resting hunter clearly fainter than a moving one, but still visible in captured frames
-- [ ] #4 A loud noise it can hear, such as a dash, makes it move and light up again
-- [ ] #5 The quiet time, the short distance and the faintness are in the data file and on sliders in the tuning panel
+- [x] #1 After the player has been quiet for a set time, a hunter with nothing to chase stops, makes no noise and goes completely dark, checked in tests
+- [x] #2 Within a set short distance, a resting hunter can be seen without a ping
+- [x] #3 A ping shows a resting hunter clearly fainter than a moving one, but still visible in captured frames
+- [x] #4 A loud noise it can hear, such as a dash, makes it move and light up again
+- [x] #5 The quiet time, the short distance and the faintness are in the data file and on sliders in the tuning panel
 - [ ] #6 The owner has played it and said whether being caught feels fair
 <!-- AC:END -->
 
@@ -75,4 +77,6 @@ Silence should feel safe without being safe. The owner wants quiet to lull the p
 Dependencies checked against the code: the hunter (018), the play verdict (024) and the dash (086), which wakes the hunters. It does not need the ripples (087), but both change how a hunter is drawn, so do not build them at the same time.
 
 The owner approved building this before the play verdict on SURUS-023, so that the test build includes it. It no longer waits for SURUS-024.
+
+Checked with tools/check.sh (74 tests), captures from tools/capture/hunter_ripples.gd and the browser build. Rests after 8 s without any sound from the hoarder, near or far. Under a ping it shows at a quarter of its brightness, then wakes 1.2 s later. Seen in the dark within 5 m. While resting it feels only 2.5 m, half as far as when awake, so the player can see it first. Still open: the owner plays it.
 <!-- SECTION:NOTES:END -->

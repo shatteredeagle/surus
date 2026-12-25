@@ -13,10 +13,30 @@ const SLIDERS: Array[Array] = [
 	[&"burrow_speed", "Burrow speed (metres per second)", 3.0, 25.0, 0.5],
 	[&"stick_turn_rate", "Stick turn speed (degrees per second)", 40.0, 165.0, 5.0],
 	[&"mouse_sensitivity", "Mouse and trackpad speed", 0.02, 0.5, 0.01],
+	[&"investigate_speed", "Hunter: slowest chase", 3.0, 15.0, 0.5],
+	[&"chase_fastest", "Hunter: fastest chase", 5.0, 25.0, 0.5],
+	[&"noise_fade", "Hunter: noise forgotten (seconds)", 1.0, 20.0, 0.5],
+	[&"noise_curve", "Hunter: noise curve (1 is even)", 0.4, 3.0, 0.1],
+	[&"rest_after", "Hunter: quiet until dark (seconds)", 2.0, 30.0, 1.0],
+	[&"rest_show_range", "Hunter: seen in the dark (metres)", 1.0, 15.0, 0.5],
+	[&"rest_faintness", "Hunter: brightness at rest", 0.0, 1.0, 0.05],
+	[&"burrow_quiet_share", "Burrowing: silent below this speed", 0.1, 0.95, 0.05],
+	[&"burrow_loudness", "Burrowing: loudness", 0.0, 1.0, 0.05],
+	[&"burrow_reach", "Burrowing: heard within (metres)", 5.0, 50.0, 1.0],
+	[&"dash_speed", "Dash: speed (times full speed)", 1.0, 5.0, 0.1],
+	[&"dash_seconds", "Dash: length (seconds)", 0.1, 1.5, 0.05],
+	[&"dash_wait", "Dash: wait (seconds)", 0.0, 10.0, 0.25],
+	[&"dash_loudness", "Dash: loudness", 0.0, 1.0, 0.05],
+	[&"ring_reach", "Ripples: reach (metres)", 2.0, 40.0, 1.0],
+	[&"ring_fade", "Ripples: fade (seconds)", 0.2, 6.0, 0.1],
+	[&"ring_brightness", "Ripples: brightness", 0.0, 2.0, 0.05],
 ]
 
 var _tuning: HoarderTuning
+var _hunter: HunterTuning
 var _defaults: HoarderTuning
+var _hunter_defaults: HunterTuning
+var _scroll := ScrollContainer.new()
 var _sliders: Dictionary[StringName, HSlider] = {}
 var _values: Dictionary[StringName, Label] = {}
 var _status := Label.new()
@@ -27,9 +47,11 @@ var _entries: Array[Control] = []
 var _selected := 0
 
 
-func setup(tuning: HoarderTuning) -> void:
+func setup(tuning: HoarderTuning, hunter: HunterTuning) -> void:
 	_tuning = tuning
+	_hunter = hunter
 	_defaults = tuning.duplicate() as HoarderTuning
+	_hunter_defaults = hunter.duplicate() as HunterTuning
 	var panel := PanelContainer.new()
 	panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
@@ -38,7 +60,10 @@ func setup(tuning: HoarderTuning) -> void:
 	add_child(panel)
 	var rows := VBoxContainer.new()
 	rows.custom_minimum_size.x = 380
-	panel.add_child(rows)
+	_scroll.custom_minimum_size = Vector2(400, 480)
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	panel.add_child(_scroll)
+	_scroll.add_child(rows)
 	rows.add_child(_status)
 	for spec: Array in SLIDERS:
 		_add_slider(rows, spec)
@@ -66,10 +91,10 @@ func values_as_text() -> String:
 	var lines: Array[String] = ["Surus tuning, build %s" % BuildInfo.version()]
 	for spec: Array in SLIDERS:
 		var property: StringName = spec[0]
-		var value: float = _tuning.get(property)
+		var value: float = _source(property).get(property)
 		var line := "%s = %s" % [property, snappedf(value, 0.001)]
-		if not is_equal_approx(value, _defaults.get(property) as float):
-			line += "  (default %s)" % snappedf(_defaults.get(property) as float, 0.001)
+		if not is_equal_approx(value, _default(property)):
+			line += "  (default %s)" % snappedf(_default(property), 0.001)
 		lines.append(line)
 	lines.append("invert_pitch = %s" % _tuning.invert_pitch)
 	for device: int in Input.get_connected_joypads():
@@ -91,6 +116,8 @@ func toggle_invert() -> void:
 ## Moves the D-pad highlight by [param step] rows, wrapping round at the ends.
 func move_selection(step: int) -> void:
 	_selected = wrapi(_selected + step, 0, _entries.size())
+	if visible:
+		_scroll.ensure_control_visible(_entries[_selected])
 	for index: int in _entries.size():
 		var chosen := index == _selected
 		_entries[index].modulate = Palette.SURFACE if chosen else Color(1, 1, 1, 0.7)
@@ -114,14 +141,23 @@ func nudge(direction: int) -> void:
 
 func reset() -> void:
 	for property: StringName in _sliders:
-		var value: float = _defaults.get(property)
-		_sliders[property].value = _to_slider(property, value)
+		_sliders[property].value = _to_slider(property, _default(property))
 	_tuning.invert_pitch = _defaults.invert_pitch
 	_refresh_buttons()
 
 
 func slider(property: StringName) -> HSlider:
 	return _sliders[property]
+
+
+## The tuning that holds this number: the hoarder's or the hunter's.
+func _source(property: StringName) -> Resource:
+	return _tuning if property in _tuning else _hunter
+
+
+func _default(property: StringName) -> float:
+	var defaults: Resource = _defaults if property in _tuning else _hunter_defaults
+	return defaults.get(property)
 
 
 func _add_slider(rows: VBoxContainer, spec: Array) -> void:
@@ -135,17 +171,19 @@ func _add_slider(rows: VBoxContainer, spec: Array) -> void:
 	bar.max_value = spec[3]
 	bar.step = spec[4]
 	bar.focus_mode = Control.FOCUS_NONE
+	# The wheel scrolls the panel and must not change a value on the way.
+	bar.scrollable = false
 	rows.add_child(bar)
 	_sliders[property] = bar
 	_entries.append(bar)
-	bar.value = _to_slider(property, _tuning.get(property) as float)
+	bar.value = _to_slider(property, _default(property))
 	_apply(bar.value, property, spec[1] as String)
 	bar.value_changed.connect(_apply.bind(property, spec[1] as String))
 
 
 func _apply(value: float, property: StringName, title: String) -> void:
 	var never := property == &"echo_fade" and value >= LONGEST_FADE
-	_tuning.set(property, HoarderStats.NEVER if never else value)
+	_source(property).set(property, HoarderStats.NEVER if never else value)
 	_values[property].text = "%s: %s" % [title, "never" if never else str(snappedf(value, 0.001))]
 
 

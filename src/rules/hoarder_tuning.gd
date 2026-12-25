@@ -19,6 +19,29 @@ extends Resource
 ## Pull back to climb, as in many flying games.
 @export var invert_pitch := false
 
+@export_group("Dash")
+## Speed of a dash, as a multiple of full burrowing speed.
+@export var dash_speed := 2.0
+@export var dash_seconds := 0.35
+@export var dash_wait := 2.0
+@export var dash_loudness := 1.0
+@export var dash_reach := 30.0
+
+@export_group("Burrowing noise")
+## Below this share of full speed, burrowing is silent.
+@export var burrow_quiet_share := 0.5
+@export var burrow_loudness := 0.4
+## How far burrowing at full speed is heard, in metres.
+@export var burrow_reach := 18.0
+@export var burrow_noise_interval := 0.35
+
+@export_group("Hunter ripples")
+## How far the loudest hunter's ripple spreads, in metres.
+@export var ring_reach := 12.0
+@export var ring_speed := 12.0
+@export var ring_fade := 1.5
+@export var ring_brightness := 0.8
+
 @export_group("Camera")
 @export var camera_distance := 7.0
 @export var camera_height := 2.6

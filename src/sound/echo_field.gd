@@ -1,7 +1,8 @@
 class_name EchoField
 extends Node
 ## Turns noises into light. Pings light everything they reach. Any other noise lights only the
-## thing that made it, and only if the listener could hear it.
+## thing that made it, and only if the listener could hear it. Digging hunters also send out
+## ripples; see [NoiseRings].
 
 enum Mode { SPEAK, LISTEN }
 
@@ -9,6 +10,7 @@ const MAX_PINGS := 32
 
 @export var body_material: ShaderMaterial
 @export var surface_material: ShaderMaterial
+@export var shell_material: ShaderMaterial
 
 var mode := Mode.SPEAK:
 	set(value):
@@ -18,6 +20,7 @@ var mode := Mode.SPEAK:
 			_reaches.clear()
 ## Game time in seconds. It stops when the game pauses, unlike the shader's own clock.
 var now := 0.0
+var rings := NoiseRings.new()
 
 var _stats: HoarderStats
 var _listener: Node3D
@@ -29,12 +32,15 @@ var _reaches: Array[Vector4] = []
 func setup(bus: NoiseBus, stats: HoarderStats, listener: Node3D) -> void:
 	_stats = stats
 	_listener = listener
+	add_child(rings)
+	rings.setup(stats.tuning, [body_material, surface_material], shell_material)
 	bus.noise_made.connect(_on_noise)
 	_send_uniforms()
 
 
 func _process(delta: float) -> void:
 	now += delta
+	rings.show_at(now)
 	_send_uniforms()
 
 
@@ -61,6 +67,8 @@ func _on_noise(noise: NoiseEvent) -> void:
 	var heard := noise.loudness_at(_listener.global_position, _stats.hearing())
 	if heard > 0.0:
 		body.sounded(now, sqrt(heard))
+		if noise.kind == NoiseEvent.Kind.DIG:
+			rings.add(noise.position, noise.loudness, heard, now)
 
 
 func _add_ping(noise: NoiseEvent) -> void:

@@ -15,6 +15,8 @@ instance uniform float longest_fade = 0.0;
 instance uniform vec2 own_noise = vec2(-1000.0, 0.0);
 instance uniform float own_noise_fade = 1.2;
 instance uniform float glow = 0.0;
+// 0 hides it even from the faint light around the hoarder.
+instance uniform float ambient_share = 1.0;
 
 varying vec3 world;
 
@@ -28,7 +30,9 @@ void fragment() {
 	vec2 echo = echo_at(world, longest_fade, reach_scale);
 	float own = own_noise.y * fade_for(max(now - own_noise.x, 0.0), own_noise_fade);
 	float speckle = mix(0.3, 1.25, grain(world, length(VERTEX)));
-	float lit = (echo.x * echo_boost + own) * shape * speckle + echo.y * 0.8;
-	float nearby = ambient * shape * exp(-length(VERTEX) * 0.14);
-	ALBEDO = echo_color.rgb * screen_light(lit + nearby + glow * shape * shape);
+	float lit = (echo.x * echo_boost + own) * shape * speckle + echo.y * 0.8 * min(echo_boost, 1.0);
+	float nearby = ambient * shape * exp(-length(VERTEX) * 0.14) * ambient_share;
+	vec3 color = echo_color.rgb * screen_light(lit + nearby + glow * shape * shape);
+	float ring = ring_light(world) * shape * speckle;
+	ALBEDO = color + mix(ring_color, echo_color.rgb, 0.3) * screen_light(ring);
 }

@@ -3,6 +3,8 @@ extends CharacterBody3D
 ## The second-phase creature: quick, tight turns, with enough weight to drift.
 
 const RADIUS := 0.7
+## How sharply a dash builds speed.
+const DASH_RESPONSE := 18.0
 ## The hoarder can press against the surface but never leaves the sand.
 const HIGHEST := -0.6
 
@@ -15,6 +17,7 @@ var _stats: HoarderStats
 var _yaw := 0.0
 var _pitch := 0.0
 var _model: Node3D
+var _dash := Dash.new()
 
 
 func setup(stats: HoarderStats, material: Material) -> void:
@@ -40,13 +43,18 @@ func _physics_process(delta: float) -> void:
 	_yaw = new_yaw
 	_pitch = BurrowMotion.turn_toward(_pitch, controls.pitch, max_step)
 	heading = BurrowMotion.heading_from(_yaw, _pitch)
+	_dash.tick(delta)
+	var full := _stats.burrow_speed()
+	var dashing := _dash.is_active()
+	# Speed left over from a dash is lost quickly, or letting go would glide a long way.
+	var coast := tuning.response if speed() > full else tuning.coast
 	velocity = BurrowMotion.step_velocity(
 		velocity,
 		heading,
-		controls.thrust,
-		_stats.burrow_speed(),
-		tuning.response,
-		tuning.coast,
+		1.0 if dashing else controls.thrust,
+		full * tuning.dash_speed if dashing else full,
+		DASH_RESPONSE if dashing else tuning.response,
+		coast,
 		tuning.grip,
 		delta
 	)
@@ -61,6 +69,15 @@ func _physics_process(delta: float) -> void:
 
 func push(impulse: Vector3) -> void:
 	velocity += impulse
+
+
+## Bursts forward, or returns false if it is too soon after the last time.
+func dash() -> bool:
+	return _dash.start(_stats.tuning.dash_seconds, _stats.tuning.dash_wait)
+
+
+func speed() -> float:
+	return velocity.length()
 
 
 func depth() -> float:

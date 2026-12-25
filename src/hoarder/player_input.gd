@@ -3,6 +3,7 @@ extends Node
 ## Turns keyboard, mouse and gamepad into controls for the hoarder.
 
 signal ping_pressed
+signal dash_pressed
 signal listen_pressed
 signal upgrade_pressed(index: int)
 signal tuning_pressed
@@ -64,6 +65,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif event.is_action_pressed(&"ping"):
 		ping_pressed.emit()
+	elif event.is_action_pressed(&"dash"):
+		dash_pressed.emit()
 	elif event.is_action_pressed(&"listen"):
 		listen_pressed.emit()
 	elif event.is_action_pressed(&"tuning"):

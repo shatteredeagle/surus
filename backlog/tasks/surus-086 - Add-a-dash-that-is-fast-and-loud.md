@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T22:38:14Z'
-updated_date: '2026-12-25T22:42:40Z'
+updated_date: '2026-12-25T22:54:16Z'
 field_updated_at:
-  content: '2026-12-25T22:42:40.918Z'
   status: '2026-12-25T22:42:40.918Z'
   assignee: '2026-12-25T22:42:40.918Z'
+  content: '2026-12-25T22:54:16.366Z'
 labels:
   - hoarder
 milestone: m-1
@@ -26,6 +26,8 @@ workflow_history:
   - at: '2026-12-25T22:42:40Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-25T22:54:16Z'
+    checked: {ac: [1, 2, 3, 4, 5]}
 ---
 
 ## Description
@@ -50,11 +52,11 @@ The hoarder needs a way to get out of trouble that also causes trouble. The owne
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 One press moves the hoarder faster than full burrowing speed for a set time in the direction it faces, then it settles back smoothly
-- [ ] #2 A dash makes one loud noise on the noise system, and a hunter in range goes to where the dash started
-- [ ] #3 It cannot be repeated until its wait time is over, checked in tests
-- [ ] #4 It works from the keyboard and the controller, and the on-screen hints show the right button for each
-- [ ] #5 Speed, length, wait time and loudness are in the data file and on sliders in the tuning panel
+- [x] #1 One press moves the hoarder faster than full burrowing speed for a set time in the direction it faces, then it settles back smoothly
+- [x] #2 A dash makes one loud noise on the noise system, and a hunter in range goes to where the dash started
+- [x] #3 It cannot be repeated until its wait time is over, checked in tests
+- [x] #4 It works from the keyboard and the controller, and the on-screen hints show the right button for each
+- [x] #5 Speed, length, wait time and loudness are in the data file and on sliders in the tuning panel
 - [ ] #6 The owner has played it and said whether it feels good
 <!-- AC:END -->
 
@@ -73,4 +75,6 @@ The hoarder needs a way to get out of trouble that also causes trouble. The owne
 Dependencies checked against the code: movement (009), noise (012), the play verdict (024), and the hunter speed rule (085), which gives the dash its risk.
 
 The owner approved building this before the play verdict on SURUS-023, so that the test build includes it. It no longer waits for SURUS-024.
+
+Checked with tools/check.sh (74 tests), captures from tools/capture/hunter_ripples.gd and the browser build. Shift on the keyboard, X on Xbox-style pads, Square on PlayStation. Twice full speed for 0.35 s, then 2 s before the next one, as loud as a ping, heard within 30 m. Still open: the owner plays it.
 <!-- SECTION:NOTES:END -->

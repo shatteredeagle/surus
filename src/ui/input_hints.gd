@@ -6,13 +6,14 @@ extends RefCounted
 enum Pad { XBOX, PLAYSTATION, NINTENDO }
 
 const KEYBOARD := (
-	"Mouse steer   W burrow   Space ping   L listen   " + "1 2 3 upgrade   Tab tuning   "
+	"Mouse steer   W burrow   Space ping   Shift dash   L listen   "
+	+ "1 2 3 upgrade   Tab tuning   "
 )
-## Ping, listen, burrow and tuning, in that order.
+## Ping, listen, burrow, tuning and dash, in that order.
 const PAD_NAMES: Dictionary[Pad, Array] = {
-	Pad.XBOX: ["A", "Y", "RT", "View"],
-	Pad.PLAYSTATION: ["Cross", "Triangle", "R2", "Create"],
-	Pad.NINTENDO: ["B", "X", "ZR", "Minus"],
+	Pad.XBOX: ["A", "Y", "RT", "View", "X"],
+	Pad.PLAYSTATION: ["Cross", "Triangle", "R2", "Create", "Square"],
+	Pad.NINTENDO: ["B", "X", "ZR", "Minus", "Y"],
 }
 
 
@@ -35,6 +36,6 @@ static func pad_from_name(joy_name: String) -> Pad:
 static func controller(joy_name: String) -> String:
 	var names := PAD_NAMES[pad_from_name(joy_name)]
 	return (
-		"Stick steer   %s burrow   %s ping   %s listen   D-pad upgrade   %s tuning"
-		% [names[2], names[0], names[1], names[3]]
+		"Stick steer   %s burrow   %s ping   %s dash   %s listen   D-pad upgrade   %s tuning"
+		% [names[2], names[0], names[4], names[1], names[3]]
 	)

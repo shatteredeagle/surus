@@ -14,6 +14,10 @@ static func make(kind: NoiseEvent.Kind) -> AudioStreamWAV:
 			return _render(0.35, _drain)
 		NoiseEvent.Kind.FOOTSTEP:
 			return _render(0.22, _step)
+		NoiseEvent.Kind.BURROW:
+			return _render(0.4, _burrow)
+		NoiseEvent.Kind.DASH:
+			return _render(0.5, _dash)
 	return _render(0.3, _dig)
 
 
@@ -28,6 +32,14 @@ static func _drain(time: float, noise: float) -> float:
 
 static func _step(time: float, noise: float) -> float:
 	return (sin(TAU * 62.0 * time) * 0.8 + noise * 0.2) * exp(-22.0 * time)
+
+
+static func _burrow(time: float, noise: float) -> float:
+	return noise * 0.7 * sin(PI * time / 0.4)
+
+
+static func _dash(time: float, noise: float) -> float:
+	return (noise * 0.9 + sin(TAU * 90.0 * time) * 0.3) * exp(-6.0 * time)
 
 
 static func _dig(time: float, noise: float) -> float:

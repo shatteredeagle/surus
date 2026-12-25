@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T22:38:14Z'
-updated_date: '2026-12-25T22:42:41Z'
+updated_date: '2026-12-25T22:54:16Z'
 field_updated_at:
-  content: '2026-12-25T22:42:41.211Z'
   status: '2026-12-25T22:42:41.211Z'
   assignee: '2026-12-25T22:42:41.211Z'
+  content: '2026-12-25T22:54:16.465Z'
 labels:
   - hoarder
 milestone: m-1
@@ -26,6 +26,8 @@ workflow_history:
   - at: '2026-12-25T22:42:41Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-25T22:54:16Z'
+    checked: {ac: [1, 2, 3, 4, 5, 6]}
 ---
 
 ## Description
@@ -52,12 +54,12 @@ You should be able to see how loud a hunter is, and its noise should show you th
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Each hunter noise the player can hear sends out a ripple, and a louder noise makes a wider one
-- [ ] #2 The ripple lights rock and water around the hunter as it passes, in a colour that differs from the player's own pings
-- [ ] #3 The hunter's shape is the same size however loud it is
-- [ ] #4 However many ripples there are, none of the player's own pings disappears early, checked in tests
-- [ ] #5 Frame times in the browser with both lists full are in the notes, next to the times from before
-- [ ] #6 Reach, fading time and brightness are in the data file and on sliders in the tuning panel
+- [x] #1 Each hunter noise the player can hear sends out a ripple, and a louder noise makes a wider one
+- [x] #2 The ripple lights rock and water around the hunter as it passes, in a colour that differs from the player's own pings
+- [x] #3 The hunter's shape is the same size however loud it is
+- [x] #4 However many ripples there are, none of the player's own pings disappears early, checked in tests
+- [x] #5 Frame times in the browser with both lists full are in the notes, next to the times from before
+- [x] #6 Reach, fading time and brightness are in the data file and on sliders in the tuning panel
 <!-- AC:END -->
 
 ## Definition of Done
@@ -75,4 +77,6 @@ You should be able to see how loud a hunter is, and its noise should show you th
 Dependencies checked against the code: noise (012), echo drawing (013), the hunter (018) and the play verdict (024). It does not need SURUS-085: ripples follow the loudness of each noise, which exists already.
 
 The owner approved building this before the play verdict on SURUS-023, so that the test build includes it. It no longer waits for SURUS-024.
+
+Checked with tools/check.sh (74 tests), captures from tools/capture/hunter_ripples.gd and the browser build. Ripples have their own list of 8 and leave the 32 pings alone. Each one also draws a thin see-through bubble, because in open sand there is nothing for a ripple to light. Cost with the Compatibility renderer, which the browser uses, on a software renderer: 46.8 ms per frame with nothing, 66.4 with 32 pings, 73.7 with 32 pings and 8 ripples, so at worst 11 percent more. Not measured on a real graphics chip.
 <!-- SECTION:NOTES:END -->
