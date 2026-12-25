@@ -37,6 +37,9 @@ extends Resource
 
 @export_group("Hunter ripples")
 ## How far the loudest hunter's ripple spreads, in metres.
+## How much farther the hunter's digging is heard than seen. It has to be heard wherever a
+## ping can show it.
+@export var dig_heard_farther := 2.0
 @export var ring_reach := 12.0
 @export var ring_speed := 12.0
 @export var ring_fade := 1.5

@@ -257,3 +257,57 @@ func test_shelf_and_edge_switches_work_at_once() -> void:
 	_phase.hazard_tuning.edges_on = false
 	await wait_process_frames(2)
 	assert_false(_phase.edge.visible, "goes away while still in the sand")
+
+
+func test_clay_slows_the_hoarder() -> void:
+	var clay := HazardMap.CLAY[0]
+	_phase.hoarder.controls.thrust = 1.0
+	for share: float in [1.0, _phase.hazard_tuning.clay_speed]:
+		_phase.hazard_tuning.clay_speed = share
+		_put(Vector3(clay.x, clay.y, clay.z + 8.0))
+		await wait_seconds(1.0)
+		assert_eq(_phase.hazards.sand, HazardField.Sand.CLAY)
+		assert_lt(_phase.hoarder.speed(), _phase.stats.burrow_speed() * share + 0.1)
+		assert_gt(_phase.hoarder.speed(), _phase.stats.burrow_speed() * share * 0.75)
+	_put(HoarderWorld.START)
+	await wait_physics_frames(3)
+	assert_eq(_phase.hoarder.pace, 1.0)
+
+
+func test_sand_streams_the_way_a_current_carries_and_slows_at_the_edge() -> void:
+	var stream := _phase.hazards.stream
+	assert_false(stream.visible)
+	var current := HazardMap.currents()[0]
+	_put(current.from + current.direction() * 5.0)
+	await wait_seconds(0.5)
+	assert_true(stream.visible)
+	assert_eq(stream.strength(), 1.0)
+	var middle := current.from.lerp(current.to, 0.5)
+	assert_gt(stream.speed_at(middle), stream.speed_at(middle + Vector3(3.5, 0, 0)) * 2.0)
+	var before := stream.place_along(0)
+	await wait_process_frames(2)
+	var after := stream.place_along(0)
+	assert_true(after > before or after < before - 6.0, "forward, or wrapped to the back")
+	_put(HoarderWorld.START)
+	await wait_seconds(0.5)
+	assert_false(stream.visible)
+
+
+func test_a_moving_hunter_is_heard_wherever_a_ping_can_show_it() -> void:
+	var tuning := _phase.tuning
+	var heard := _phase.hunter_tuning.dig_reach * tuning.dig_heard_farther
+	assert_gt(heard, tuning.hearing_range + tuning.camera_distance + 5.0)
+	var voices := _phase.find_children("*", "AudioStreamPlayer3D", true, false)
+	var from := _phase.hoarder.global_position + Vector3(0, 0, -30)
+	_phase.bus.make(
+		NoiseEvent.Kind.DIG,
+		from,
+		_phase.hunter_tuning.dig_reach,
+		0.4,
+		_phase.hunter.get_instance_id()
+	)
+	var playing := voices.filter(
+		func(voice: AudioStreamPlayer3D) -> bool: return voice.global_position == from
+	)
+	assert_eq(playing.size(), 1)
+	assert_almost_eq((playing[0] as AudioStreamPlayer3D).max_distance, heard, 0.01)

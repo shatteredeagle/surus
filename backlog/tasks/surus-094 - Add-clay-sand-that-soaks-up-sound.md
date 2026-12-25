@@ -5,9 +5,9 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T22:58:41Z'
-updated_date: '2026-12-25T23:11:59Z'
+updated_date: '2026-12-25T23:45:28Z'
 field_updated_at:
-  content: '2026-12-25T23:11:59.780Z'
+  content: '2026-12-25T23:45:28.207Z'
 labels:
   - hoarder
   - homemade
@@ -25,6 +25,8 @@ workflow_history:
     status: In Progress
   - at: '2026-12-25T23:11:59Z'
     checked: {ac: [1, 2, 3, 4], dod: [2, 3, 4, 5]}
+  - at: '2026-12-25T23:45:28Z'
+    checked: {ac: [6]}
 ---
 
 ## Description
@@ -53,6 +55,7 @@ Wet clay sand is a hiding place that costs you your sense. Pings barely spread i
 - [x] #3 The view is not blocked from inside
 - [x] #4 It can be switched off in the tuning panel, and then has no effect at all
 - [ ] #5 The owner has played it and said keep, change or drop
+- [x] #6 The hoarder moves slower in clay, with the share on a slider
 <!-- AC:END -->
 
 ## Definition of Done
@@ -68,4 +71,6 @@ Wet clay sand is a hiding place that costs you your sense. Pings barely spread i
 
 <!-- SECTION:NOTES:BEGIN -->
 Three patches. Sound carries a quarter as far and a hunter feels you at half the usual distance. Evidence: tests/integration/test_hazards.gd and tests/unit/test_hazard_rules.gd (90 tests pass), 10 minutes of scripted play, frames from tools/capture/hazards_tour.gd looked at. Browser build loaded in Chromium with no errors. Not tried with sound, on a real graphics card, or by the owner yet. Homemade: see Practice.
+
+The owner asked for clay to slow you down as well, which settles that open question. Starts at 60 percent of normal speed, dashes included. Hunters are not slowed. Checked in tests. 192 bot games show no clear change in catches or water.
 <!-- SECTION:NOTES:END -->

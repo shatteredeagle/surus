@@ -5,12 +5,12 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T22:38:14Z'
-updated_date: '2026-12-25T22:54:16Z'
+updated_date: '2026-12-25T23:45:28Z'
 field_updated_at:
   status: '2026-12-25T22:42:41.508Z'
   assignee: '2026-12-25T22:42:41.508Z'
   labels: '2026-12-25T22:38:27.104Z'
-  content: '2026-12-25T22:54:16.555Z'
+  content: '2026-12-25T23:45:28.811Z'
 labels:
   - hoarder
   - homemade
@@ -79,4 +79,6 @@ Dependencies checked against the code: the hunter (018), the play verdict (024) 
 The owner approved building this before the play verdict on SURUS-023, so that the test build includes it. It no longer waits for SURUS-024.
 
 Checked with tools/check.sh (74 tests), captures from tools/capture/hunter_ripples.gd and the browser build. Rests after 8 s without any sound from the hoarder, near or far. Under a ping it shows at a quarter of its brightness, then wakes 1.2 s later. Seen in the dark within 5 m. While resting it feels only 2.5 m, half as far as when awake, so the player can see it first. Still open: the owner plays it.
+
+Owner's first play: likes that it is dark at first and that you hear it before it lights up. The owner also found that a patrolling hunter could be seen but not heard. Cause, measured from the real sound output: digging went silent somewhere between 16 and 20 metres from the hoarder, because the ear is at the camera 7 metres behind, while a ping shows the hunter at 30 metres. On patrol it was also 8 dB quieter and mostly too low for laptop speakers. Fixed: it is heard twice as far as its own ripples are seen (slider), fades more slowly, and has a higher scrape. Measured in the browser build in Chromium: patrol is heard at 4, 12, 20 and 30 metres, and nothing at 60. Not tried in Firefox or on a Mac. Sound walls now muffle what the player hears too, which they did not before.
 <!-- SECTION:NOTES:END -->

@@ -20,5 +20,11 @@ func has(place: Vector3) -> bool:
 	return place.distance_to(from.lerp(to, share)) < radius
 
 
+## 0 in the middle of the current and 1 at its edge.
+func edge_share(place: Vector3) -> float:
+	var side := (place - from).slide(direction())
+	return clampf(side.length() / radius, 0.0, 1.0)
+
+
 func direction() -> Vector3:
 	return from.direction_to(to)

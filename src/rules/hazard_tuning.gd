@@ -34,11 +34,15 @@ extends Resource
 @export var clay_reach := 0.25
 ## How near a hunter must come to feel a hoarder in clay, as a share of normal.
 @export var clay_touch := 0.5
+## How fast the hoarder can move in clay, as a share of normal.
+@export var clay_speed := 0.6
 
 @export_group("Currents")
 @export var current_speed := 20.0
 ## Share of the normal push that still works.
 @export var current_steering := 0.25
+## Brightness of the sand that streams around the hoarder. 0 turns it off.
+@export var grain_brightness := 0.8
 
 @export_group("Loose tunnels")
 ## A noise at least this loud at the tunnel brings it down.

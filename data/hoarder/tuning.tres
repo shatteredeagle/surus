@@ -23,6 +23,7 @@ burrow_quiet_share = 0.5
 burrow_loudness = 0.4
 burrow_reach = 18.0
 burrow_noise_interval = 0.35
+dig_heard_farther = 2.0
 ring_reach = 12.0
 ring_speed = 12.0
 ring_fade = 1.5

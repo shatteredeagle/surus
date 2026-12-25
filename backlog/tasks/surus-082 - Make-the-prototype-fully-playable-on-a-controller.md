@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T21:47:10Z'
-updated_date: '2026-12-25T22:33:20Z'
+updated_date: '2026-12-25T23:45:27Z'
 field_updated_at:
   status: '2026-12-25T21:48:13.786Z'
   labels: '2026-12-25T22:26:47.479Z'
-  content: '2026-12-25T22:33:20.737Z'
+  content: '2026-12-25T23:45:27.997Z'
 labels:
   - hoarder
   - ui
@@ -38,6 +38,8 @@ workflow_history:
     checked: {ac: [1, 2, 3, 4, 5], dod: [2, 3, 4, 5]}
   - at: '2026-12-25T22:33:20Z'
     unchecked: {ac: [1]}
+  - at: '2026-12-25T23:45:27Z'
+    checked: {ac: [6]}
 ---
 
 ## Description
@@ -53,7 +55,7 @@ Early play feedback: burrowing feels good, but steering on a trackpad is not ide
 - [x] #3 Small stick movements steer finely, and stick and mouse speed are live sliders
 - [x] #4 Up and down steering can be inverted while playing
 - [x] #5 No controller button can quit the game by accident
-- [ ] #6 Someone has played it with a real controller on the MacBook
+- [x] #6 Someone has played it with a real controller on the MacBook
 <!-- AC:END -->
 
 ## Definition of Done
@@ -83,4 +85,6 @@ First real play with an 8BitDo over Bluetooth, in a Firefox-based browser on the
 Checked against sources. The controller is an Ultimate 2C Wireless over Bluetooth. Firefox's macOS code has no entry for 8BitDo and numbers axes in the order the hardware lists them, D-pad included. Chromium's macOS table has this model over Bluetooth (301b) with the same button numbers as our fix, the same four stick axes, and right trigger on the accelerator. SDL's macOS entry for 301b agrees. Godot 4.8 has no web mapping for 8BitDo. The fix covers every 8BitDo product number, not only 301b. Not provable without the real controller: that the D-pad is listed first (inferred from the play report, which it fits) and that the right trigger is listed before the left. If the triggers are swapped, the right one still works as an on or off button.
 
 Second real play, still in Waterfox: better, but left and right on the right stick still tilt up and down. At the owner's request there is now a readout page (tools/web/controller.html, published as controller.html) that records what each control really sends, raw and translated. No further mapping change until that readout comes back.
+
+Owner's readout from the real 8BitDo Ultimate 2C over Bluetooth in Waterfox on the Mac, build 1be8d63: all 22 controls correct, including both sticks, the D-pad and the triggers. The mapping needs no change. The earlier wrong stick may have been an old cached copy. The owner has since played the hazards with the controller. Criterion 1 waits for the owner to confirm both sticks in the game itself.
 <!-- SECTION:NOTES:END -->

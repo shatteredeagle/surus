@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T22:39:21Z'
-updated_date: '2026-12-25T23:11:59Z'
+updated_date: '2026-12-25T23:45:28Z'
 field_updated_at:
   status: '2026-12-25T22:58:44.053Z'
   assignee: '2026-12-25T22:58:44.053Z'
-  content: '2026-12-25T23:11:59.558Z'
+  content: '2026-12-25T23:45:28.708Z'
 labels:
   - hoarder
 milestone: m-1
@@ -81,4 +81,6 @@ Card only. It is not approved for building ahead of the play verdict.
 The owner now wants this and the other hazards built for a test (SURUS-093 to SURUS-099), so it no longer waits for the play verdict. The owner also says that you can swim through all sand, special patches included, and that being inside should give an alert (SURUS-099).
 
 Named ringing sand for now. Built with two changes from the suggested values: it is 0.12 as bright as rock because a quarter looked too plain in frames, and it rings again every 1.5 seconds while you move in it, not 5 seconds after leaving. Evidence: tests/integration/test_hazards.gd and tests/unit/test_hazard_rules.gd (90 tests pass), 10 minutes of scripted play, frames from tools/capture/hazards_tour.gd looked at. Browser build loaded in Chromium with no errors. Not tried with sound, on a real graphics card, or by the owner yet. Homemade: see Practice.
+
+Owner's first play: perfectly fine.
 <!-- SECTION:NOTES:END -->

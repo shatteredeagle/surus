@@ -5,9 +5,9 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T22:58:43Z'
-updated_date: '2026-12-25T23:12:00Z'
+updated_date: '2026-12-25T23:45:28Z'
 field_updated_at:
-  content: '2026-12-25T23:12:00.330Z'
+  content: '2026-12-25T23:45:28.606Z'
 labels:
   - hoarder
   - ui
@@ -66,4 +66,6 @@ You should know at once when you have entered special sand, without anything in 
 
 <!-- SECTION:NOTES:BEGIN -->
 Ringing sand pulses once every 1.2 seconds, the others are steady, and a line of text names the sand. Evidence: tests/integration/test_hazards.gd and tests/unit/test_hazard_rules.gd (90 tests pass), 10 minutes of scripted play, frames from tools/capture/hazards_tour.gd looked at. Browser build loaded in Chromium with no errors. Not tried with sound, on a real graphics card, or by the owner yet. Homemade: see Practice.
+
+Owner's first play: ringing sand is perfectly fine as it is. The owner did not say separately whether red reads as being hurt.
 <!-- SECTION:NOTES:END -->

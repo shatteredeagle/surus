@@ -14,6 +14,7 @@ const SHELF_SIZE := Vector3(10, 2, 7)
 const SHELF_DELAY := 0.35
 
 var sand := Sand.PLAIN
+var stream := CurrentGrains.new()
 
 var _tuning: HazardTuning
 var _bus: NoiseBus
@@ -69,6 +70,11 @@ func setup(
 		add_child(tunnel)
 		tunnel.setup(tuning, bus, field, [hoarder, hunter], rock)
 		_tunnels.append(tunnel)
+	add_child(stream)
+	# Its own numbers, so the map does not depend on how many grains there are.
+	var grain_rng := RandomNumberGenerator.new()
+	grain_rng.seed = LAYOUT_SEED
+	stream.setup(hoarder, tuning, grain_rng)
 	_apply_switches()
 
 
@@ -120,9 +126,14 @@ func _physics_process(delta: float) -> void:
 	_until_ring -= delta
 	var place := _hoarder.global_position
 	var now := _sand_at(place)
-	_hoarder.flow = _flow_at(place) if now == Sand.CURRENT else Vector3.ZERO
+	var current := _current_at(place) if now == Sand.CURRENT else null
+	_hoarder.flow = Vector3.ZERO
+	if current != null:
+		_hoarder.flow = current.direction() * _tuning.current_speed
+	stream.follow(current)
 	_hoarder.flow_steering = _tuning.current_steering
 	_hoarder.cover = _tuning.clay_touch if now == Sand.CLAY else 1.0
+	_hoarder.pace = _tuning.clay_speed if now == Sand.CLAY else 1.0
 	if now != sand:
 		sand = now
 		sand_changed.emit(sand)
@@ -139,7 +150,7 @@ func _sand_at(place: Vector3) -> Sand:
 		return Sand.RINGING
 	if _in_clay(place):
 		return Sand.CLAY
-	return Sand.CURRENT if _flow_at(place) != Vector3.ZERO else Sand.PLAIN
+	return Sand.CURRENT if _current_at(place) != null else Sand.PLAIN
 
 
 func _ringing_at(place: Vector3) -> EchoBody:
@@ -158,12 +169,12 @@ func _in_clay(place: Vector3) -> bool:
 	return false
 
 
-func _flow_at(place: Vector3) -> Vector3:
+func _current_at(place: Vector3) -> SandCurrent:
 	if _tuning.currents_on:
 		for current: SandCurrent in _currents:
 			if current.has(place):
-				return current.direction() * _tuning.current_speed
-	return Vector3.ZERO
+				return current
+	return null
 
 
 func _ring(place: Vector3) -> void:

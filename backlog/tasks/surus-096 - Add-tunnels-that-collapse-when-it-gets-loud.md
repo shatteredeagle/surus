@@ -5,9 +5,9 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T22:58:42Z'
-updated_date: '2026-12-25T23:11:59Z'
+updated_date: '2026-12-25T23:45:28Z'
 field_updated_at:
-  content: '2026-12-25T23:11:59.994Z'
+  content: '2026-12-25T23:45:28.513Z'
 labels:
   - hoarder
   - homemade
@@ -67,4 +67,6 @@ A loud noise near a loose tunnel brings its roof down. That can close your way o
 
 <!-- SECTION:NOTES:BEGIN -->
 Two tunnels. One second of rumble, then closed for 20 seconds. Evidence: tests/integration/test_hazards.gd and tests/unit/test_hazard_rules.gd (90 tests pass), 10 minutes of scripted play, frames from tools/capture/hazards_tour.gd looked at. Browser build loaded in Chromium with no errors. Not tried with sound, on a real graphics card, or by the owner yet. Homemade: see Practice.
+
+Owner's first play: could not find the tunnels or tell what they looked like, even with every other hazard off, then found one and called it a hollow cube. It needs a clearer look and more of a hint where it is. No change was asked for yet.
 <!-- SECTION:NOTES:END -->

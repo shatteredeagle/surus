@@ -20,6 +20,8 @@ var flow := Vector3.ZERO
 var flow_steering := 0.25
 ## How near a hunter must come to feel it, as a share of normal.
 var cover := 1.0
+## How fast the sand it is in lets it move, as a share of normal.
+var pace := 1.0
 
 var _stats: HoarderStats
 var _yaw := 0.0
@@ -53,7 +55,7 @@ func _physics_process(delta: float) -> void:
 	heading = BurrowMotion.heading_from(_yaw, _pitch)
 	_dash.tick(delta)
 	var before := velocity
-	var full := _stats.burrow_speed()
+	var full := _stats.burrow_speed() * pace
 	var dashing := _dash.is_active()
 	# Speed left over from a dash is lost quickly, or letting go would glide a long way.
 	var coast := tuning.response if speed() > full else tuning.coast

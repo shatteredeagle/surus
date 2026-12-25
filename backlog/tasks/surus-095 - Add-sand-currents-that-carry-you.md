@@ -5,9 +5,9 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T22:58:42Z'
-updated_date: '2026-12-25T23:11:59Z'
+updated_date: '2026-12-25T23:45:28Z'
 field_updated_at:
-  content: '2026-12-25T23:11:59.897Z'
+  content: '2026-12-25T23:45:28.416Z'
 labels:
   - hoarder
   - homemade
@@ -23,6 +23,8 @@ workflow_history:
     status: In Progress
   - at: '2026-12-25T23:11:59Z'
     checked: {ac: [1, 2, 3, 4], dod: [2, 3, 4, 5]}
+  - at: '2026-12-25T23:45:28Z'
+    checked: {ac: [6]}
 ---
 
 ## Description
@@ -51,6 +53,7 @@ A current is a fast way across the map that you cannot fully control. It carries
 - [x] #3 No current runs through rock, checked in a test
 - [x] #4 It can be switched off in the tuning panel, and then has no effect at all
 - [ ] #5 The owner has played it and said keep, change or drop
+- [x] #6 Inside a current, sand streams around the hoarder in the direction it is carried
 <!-- AC:END -->
 
 ## Definition of Done
@@ -66,4 +69,6 @@ A current is a fast way across the map that you cannot fully control. It carries
 
 <!-- SECTION:NOTES:BEGIN -->
 Three currents, 20 metres per second. They do not move hunters. Evidence: tests/integration/test_hazards.gd and tests/unit/test_hazard_rules.gd (90 tests pass), 10 minutes of scripted play, frames from tools/capture/hazards_tour.gd looked at. Browser build loaded in Chromium with no errors. Not tried with sound, on a real graphics card, or by the owner yet. Homemade: see Practice.
+
+Owner's first play: keep how it feels to be sucked in while fleeing, and how it looks when scanned. The owner asked for more than the edge glow: visible moving sand in a small circle around the character. Built as 44 streaks, fastest in the middle of the current and slowest at its edge, so the slow side is the way out. Brightness is on a slider, and 0 turns it off. Seen in captured frames. No measurable frame cost on a software renderer. Homemade, drawn with Godot's MultiMesh.
 <!-- SECTION:NOTES:END -->

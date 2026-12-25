@@ -9,7 +9,7 @@ const RATE := 22050
 static func make(kind: NoiseEvent.Kind) -> AudioStreamWAV:
 	var recipes: Dictionary[NoiseEvent.Kind, Array] = {
 		NoiseEvent.Kind.PING: [0.7, _ping],
-		NoiseEvent.Kind.DIG: [0.3, _dig],
+		NoiseEvent.Kind.DIG: [0.55, _dig],
 		NoiseEvent.Kind.DRAIN: [0.35, _drain],
 		NoiseEvent.Kind.FOOTSTEP: [0.22, _step],
 		NoiseEvent.Kind.BURROW: [0.4, _burrow],
@@ -58,8 +58,10 @@ static func _rumble(time: float, noise: float) -> float:
 
 
 static func _dig(time: float, noise: float) -> float:
-	var growl := signf(sin(TAU * 47.0 * time)) * 0.3
-	return (noise * 0.5 + growl) * sin(PI * time / 0.3) * 0.8
+	# The scrape is high enough for laptop speakers, which hardly play the growl.
+	var growl := signf(sin(TAU * 47.0 * time)) * 0.24
+	var scrape := noise * (1.0 + 0.6 * sin(TAU * 23.0 * time))
+	return (scrape + growl) * sin(PI * time / 0.55) * 0.8
 
 
 static func _render(seconds: float, wave: Callable) -> AudioStreamWAV:
