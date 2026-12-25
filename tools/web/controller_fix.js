@@ -88,6 +88,11 @@
 			return toStandard(pad, moved.get(pad.index));
 		};
 		navigator.getGamepads = () => Array.from(original(), fix);
+		// For the controller readout page, which shows both sides of the translation.
+		window.surusControllerFix = {
+			rawPads: original,
+			isActive: (pad) => needsFix(pad, navigator.userAgent),
+		};
 		// Godot picks its mapping from the connection event, so that needs the same treatment.
 		window.addEventListener('gamepadconnected', (event) => {
 			if (!needsFix(event.gamepad, navigator.userAgent)) {

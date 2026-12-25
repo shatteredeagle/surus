@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surus controller readout</title>
+<script src="controller_fix.js"></script>
+<style>
+	:root { color-scheme: dark; }
+	body { margin: 0 auto; max-width: 60rem; padding: 1.5rem; background: #0d0b09; color: #eee4d6; font: 16px/1.5 system-ui, sans-serif; }
+	h1 { font-size: 1.4rem; margin: 0; }
+	h2 { font-size: 1rem; margin: 0 0 .5rem; color: #e0aa62; }
+	#ask { font-size: 1.7rem; font-weight: 600; margin: 1.25rem 0 .25rem; min-height: 2.6rem; }
+	#hint { min-height: 1.5rem; color: #b9ab98; }
+	button { font: inherit; padding: .5rem 1rem; margin: .75rem .5rem .75rem 0; border: 1px solid #7a5d36; border-radius: 6px; background: #2a2017; color: inherit; cursor: pointer; }
+	button.main { background: #e0aa62; color: #1a120a; border-color: #e0aa62; font-weight: 600; }
+	button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+	.sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.5rem; margin: 1rem 0; }
+	.values { font: 14px/1.6 ui-monospace, Menlo, monospace; display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+	.on { color: #1a120a; background: #e0aa62; }
+	textarea { box-sizing: border-box; width: 100%; height: 22rem; background: #16120e; color: inherit; border: 1px solid #4a3a26; border-radius: 6px; padding: .75rem; font: 13px/1.5 ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<h1>Surus controller readout</h1>
+<p id="ask" aria-live="polite">Press any button on the controller</p>
+<p id="hint">The browser only shows a controller after you press something on it.</p>
+<button id="skip" type="button">Skip this one</button>
+<button id="again" type="button">Start over</button>
+<button id="copy" type="button" class="main">Copy results</button>
+<div class="sides">
+	<section><h2>Raw, from the browser</h2><div class="values" id="raw"></div></section>
+	<section><h2>What the game gets</h2><div class="values" id="fixed"></div></section>
+</div>
+<h2>Results</h2>
+<textarea id="report" readonly aria-label="Results as text"></textarea>
+<script>
+'use strict';
+// Shows what a controller really sends, so that a wrong layout is fixed from facts.
+// The D-pad comes first, starting with up: some pads report it as one axis that reads 0
+// until it is first used, and up is the direction that stands out from that.
+const STEPS = [
+	['D-pad up', 'button 12'], ['D-pad right', 'button 15'], ['D-pad down', 'button 13'], ['D-pad left', 'button 14'],
+	['Left stick left', 'axis 0 -'], ['Left stick right', 'axis 0 +'], ['Left stick up', 'axis 1 -'], ['Left stick down', 'axis 1 +'],
+	['Right stick left', 'axis 2 -'], ['Right stick right', 'axis 2 +'], ['Right stick up', 'axis 3 -'], ['Right stick down', 'axis 3 +'],
+	['A button', 'button 0'], ['B button', 'button 1'], ['X button', 'button 2'], ['Y button', 'button 3'],
+	['Left bumper (LB)', 'button 4'], ['Right bumper (RB)', 'button 5'], ['Left trigger (LT)', 'button 6'], ['Right trigger (RT)', 'button 7'],
+	['View, left of the middle', 'button 8'], ['Menu, right of the middle', 'button 9'],
+];
+const MOVED = 0.35;
+const HOLD_MS = 350;
+const REST_MS = 350;
+const $ = (id) => document.getElementById(id);
+const fix = window.surusControllerFix;
+let step, results, base, peak, heldSince, restSince, last, info;
+
+const flat = (pad) => {
+	const all = {};
+	pad.axes.forEach((value, i) => { all['axis ' + i] = value; });
+	pad.buttons.forEach((button, i) => { all['button ' + i] = button.value; });
+	return all;
+};
+const gap = (now, before) => Math.max(0, ...Object.keys(now).map((key) => Math.abs(now[key] - (before[key] ?? 0))));
+const moves = (from, to) => Object.keys(to)
+	.map((key) => ({ key, by: to[key] - from[key], value: to[key] }))
+	.filter((move) => Math.abs(move.by) > MOVED).sort((a, b) => Math.abs(b.by) - Math.abs(a.by));
+const name = (move) => move.key.startsWith('axis') ? `${move.key} ${move.by < 0 ? '-' : '+'}` : move.key;
+const list = (found) => found.map((move) => `${name(move)} (${move.value.toFixed(2)})`).join(', ') || 'nothing';
+
+function restart() {
+	step = 0; results = []; base = null; peak = null; heldSince = 0; restSince = 0; last = null;
+}
+
+function record(text) {
+	results.push(text);
+	step += 1;
+	peak = null; heldSince = 0; restSince = 0;
+}
+
+function finishStep() {
+	const raw = moves(base.raw, peak.raw), fixed = moves(base.fixed, peak.fixed);
+	const [label, want] = STEPS[step];
+	const good = fixed.length > 0 && name(fixed[0]) === want;
+	record(`${good ? 'ok   ' : 'WRONG'} ${label}: raw ${list(raw)} | game gets ${list(fixed)} | expected ${want}`);
+}
+
+function follow(raw, fixed, time) {
+	const now = { raw: flat(raw), fixed: flat(fixed) };
+	const steady = last && gap(now.raw, last.raw) < 0.05;
+	last = now;
+	restSince = steady ? (restSince || time) : 0;
+	const settled = restSince && time - restSince > REST_MS;
+	if (!base) {
+		if (settled) { base = now; }
+		return 'Let go of everything for a moment.';
+	}
+	if (step >= STEPS.length) { return 'Press Copy results, then paste the text to Claude.'; }
+	if (heldSince === 0) {
+		if (gap(now.raw, base.raw) <= MOVED) { return 'Hold it for a second, then let go.'; }
+		heldSince = time;
+	}
+	if (time - heldSince < HOLD_MS * 2) {
+		if (!peak || gap(now.raw, base.raw) >= gap(peak.raw, base.raw)) { peak = now; }
+		return 'Got it, keep holding.';
+	}
+	// Triggers may rest somewhere else after their first use, so rest means steady and away
+	// from the peak, not back where it started.
+	if (settled && gap(now.raw, peak.raw) > MOVED) {
+		finishStep();
+		base = now;
+	}
+	return 'Now let go.';
+}
+
+function show(box, pad) {
+	const rows = Object.entries(flat(pad)).map(([key, value]) => {
+		const row = document.createElement('span');
+		row.textContent = `${key.padEnd(9, '\u00a0')} ${value.toFixed(2)}`;
+		row.className = Math.abs(value) > 0.5 ? 'on' : '';
+		return row;
+	});
+	$(box).replaceChildren(...rows);
+}
+
+function report() {
+	const lines = ['Surus controller readout, build BUILD_LABEL', ...(info || ['No controller seen yet.']), ...results];
+	if (last) { lines.push('Raw now: ' + Object.entries(last.raw).map(([key, value]) => `${key}=${value.toFixed(2)}`).join(' ')); }
+	return lines.join('\n');
+}
+
+function frame(time) {
+	const index = Array.from(fix.rawPads()).findIndex((pad) => pad && pad.connected);
+	if (index >= 0) {
+		const raw = fix.rawPads()[index], fixed = navigator.getGamepads()[index];
+		info = [`id: ${raw.id}`, `browser mapping: "${raw.mapping}"`, `fix active: ${fix.isActive(raw) ? 'yes' : 'no'}`,
+			`axes: ${raw.axes.length}, buttons: ${raw.buttons.length}`, `browser: ${navigator.userAgent}`];
+		$('hint').textContent = follow(raw, fixed, time);
+		$('ask').textContent = !base ? 'Hands off the controller' : step < STEPS.length ? `${step + 1} of ${STEPS.length}: ${STEPS[step][0]}` : 'All done';
+		show('raw', raw); show('fixed', fixed);
+	}
+	if (document.activeElement !== $('report')) { $('report').value = report(); }
+	requestAnimationFrame(frame);
+}
+
+$('skip').onclick = () => { if (base && step < STEPS.length) { record(`skip  ${STEPS[step][0]}`); base = null; } };
+$('again').onclick = restart;
+$('copy').onclick = async () => {
+	const text = report();
+	try {
+		await navigator.clipboard.writeText(text);
+	} catch (error) {
+		$('report').value = text; $('report').select(); document.execCommand('copy');
+	}
+	$('copy').textContent = 'Copied';
+	setTimeout(() => { $('copy').textContent = 'Copy results'; }, 1500);
+};
+restart();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

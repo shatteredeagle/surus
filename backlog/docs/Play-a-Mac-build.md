@@ -9,6 +9,8 @@ For the local Claude Code session on the owner's MacBook, or for the owner. Need
 
 Open https://shatteredeagle.github.io/surus/ and click the game once to steer. Esc gives the mouse back. It is rebuilt on every push to `main`. A controller shows up after you press one of its buttons.
 
+If a controller does the wrong things in the browser, open https://shatteredeagle.github.io/surus/controller.html. It asks for each control in turn, shows what the browser really sends, and copies the result as text.
+
 ## Get a Mac build
 
 For now Claude exports the Mac app itself with `tools/export_mac.sh` and sends the zip in chat. Unzip it and see "If macOS blocks the app" below.

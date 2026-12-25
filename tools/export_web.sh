@@ -19,7 +19,10 @@ if grep -qE '^(SCRIPT ERROR|ERROR):' build/export-web.log; then
 	echo "Export failed" >&2
 	exit 1
 fi
-cp tools/web/controller_fix.js build/web/
+cp tools/web/controller_fix.js tools/web/controller.html build/web/
+# The build label in the address stops browsers from using an old copy of the fix.
+sed -i.tmp -e "s|controller_fix.js\"|controller_fix.js?v=$version\"|" -e "s|BUILD_LABEL|$version|" \
+	build/web/index.html build/web/controller.html && rm -f build/web/*.tmp
 grep -q controller_fix.js build/web/index.html || { echo "The page does not load controller_fix.js" >&2; exit 1; }
 for file in index.html index.js index.wasm index.pck; do
 	[ -s "build/web/$file" ] || { echo "Export failed: $file is missing" >&2; exit 1; }
