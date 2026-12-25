@@ -5,15 +5,14 @@ status: To Do
 assignee:
   - '@owner'
 created_date: '2026-12-25T21:10:27Z'
-updated_date: '2026-12-25T22:28:25Z'
+updated_date: '2026-12-25T22:29:12Z'
 field_updated_at:
-  content: '2026-12-25T22:28:25.935Z'
+  content: '2026-12-25T22:29:12.525Z'
 labels:
   - needs-owner
 milestone: m-1
 dependencies:
   - SURUS-022
-  - SURUS-007
   - SURUS-082
   - SURUS-084
 references:

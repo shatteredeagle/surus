@@ -5,9 +5,9 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T22:18:26Z'
-updated_date: '2026-12-25T22:18:27Z'
+updated_date: '2026-12-25T22:29:19Z'
 field_updated_at:
-  content: '2026-12-25T22:18:27.257Z'
+  content: '2026-12-25T22:29:19.546Z'
 labels:
   - tooling
 milestone: m-1
@@ -20,6 +20,8 @@ ordinal: 22600
 workflow_history:
   - at: '2026-12-25T22:18:27Z'
     status: In Progress
+  - at: '2026-12-25T22:29:19Z'
+    checked: {ac: [1, 2, 3]}
 ---
 
 ## Description
@@ -30,9 +32,9 @@ A browser link is the quickest way for the owner to play each new build, with no
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every push to main that passes the checks publishes the browser version to GitHub Pages
-- [ ] #2 Echoes, the surface and shapes seen against it look close to the desktop version side by side
-- [ ] #3 Escape never quits the game in a browser, and the screen says to click to steer
+- [x] #1 Every push to main that passes the checks publishes the browser version to GitHub Pages
+- [x] #2 Echoes, the surface and shapes seen against it look close to the desktop version side by side
+- [x] #3 Escape never quits the game in a browser, and the screen says to click to steer
 - [ ] #4 The owner has played it in a browser with keyboard, trackpad and controller, and heard its sounds
 <!-- AC:END -->
 
@@ -55,4 +57,6 @@ Export without threads, because GitHub Pages cannot send the headers threads nee
 
 <!-- SECTION:NOTES:BEGIN -->
 Threadless export and the Pages actions are the standard way. Rendered with both renderers and compared side by side, and run in Chromium.
+
+GitHub published the browser version from main (commit 4fcdba2). Real play on the MacBook has started; the last criterion waits for sound and controller.
 <!-- SECTION:NOTES:END -->
