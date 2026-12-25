@@ -4,8 +4,12 @@ title: Let quiet hunters go dark
 status: To Do
 assignee: []
 created_date: '2026-12-25T22:38:14Z'
+updated_date: '2026-12-25T22:38:27Z'
+field_updated_at:
+  labels: '2026-12-25T22:38:27.104Z'
 labels:
   - hoarder
+  - homemade
 milestone: m-1
 dependencies:
   - SURUS-086
