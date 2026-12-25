@@ -7,18 +7,19 @@ const RATE := 22050
 
 
 static func make(kind: NoiseEvent.Kind) -> AudioStreamWAV:
-	match kind:
-		NoiseEvent.Kind.PING:
-			return _render(0.7, _ping)
-		NoiseEvent.Kind.DRAIN:
-			return _render(0.35, _drain)
-		NoiseEvent.Kind.FOOTSTEP:
-			return _render(0.22, _step)
-		NoiseEvent.Kind.BURROW:
-			return _render(0.4, _burrow)
-		NoiseEvent.Kind.DASH:
-			return _render(0.5, _dash)
-	return _render(0.3, _dig)
+	var recipes: Dictionary[NoiseEvent.Kind, Array] = {
+		NoiseEvent.Kind.PING: [0.7, _ping],
+		NoiseEvent.Kind.DIG: [0.3, _dig],
+		NoiseEvent.Kind.DRAIN: [0.35, _drain],
+		NoiseEvent.Kind.FOOTSTEP: [0.22, _step],
+		NoiseEvent.Kind.BURROW: [0.4, _burrow],
+		NoiseEvent.Kind.DASH: [0.5, _dash],
+		NoiseEvent.Kind.RING: [1.4, _ring],
+		NoiseEvent.Kind.ECHO: [1.0, _echo],
+		NoiseEvent.Kind.RUMBLE: [1.0, _rumble],
+	}
+	var recipe: Array = recipes[kind]
+	return _render(recipe[0] as float, recipe[1] as Callable)
 
 
 static func _ping(time: float, _noise: float) -> float:
@@ -40,6 +41,20 @@ static func _burrow(time: float, noise: float) -> float:
 
 static func _dash(time: float, noise: float) -> float:
 	return (noise * 0.9 + sin(TAU * 90.0 * time) * 0.3) * exp(-6.0 * time)
+
+
+static func _ring(time: float, _noise: float) -> float:
+	var hum := sin(TAU * 110.0 * time) * 0.6 + sin(TAU * 166.0 * time) * 0.4
+	return hum * exp(-2.2 * time) * minf(time / 0.02, 1.0)
+
+
+static func _echo(time: float, _noise: float) -> float:
+	var beat := 0.5 + 0.5 * cos(TAU * 7.0 * time)
+	return sin(TAU * (620.0 * time - 120.0 * time * time)) * exp(-3.0 * time) * beat
+
+
+static func _rumble(time: float, noise: float) -> float:
+	return (noise * 0.9 + sin(TAU * 38.0 * time) * 0.4) * sin(PI * time)
 
 
 static func _dig(time: float, noise: float) -> float:

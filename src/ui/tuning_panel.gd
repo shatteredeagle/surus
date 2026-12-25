@@ -30,12 +30,37 @@ const SLIDERS: Array[Array] = [
 	[&"ring_reach", "Ripples: reach (metres)", 2.0, 40.0, 1.0],
 	[&"ring_fade", "Ripples: fade (seconds)", 0.2, 6.0, 0.1],
 	[&"ring_brightness", "Ripples: brightness", 0.0, 2.0, 0.05],
+	[&"ringing_faintness", "Ringing sand: brightness", 0.0, 1.0, 0.05],
+	[&"sand_brightness", "Clay, walls, currents: brightness", 0.0, 1.5, 0.05],
+	[&"ringing_reach", "Ringing sand: heard within (metres)", 10.0, 140.0, 5.0],
+	[&"wall_leak", "Sound walls: noise let through", 0.0, 1.0, 0.05],
+	[&"clay_reach", "Clay: how far sound carries", 0.05, 1.0, 0.05],
+	[&"clay_touch", "Clay: how near a hunter feels you", 0.1, 1.0, 0.05],
+	[&"current_speed", "Currents: speed", 5.0, 50.0, 1.0],
+	[&"current_steering", "Currents: steering", 0.0, 1.5, 0.05],
+	[&"tunnel_loudness", "Tunnels: noise that breaks them", 0.1, 1.0, 0.05],
+	[&"tunnel_closed", "Tunnels: closed for (seconds)", 3.0, 60.0, 1.0],
+	[&"shelf_range", "Echo shelves: ping within (metres)", 3.0, 30.0, 1.0],
+	[&"shelf_reach", "Echo shelves: heard within (metres)", 10.0, 140.0, 5.0],
+]
+## Property and label of everything that can be switched off.
+const SWITCHES: Array[Array] = [
+	[&"ringing_on", "Ringing sand"],
+	[&"walls_on", "Sound walls"],
+	[&"clay_on", "Clay sand"],
+	[&"currents_on", "Currents"],
+	[&"tunnels_on", "Loose tunnels"],
+	[&"shelves_on", "Echo shelves"],
+	[&"sereth_on", "Sereth ghosts"],
+	[&"edges_on", "Coloured screen edge"],
 ]
 
 var _tuning: HoarderTuning
-var _hunter: HunterTuning
-var _defaults: HoarderTuning
-var _hunter_defaults: HunterTuning
+## Every tuning the panel edits, and an untouched copy of each.
+var _sources: Array[Resource] = []
+var _defaults: Array[Resource] = []
+var _switches: Dictionary[StringName, Button] = {}
+var _all := Button.new()
 var _scroll := ScrollContainer.new()
 var _sliders: Dictionary[StringName, HSlider] = {}
 var _values: Dictionary[StringName, Label] = {}
@@ -47,11 +72,11 @@ var _entries: Array[Control] = []
 var _selected := 0
 
 
-func setup(tuning: HoarderTuning, hunter: HunterTuning) -> void:
-	_tuning = tuning
-	_hunter = hunter
-	_defaults = tuning.duplicate() as HoarderTuning
-	_hunter_defaults = hunter.duplicate() as HunterTuning
+func setup(sources: Array[Resource]) -> void:
+	_sources = sources
+	_tuning = sources[0] as HoarderTuning
+	for source: Resource in sources:
+		_defaults.append(source.duplicate())
 	var panel := PanelContainer.new()
 	panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
@@ -65,6 +90,10 @@ func setup(tuning: HoarderTuning, hunter: HunterTuning) -> void:
 	panel.add_child(_scroll)
 	_scroll.add_child(rows)
 	rows.add_child(_status)
+	for spec: Array in SWITCHES:
+		_switches[spec[0]] = Button.new()
+		_add_button(rows, _switches[spec[0]], toggle.bind(spec[0]))
+	_add_button(rows, _all, toggle_all)
 	for spec: Array in SLIDERS:
 		_add_slider(rows, spec)
 	_add_button(rows, _invert, toggle_invert)
@@ -96,6 +125,8 @@ func values_as_text() -> String:
 		if not is_equal_approx(value, _default(property)):
 			line += "  (default %s)" % snappedf(_default(property), 0.001)
 		lines.append(line)
+	for spec: Array in SWITCHES:
+		lines.append("%s = %s" % [spec[0], is_on(spec[0] as StringName)])
 	lines.append("invert_pitch = %s" % _tuning.invert_pitch)
 	for device: int in Input.get_connected_joypads():
 		lines.append("controller = %s" % Input.get_joy_name(device))
@@ -106,6 +137,27 @@ func values_as_text() -> String:
 func copy_values() -> void:
 	DisplayServer.clipboard_set(values_as_text())
 	_copy.text = "Copied"
+
+
+func is_on(property: StringName) -> bool:
+	return _source(property).get(property)
+
+
+func toggle(property: StringName) -> void:
+	_source(property).set(property, not is_on(property))
+	_refresh_buttons()
+
+
+## Turns every hazard off, or all of them on if they are off already.
+func toggle_all() -> void:
+	var turn_on := not _any_on()
+	for spec: Array in SWITCHES:
+		_source(spec[0] as StringName).set(spec[0] as StringName, turn_on)
+	_refresh_buttons()
+
+
+func _any_on() -> bool:
+	return SWITCHES.any(func(spec: Array) -> bool: return is_on(spec[0] as StringName))
 
 
 func toggle_invert() -> void:
@@ -142,7 +194,10 @@ func nudge(direction: int) -> void:
 func reset() -> void:
 	for property: StringName in _sliders:
 		_sliders[property].value = _to_slider(property, _default(property))
-	_tuning.invert_pitch = _defaults.invert_pitch
+	_tuning.invert_pitch = (_defaults[0] as HoarderTuning).invert_pitch
+	for spec: Array in SWITCHES:
+		var switch: StringName = spec[0]
+		_source(switch).set(switch, _defaults[_index_of(switch)].get(switch))
 	_refresh_buttons()
 
 
@@ -150,14 +205,21 @@ func slider(property: StringName) -> HSlider:
 	return _sliders[property]
 
 
-## The tuning that holds this number: the hoarder's or the hunter's.
+## Which tuning holds this property.
+func _index_of(property: StringName) -> int:
+	for index: int in _sources.size():
+		if property in _sources[index]:
+			return index
+	push_error("No tuning has %s" % property)
+	return 0
+
+
 func _source(property: StringName) -> Resource:
-	return _tuning if property in _tuning else _hunter
+	return _sources[_index_of(property)]
 
 
 func _default(property: StringName) -> float:
-	var defaults: Resource = _defaults if property in _tuning else _hunter_defaults
-	return defaults.get(property)
+	return _defaults[_index_of(property)].get(property)
 
 
 func _add_slider(rows: VBoxContainer, spec: Array) -> void:
@@ -202,4 +264,8 @@ func _add_button(rows: VBoxContainer, button: Button, action: Callable) -> void:
 
 func _refresh_buttons() -> void:
 	_copy.text = "Copy values"
+	for spec: Array in SWITCHES:
+		var state := "on" if is_on(spec[0] as StringName) else "off"
+		_switches[spec[0]].text = "%s: %s" % [spec[1], state]
+	_all.text = "Turn all hazards off" if _any_on() else "Turn all hazards on"
 	_invert.text = "Up and down: %s" % ("inverted" if _tuning.invert_pitch else "normal")

@@ -5,9 +5,9 @@ status: To Do
 assignee:
   - '@owner'
 created_date: '2026-12-25T21:10:27Z'
-updated_date: '2026-12-25T22:42:41Z'
+updated_date: '2026-12-25T23:12:00Z'
 field_updated_at:
-  content: '2026-12-25T22:42:41.605Z'
+  content: '2026-12-25T23:12:00.439Z'
 labels:
   - needs-owner
 milestone: m-1
@@ -19,6 +19,14 @@ dependencies:
   - SURUS-086
   - SURUS-087
   - SURUS-088
+  - SURUS-089
+  - SURUS-093
+  - SURUS-094
+  - SURUS-095
+  - SURUS-096
+  - SURUS-097
+  - SURUS-098
+  - SURUS-099
 references:
   - 'Design doc section: First prototype'
 documentation:

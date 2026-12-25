@@ -7,10 +7,12 @@ extends Node
 enum Mode { SPEAK, LISTEN }
 
 const MAX_PINGS := 32
+const MAX_WALLS := 4
 
 @export var body_material: ShaderMaterial
 @export var surface_material: ShaderMaterial
 @export var shell_material: ShaderMaterial
+@export var sand_material: ShaderMaterial
 
 var mode := Mode.SPEAK:
 	set(value):
@@ -22,6 +24,7 @@ var mode := Mode.SPEAK:
 var now := 0.0
 var rings := NoiseRings.new()
 
+var _bus: NoiseBus
 var _stats: HoarderStats
 var _listener: Node3D
 var _bodies: Dictionary[int, EchoBody] = {}
@@ -30,10 +33,12 @@ var _reaches: Array[Vector4] = []
 
 
 func setup(bus: NoiseBus, stats: HoarderStats, listener: Node3D) -> void:
+	_bus = bus
 	_stats = stats
 	_listener = listener
 	add_child(rings)
 	rings.setup(stats.tuning, [body_material, surface_material], shell_material)
+	show_walls([])
 	bus.noise_made.connect(_on_noise)
 	_send_uniforms()
 
@@ -53,6 +58,21 @@ func unregister(maker_id: int) -> void:
 	_bodies.erase(maker_id)
 
 
+## Tells the shaders which walls stop pings and ripples.
+func show_walls(walls: Array[SoundWall]) -> void:
+	var ends := PackedVector4Array()
+	var heights := PackedVector2Array()
+	for wall: SoundWall in walls:
+		ends.append(wall.ends())
+		heights.append(Vector2(wall.bottom, wall.top))
+	ends.resize(MAX_WALLS)
+	heights.resize(MAX_WALLS)
+	for material: ShaderMaterial in _lit_materials():
+		material.set_shader_parameter(&"wall_count", walls.size())
+		material.set_shader_parameter(&"wall_ends", ends)
+		material.set_shader_parameter(&"wall_heights", heights)
+
+
 func ping_count() -> int:
 	return _origins.size()
 
@@ -64,7 +84,7 @@ func _on_noise(noise: NoiseEvent) -> void:
 	var body: EchoBody = _bodies.get(noise.maker_id)
 	if body == null:
 		return
-	var heard := noise.loudness_at(_listener.global_position, _stats.hearing())
+	var heard := _bus.loudness_at(noise, _listener.global_position, _stats.hearing())
 	if heard > 0.0:
 		body.sounded(now, sqrt(heard))
 		if noise.kind == NoiseEvent.Kind.DIG:
@@ -81,7 +101,7 @@ func _add_ping(noise: NoiseEvent) -> void:
 
 
 func _send_uniforms() -> void:
-	for material: ShaderMaterial in [body_material, surface_material]:
+	for material: ShaderMaterial in _lit_materials():
 		material.set_shader_parameter(&"now", now)
 		material.set_shader_parameter(&"ping_count", _origins.size())
 		material.set_shader_parameter(&"ping_origin_time", _padded(_origins))
@@ -89,6 +109,10 @@ func _send_uniforms() -> void:
 		material.set_shader_parameter(&"echo_fade", _stats.echo_fade())
 		material.set_shader_parameter(&"ping_speed", _stats.tuning.ping_speed)
 		material.set_shader_parameter(&"ambient", _stats.tuning.ambient_brightness)
+
+
+func _lit_materials() -> Array[ShaderMaterial]:
+	return [body_material, surface_material, sand_material]
 
 
 func _padded(values: Array[Vector4]) -> PackedVector4Array:

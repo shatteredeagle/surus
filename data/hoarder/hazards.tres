@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="HazardTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/rules/hazard_tuning.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+ringing_on = true
+walls_on = true
+clay_on = true
+currents_on = true
+tunnels_on = true
+shelves_on = true
+sereth_on = true
+edges_on = true
+sand_brightness = 0.35
+ringing_count = 8
+ringing_radius = 4.0
+ringing_faintness = 0.12
+ringing_reach = 80.0
+ringing_loudness = 1.0
+ringing_again = 1.5
+wall_leak = 0.2
+clay_reach = 0.25
+clay_touch = 0.5
+current_speed = 20.0
+current_steering = 0.25
+tunnel_loudness = 0.6
+tunnel_warning = 1.0
+tunnel_closed = 20.0
+shelf_range = 10.0
+shelf_reach = 70.0
+sereth_count = 3
+ghost_gone = 20.0

@@ -7,6 +7,9 @@ signal drained(amount: float)
 
 const DRAIN_NOISE_SECONDS := 0.45
 
+## Asked whether something else is at a place already. Unset means nothing is.
+var is_taken := Callable()
+
 var _bus: NoiseBus
 var _stats: HoarderStats
 var _hoarder: Hoarder
@@ -101,6 +104,8 @@ func _free_place(away: float) -> Vector3:
 
 
 func _is_clear(place: Vector3) -> bool:
+	if is_taken.is_valid() and is_taken.call(place, WaterPocket.RADIUS + 1.0):
+		return false
 	for pocket: WaterPocket in _pockets:
 		if pocket.global_position.distance_to(place) < 14.0:
 			return false

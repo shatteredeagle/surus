@@ -1,6 +1,9 @@
 extends GutTest
 ## Sends real device events through the engine, so a broken input map cannot pass.
 
+## The on and off switches and the one for all of them come before the sliders.
+const SWITCH_ROWS := 9
+
 var _phase: HoarderPhase
 
 
@@ -94,6 +97,11 @@ func test_controller_listens_buys_and_works_the_tuning_panel() -> void:
 
 	await _tap(JOY_BUTTON_BACK)
 	assert_true(_phase.panel.visible)
+	await _tap(JOY_BUTTON_DPAD_RIGHT)
+	assert_false(_phase.hazard_tuning.ringing_on, "first row is a switch")
+	await _tap(JOY_BUTTON_DPAD_RIGHT)
+	assert_true(_phase.hazard_tuning.ringing_on)
+	_phase.panel.move_selection(SWITCH_ROWS)
 	var fade := _phase.tuning.echo_fade
 	await _tap(JOY_BUTTON_DPAD_RIGHT)
 	assert_gt(_phase.tuning.echo_fade, fade, "first slider moved")
@@ -104,6 +112,7 @@ func test_controller_listens_buys_and_works_the_tuning_panel() -> void:
 	assert_lt(_phase.tuning.hearing_range, hearing)
 
 	await _tap(JOY_BUTTON_DPAD_UP)
+	_phase.panel.move_selection(-SWITCH_ROWS)
 	await _tap(JOY_BUTTON_DPAD_UP)
 	await _tap(JOY_BUTTON_DPAD_RIGHT)
 	assert_eq(_phase.tuning.echo_fade, fade, "last row resets everything")
@@ -111,6 +120,7 @@ func test_controller_listens_buys_and_works_the_tuning_panel() -> void:
 
 func test_holding_the_dpad_keeps_moving_a_slider() -> void:
 	await _tap(JOY_BUTTON_BACK)
+	_phase.panel.move_selection(SWITCH_ROWS)
 	var fade := _phase.tuning.echo_fade
 	await _tap(JOY_BUTTON_DPAD_RIGHT)
 	var one_press := _phase.tuning.echo_fade - fade

@@ -58,7 +58,8 @@ func setup(
 func _physics_process(delta: float) -> void:
 	var gap := global_position.distance_to(_hoarder.global_position)
 	var resting := brain.is_resting()
-	var touching := gap < (_tuning.rest_touch_range if resting else _tuning.touch_range)
+	var feels := _tuning.rest_touch_range if resting else _tuning.touch_range
+	var touching := gap < feels * _hoarder.cover
 	# The live position is passed on only while touching. Everything else is hearsay.
 	var felt := _hoarder.global_position if touching else Vector3.ZERO
 	brain.tick(delta, global_position, touching, felt)
@@ -123,6 +124,6 @@ func _on_noise(noise: NoiseEvent) -> void:
 	if noise.maker_id != _hoarder.get_instance_id():
 		return
 	brain.stir()
-	var loudness := noise.loudness_at(global_position, 1.4)
+	var loudness := _bus.loudness_at(noise, global_position, 1.4)
 	if loudness > 0.0:
 		brain.hear(noise.position, loudness)

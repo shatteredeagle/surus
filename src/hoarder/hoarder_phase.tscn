@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://src/hoarder/hoarder_phase.gd" id="1"]
 [ext_resource type="Resource" path="res://data/hoarder/tuning.tres" id="2"]
@@ -10,12 +10,16 @@
 [ext_resource type="Material" path="res://data/hoarder/surface_material.tres" id="8"]
 [ext_resource type="Script" path="res://src/rules/upgrade_def.gd" id="9"]
 [ext_resource type="Material" path="res://data/hoarder/shell_material.tres" id="10"]
+[ext_resource type="Material" path="res://data/hoarder/sand_material.tres" id="11"]
+[ext_resource type="Resource" path="res://data/hoarder/hazards.tres" id="12"]
 
 [node name="HoarderPhase" type="Node3D"]
 script = ExtResource("1")
 tuning = ExtResource("2")
 hunter_tuning = ExtResource("3")
+hazard_tuning = ExtResource("12")
 upgrades = Array[ExtResource("9")]([ExtResource("4"), ExtResource("5"), ExtResource("6")])
 body_material = ExtResource("7")
 surface_material = ExtResource("8")
 shell_material = ExtResource("10")
+sand_material = ExtResource("11")

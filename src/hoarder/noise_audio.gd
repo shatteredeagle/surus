@@ -10,6 +10,9 @@ const BUS_VOLUME_DB: Dictionary[NoiseEvent.Kind, float] = {
 	NoiseEvent.Kind.FOOTSTEP: 0.0,
 	NoiseEvent.Kind.BURROW: -6.0,
 	NoiseEvent.Kind.DASH: -5.0,
+	NoiseEvent.Kind.RING: 2.0,
+	NoiseEvent.Kind.ECHO: 2.0,
+	NoiseEvent.Kind.RUMBLE: 2.0,
 }
 ## These can be soft or loud. The rest always sound the same.
 const VARYING: Array[NoiseEvent.Kind] = [NoiseEvent.Kind.DIG, NoiseEvent.Kind.BURROW]

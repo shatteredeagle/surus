@@ -7,6 +7,7 @@ signal emptied(pocket: WaterPocket)
 const RADIUS := 2.4
 ## Water answers a ping from this much farther away than rock, so it is what pings show best.
 const REACH_SCALE := 1.4
+const BRIGHTNESS := 1.9
 
 var amount := 0.0
 
@@ -21,7 +22,7 @@ func setup(water: float, material: Material) -> void:
 	mesh.radius = RADIUS
 	mesh.height = RADIUS * 2.0
 	_body = EchoBody.create(mesh, material, Palette.WATER)
-	_body.set_boost(1.9)
+	_body.set_boost(BRIGHTNESS)
 	_body.set_reach_scale(REACH_SCALE)
 	add_child(_body)
 

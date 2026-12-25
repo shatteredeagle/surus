@@ -5,6 +5,8 @@ extends CharacterBody3D
 const RADIUS := 0.7
 ## How sharply a dash builds speed.
 const DASH_RESPONSE := 18.0
+## How quickly a current takes hold.
+const FLOW_GRIP := 4.0
 ## The hoarder can press against the surface but never leaves the sand.
 const HIGHEST := -0.6
 
@@ -12,6 +14,12 @@ var controls := HoarderControls.new()
 var heading := Vector3.FORWARD
 ## Signed turn speed as a share of the fastest turn, for the camera to lean into.
 var turning := 0.0
+## Speed and direction of the current it is in, or zero.
+var flow := Vector3.ZERO
+## Share of its own push that works in a current.
+var flow_steering := 0.25
+## How near a hunter must come to feel it, as a share of normal.
+var cover := 1.0
 
 var _stats: HoarderStats
 var _yaw := 0.0
@@ -44,6 +52,7 @@ func _physics_process(delta: float) -> void:
 	_pitch = BurrowMotion.turn_toward(_pitch, controls.pitch, max_step)
 	heading = BurrowMotion.heading_from(_yaw, _pitch)
 	_dash.tick(delta)
+	var before := velocity
 	var full := _stats.burrow_speed()
 	var dashing := _dash.is_active()
 	# Speed left over from a dash is lost quickly, or letting go would glide a long way.
@@ -58,6 +67,9 @@ func _physics_process(delta: float) -> void:
 		tuning.grip,
 		delta
 	)
+	if flow != Vector3.ZERO:
+		var wanted := flow + heading * controls.thrust * full * flow_steering
+		velocity = before.lerp(wanted, 1.0 - exp(-FLOW_GRIP * delta))
 	move_and_slide()
 	if position.y > HIGHEST:
 		position.y = HIGHEST

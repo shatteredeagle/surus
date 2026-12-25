@@ -6,10 +6,12 @@ const WALKERS := 4
 
 @export var tuning: HoarderTuning
 @export var hunter_tuning: HunterTuning
+@export var hazard_tuning: HazardTuning
 @export var upgrades: Array[UpgradeDef] = []
 @export var body_material: ShaderMaterial
 @export var surface_material: ShaderMaterial
 @export var shell_material: ShaderMaterial
+@export var sand_material: ShaderMaterial
 ## Off for scripted runs, which steer the hoarder themselves.
 @export var player_controlled := true
 @export var play_seed := 1
@@ -22,6 +24,8 @@ var field := EchoField.new()
 var surface := DesertSurface.new()
 var water := WaterField.new()
 var hunter := Hunter.new()
+var hazards := HazardField.new()
+var edge := SandEdge.new()
 var camera_rig := FollowCamera.new()
 var hud := HoarderHud.new()
 var panel := TuningPanel.new()
@@ -34,6 +38,7 @@ var _until_burrow_noise := 0.0
 func _ready() -> void:
 	tuning = tuning.duplicate() as HoarderTuning
 	hunter_tuning = hunter_tuning.duplicate() as HunterTuning
+	hazard_tuning = hazard_tuning.duplicate() as HazardTuning
 	shop = UpgradeShop.new(upgrades)
 	stats = HoarderStats.new(tuning, shop)
 	var rng := RandomNumberGenerator.new()
@@ -51,6 +56,7 @@ func _ready() -> void:
 	field.body_material = body_material
 	field.surface_material = surface_material
 	field.shell_material = shell_material
+	field.sand_material = sand_material
 	add_child(field)
 	field.setup(bus, stats, hoarder)
 
@@ -61,7 +67,14 @@ func _ready() -> void:
 		add_child(walker)
 		walker.setup(bus, rng)
 
+	add_child(hazards)
+	hazards.setup(hazard_tuning, bus, field, hoarder, hunter, body_material, sand_material)
+	hazards.sand_changed.connect(_on_sand_changed)
+	hazards.ghost_touched.connect(_on_ghost_touched)
+	add_child(edge)
+
 	add_child(water)
+	water.is_taken = hazards.is_taken
 	water.setup(bus, stats, hoarder, body_material, rng)
 	water.drained.connect(shop.earn)
 
@@ -78,12 +91,13 @@ func _ready() -> void:
 	add_child(hud)
 	hud.setup(shop)
 	add_child(panel)
-	panel.setup(tuning, hunter_tuning)
+	panel.setup([tuning, hunter_tuning, hazard_tuning])
 	if player_controlled:
 		_add_player()
 
 
 func _physics_process(delta: float) -> void:
+	edge.visible = hazard_tuning.edges_on
 	_until_ping -= delta
 	_make_burrow_noise(delta)
 
@@ -142,7 +156,8 @@ func _make_burrow_noise(delta: float) -> void:
 	var loudness := BurrowNoise.loudness(
 		hoarder.speed() / stats.burrow_speed(), hoarder.controls.thrust, tuning.burrow_quiet_share
 	)
-	if loudness <= 0.0 or _until_burrow_noise > 0.0:
+	# A current carries it, so it makes no sound of its own.
+	if hoarder.flow != Vector3.ZERO or loudness <= 0.0 or _until_burrow_noise > 0.0:
 		return
 	_until_burrow_noise = tuning.burrow_noise_interval
 	bus.make(
@@ -152,6 +167,14 @@ func _make_burrow_noise(delta: float) -> void:
 		tuning.burrow_loudness * loudness,
 		hoarder.get_instance_id()
 	)
+
+
+func _on_sand_changed(sand: HazardField.Sand) -> void:
+	edge.enter(sand)
+
+
+func _on_ghost_touched() -> void:
+	hud.say("Only a Sereth ghost")
 
 
 func _on_caught(by: Hunter) -> void:

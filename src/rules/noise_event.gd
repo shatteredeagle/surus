@@ -3,7 +3,7 @@ extends RefCounted
 ## One noise, frozen at the moment it was made. It stores where the maker was and an ID,
 ## never the maker itself, so nobody can read a live position through a noise.
 
-enum Kind { PING, DIG, DRAIN, FOOTSTEP, BURROW, DASH }
+enum Kind { PING, DIG, DRAIN, FOOTSTEP, BURROW, DASH, RING, ECHO, RUMBLE }
 
 var kind: Kind
 var position: Vector3
