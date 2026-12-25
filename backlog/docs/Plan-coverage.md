@@ -8,7 +8,7 @@ How the design doc maps to cards. Update it when a section gains or loses cards.
 ## Milestones in build order
 
 1. **Foundations** (8 cards): A repo any worker can build, test and look at, with a Mac build on every push.
-2. **Prototype: burrowing by sound** (19 cards): One gray-box hoarder scene that answers: does moving through dark sand by sound feel good for ten minutes? Nothing after this milestone starts until the owner has played it. If it fails, change the movement or the view first.
+2. **Prototype: burrowing by sound** (22 cards): One gray-box hoarder scene that answers: does moving through dark sand by sound feel good for ten minutes? Nothing after this milestone starts until the owner has played it. If it fails, change the movement or the view first.
 3. **Leviathan: feast and starve** (15 cards): The payoff phase: huge momentum, filter feeding, a hunger clock and listening. Ends when the food runs out.
 4. **Burst payout and prestige** (6 cards): The run-end burst pays the permanent currency, which makes the small upgrades better and unlocks automation.
 5. **Mote: calm drift** (6 cards): The opening phase: drift, absorb, join, avoid. Can be fully abstract.
@@ -38,7 +38,7 @@ The order follows the design doc: prototype, then the leviathan with its hunger 
 | Planets | SURUS-064 Describe a planet entirely in data, SURUS-066 Show the planet changing between lives, SURUS-067 Leave a finished planet for a new one, SURUS-068 Build a second planet that feels different, SURUS-069 Build the planet where the leviathan is hunted, SURUS-070 Play all planets and give a verdict |
 | Lore check and names | SURUS-071 Choose the shipped names, SURUS-075 Design original creatures, SURUS-081 Publish a versioned release |
 | Checked against established practice | SURUS-073 Shade the dunes like real sand |
-| Play feedback, not in the design | SURUS-082 Make the prototype fully playable on a controller, SURUS-083 Try an upgrade that makes water and hunters glow faintly, SURUS-084 Play the prototype in a browser, SURUS-085 Make the hunter faster the more noise you make |
+| Play feedback, not in the design | SURUS-082 Make the prototype fully playable on a controller, SURUS-083 Try an upgrade that makes water and hunters glow faintly, SURUS-084 Play the prototype in a browser, SURUS-085 Make the hunter faster the more noise you make, SURUS-086 Add a dash that is fast and loud, SURUS-087 Show hunter noise as ripples that paint the area around it, SURUS-088 Let quiet hunters go dark |
 
 ## Added by Claude, not in the design doc
 

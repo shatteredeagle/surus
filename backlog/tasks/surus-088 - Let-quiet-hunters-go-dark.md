@@ -1,0 +1,59 @@
+---
+id: SURUS-088
+title: Let quiet hunters go dark
+status: To Do
+assignee: []
+created_date: '2026-12-25T22:38:14Z'
+labels:
+  - hoarder
+milestone: m-1
+dependencies:
+  - SURUS-086
+  - SURUS-087
+priority: high
+type: feature
+ordinal: 24800
+workflow_history:
+  - at: '2026-12-25T22:38:15Z'
+    status: To Do
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Silence should feel safe without being safe. The owner wants quiet to lull the player into a false sense of security, until a dash lights the hunters up again, possibly right next to them.
+
+**Behaviour:** hunters are hard to see unless they are moving. When you have made no noise for a while they settle and go completely dark, unless you are right on top of them. When you are loud again they move, make noise, and light up.
+
+**Settled by the owner:** a ping still shows a hunter that is keeping still, but only faintly. Getting caught should feel like your own mistake, not bad luck.
+
+**In scope:** a resting state for the hunter, and how brightly it shows. **Out of scope:** the dash (SURUS-086) and ripples (SURUS-087).
+
+**Start here:** `src/rules/hunter_brain.gd` has no resting state: with nothing to hear, the hunter wanders and never stops. `src/hoarder/hunter.gd` makes a digging noise about once a second even then, which is what lights it up. Its extra brightness under a ping is set there too.
+
+**Check it by:** unit tests for the resting state, `tools/soak.sh`, and `tools/capture.sh` frames of a resting hunter near, far, and under a ping.
+
+**Practice:** enemies that show only when they make noise are established: search excerpts from reviews of Stifled describe it. No source was found for hunters that go dark because the player is quiet, so treat that link as homemade.
+
+**OPEN, values to tune:** how long "a while" is, how close "right on top of them" is, and how faint a resting hunter is under a ping. Suggested start: 8 seconds, 5 metres (the distance at which it feels you today), and a quarter of its normal brightness.
+**OPEN:** does a resting hunter still catch you if you bump into it? Suggested default: yes.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 After the player has been quiet for a set time, a hunter with nothing to chase stops, makes no noise and goes completely dark, checked in tests
+- [ ] #2 Within a set short distance, a resting hunter can be seen without a ping
+- [ ] #3 A ping shows a resting hunter clearly fainter than a moving one, but still visible in captured frames
+- [ ] #4 A loud noise it can hear, such as a dash, makes it move and light up again
+- [ ] #5 The quiet time, the short distance and the faintness are in the data file and on sliders in the tuning panel
+- [ ] #6 The owner has played it and said whether being caught feels fair
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 tools/check.sh passes locally (format, lint, import, full GUT suite) and CI is green on the pushed commit
+- [ ] #2 Game rules live in node-free scripts under src/rules with GUT tests; tunable numbers live in data files, not code
+- [ ] #3 Anything visible was run and looked at (tools/capture.sh or a real play session), not only tested headless
+- [ ] #4 Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade
+- [ ] #5 Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names
+<!-- DOD:END -->
