@@ -4,11 +4,17 @@ title: Show hunter noise as ripples that paint the area around it
 status: To Do
 assignee: []
 created_date: '2026-12-25T22:38:14Z'
+updated_date: '2026-12-25T22:39:22Z'
+field_updated_at:
+  content: '2026-12-25T22:39:22.045Z'
 labels:
   - hoarder
 milestone: m-1
 dependencies:
-  - SURUS-085
+  - SURUS-012
+  - SURUS-013
+  - SURUS-018
+  - SURUS-024
 priority: high
 type: feature
 ordinal: 24700
@@ -57,3 +63,9 @@ You should be able to see how loud a hunter is, and its noise should show you th
 - [ ] #4 Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade
 - [ ] #5 Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Dependencies checked against the code: noise (012), echo drawing (013), the hunter (018) and the play verdict (024). It does not need SURUS-085: ripples follow the loudness of each noise, which exists already.
+<!-- SECTION:NOTES:END -->

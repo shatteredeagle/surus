@@ -4,16 +4,18 @@ title: Let quiet hunters go dark
 status: To Do
 assignee: []
 created_date: '2026-12-25T22:38:14Z'
-updated_date: '2026-12-25T22:38:27Z'
+updated_date: '2026-12-25T22:39:22Z'
 field_updated_at:
   labels: '2026-12-25T22:38:27.104Z'
+  content: '2026-12-25T22:39:22.126Z'
 labels:
   - hoarder
   - homemade
 milestone: m-1
 dependencies:
+  - SURUS-018
+  - SURUS-024
   - SURUS-086
-  - SURUS-087
 priority: high
 type: feature
 ordinal: 24800
@@ -61,3 +63,9 @@ Silence should feel safe without being safe. The owner wants quiet to lull the p
 - [ ] #4 Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade
 - [ ] #5 Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Dependencies checked against the code: the hunter (018), the play verdict (024) and the dash (086), which wakes the hunters. It does not need the ripples (087), but both change how a hunter is drawn, so do not build them at the same time.
+<!-- SECTION:NOTES:END -->

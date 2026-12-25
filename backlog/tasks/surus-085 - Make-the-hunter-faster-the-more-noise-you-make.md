@@ -4,14 +4,15 @@ title: Make the hunter faster the more noise you make
 status: To Do
 assignee: []
 created_date: '2026-12-25T22:30:45Z'
-updated_date: '2026-12-25T22:38:14Z'
+updated_date: '2026-12-25T22:39:22Z'
 field_updated_at:
-  content: '2026-12-25T22:38:14.013Z'
+  content: '2026-12-25T22:39:22.213Z'
 labels:
   - hoarder
   - homemade
 milestone: m-1
 dependencies:
+  - SURUS-012
   - SURUS-018
   - SURUS-024
 priority: high

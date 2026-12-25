@@ -4,10 +4,16 @@ title: Add a dash that is fast and loud
 status: To Do
 assignee: []
 created_date: '2026-12-25T22:38:14Z'
+updated_date: '2026-12-25T22:39:21Z'
+field_updated_at:
+  content: '2026-12-25T22:39:21.961Z'
 labels:
   - hoarder
 milestone: m-1
 dependencies:
+  - SURUS-009
+  - SURUS-012
+  - SURUS-024
   - SURUS-085
 priority: high
 type: feature
@@ -55,3 +61,9 @@ The hoarder needs a way to get out of trouble that also causes trouble. The owne
 - [ ] #4 Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade
 - [ ] #5 Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Dependencies checked against the code: movement (009), noise (012), the play verdict (024), and the hunter speed rule (085), which gives the dash its risk.
+<!-- SECTION:NOTES:END -->
