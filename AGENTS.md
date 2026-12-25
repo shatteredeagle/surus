@@ -9,7 +9,7 @@ Surus is a native 3D game about the life cycle of a sand creature: mote, then ho
 
 1. `git fetch`, then `backlog task list --ready --unassigned --limit 1`. The first card is the next one. Cards assigned to `@owner` need the owner's own judgement; never do them for the owner.
 2. Claim it: `backlog task edit SURUS-NNN -s "In Progress" -a @your-name`, record a short `--plan`, commit and push. Other workers see claims on pushed branches.
-3. Build it. Keep to the card. Work you discover becomes a note on the card, or a question with `backlog task ask`.
+3. Build it. Keep to the card. Work you discover becomes a note on the card, or a question with `backlog task ask`. Every new idea the owner has for the game gets its own card. A card records an idea and is not a go-ahead to build it.
 4. Finish it: check each criterion only with evidence, write `--final-summary`, set it to Done. Commit as `SURUS-NNN: what changed`.
 5. If nothing is ready and unassigned, stop and say which `@owner` card is blocking.
 

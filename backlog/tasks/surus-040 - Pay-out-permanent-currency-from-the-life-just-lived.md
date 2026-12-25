@@ -4,15 +4,16 @@ title: Pay out permanent currency from the life just lived
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:33Z'
-updated_date: '2026-12-25T22:27:42Z'
+updated_date: '2026-12-25T22:42:40Z'
 field_updated_at:
-  content: '2026-12-25T22:27:42.165Z'
+  content: '2026-12-25T22:42:40.142Z'
 labels:
   - economy
   - rules
 milestone: m-3
 dependencies:
   - SURUS-039
+  - SURUS-091
 references:
   - 'Design doc section: Upgrades and prestige'
 priority: high

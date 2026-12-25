@@ -4,9 +4,9 @@ title: Join the three phases into one life
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:38Z'
-updated_date: '2026-12-25T22:28:25Z'
+updated_date: '2026-12-25T22:42:40Z'
 field_updated_at:
-  content: '2026-12-25T22:28:25.331Z'
+  content: '2026-12-25T22:42:40.231Z'
 labels:
   - rules
 milestone: m-5
@@ -14,6 +14,7 @@ dependencies:
   - SURUS-051
   - SURUS-045
   - SURUS-042
+  - SURUS-091
 references:
   - 'Design doc section: The loop'
 priority: high

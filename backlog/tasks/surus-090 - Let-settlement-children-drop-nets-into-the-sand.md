@@ -4,14 +4,16 @@ title: Let settlement children drop nets into the sand
 status: To Do
 assignee: []
 created_date: '2026-12-25T22:39:21Z'
-updated_date: '2026-12-25T22:39:32Z'
+updated_date: '2026-12-25T22:42:40Z'
 field_updated_at:
-  content: '2026-12-25T22:39:32.268Z'
+  content: '2026-12-25T22:42:40.047Z'
 labels:
   - hoarder
 milestone: m-5
 dependencies:
   - SURUS-056
+  - SURUS-086
+  - SURUS-091
 priority: medium
 type: feature
 ordinal: 56500
@@ -27,7 +29,9 @@ The people walking on the surface look good from below, and the owner would like
 
 **Behaviour:** you see the children's footsteps as echoes above you. You do not see what they dropped or where. A ping shows it only very faintly. So a place where footsteps stopped for a while is the warning sign.
 
-**In scope:** one kind of net, dropped by the children of SURUS-056, and what happens when you swim into it. **Out of scope:** other traps, final models (SURUS-075), and the children's own hunting, which is SURUS-056.
+**Settled by the owner:** you can struggle free of a net, so a net never ends the run.
+
+**In scope:** one kind of net, dropped by the children of SURUS-056, being caught in it, and struggling free. **Out of scope:** other traps, final models (SURUS-075), and the children's own hunting, which is SURUS-056.
 
 **Start here:** `src/hoarder/walker.gd` moves people on the surface and makes their footsteps. Water pockets in `src/hoarder/water_pocket.gd` show how a thing sits in the sand and answers a ping.
 
@@ -35,7 +39,7 @@ The people walking on the surface look good from below, and the owner would like
 
 **Practice:** hidden traps are common, and advice on trap design is to always give a clue the player could have noticed. Here the clues are the footsteps that stop and the faint echo. Both must work before nets are added in number.
 
-**OPEN, ask the owner before building:** what being caught does. Suggested default: you are held for about 2 seconds, struggling makes noise, and some water is lost. Nobody is shown hurting or being hurt, as on SURUS-056.
+**OPEN, ask the owner before building:** how you struggle free, and what it costs. Suggested default: press the dash button a few times. Each press makes noise and costs a little water. What water loss means depends on SURUS-091. Nobody is shown hurting or being hurt, as on SURUS-056.
 **OPEN:** what else they drop. Suggested default: only nets at first.
 **OPEN:** does dropping a net make a sound you can hear? Suggested default: yes, a soft one, for players who listen closely.
 **OPEN, values to tune:** how faint a net is under a ping, how many can lie in the sand, and how long they stay.

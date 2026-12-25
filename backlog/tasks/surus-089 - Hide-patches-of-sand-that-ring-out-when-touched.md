@@ -4,6 +4,9 @@ title: Hide patches of sand that ring out when touched
 status: To Do
 assignee: []
 created_date: '2026-12-25T22:39:21Z'
+updated_date: '2026-12-25T22:42:41Z'
+field_updated_at:
+  content: '2026-12-25T22:42:41.696Z'
 labels:
   - hoarder
 milestone: m-1
@@ -61,3 +64,9 @@ Moving without thinking should have a price. The owner wants patches of a specia
 - [ ] #4 Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade
 - [ ] #5 Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Card only. It is not approved for building ahead of the play verdict.
+<!-- SECTION:NOTES:END -->

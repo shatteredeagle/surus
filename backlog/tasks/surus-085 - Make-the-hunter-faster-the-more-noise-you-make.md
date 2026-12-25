@@ -1,12 +1,15 @@
 ---
 id: SURUS-085
 title: Make the hunter faster the more noise you make
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-25T22:30:45Z'
-updated_date: '2026-12-25T22:39:22Z'
+updated_date: '2026-12-25T22:42:40Z'
 field_updated_at:
-  content: '2026-12-25T22:39:22.213Z'
+  content: '2026-12-25T22:42:40.623Z'
+  status: '2026-12-25T22:42:40.623Z'
+  assignee: '2026-12-25T22:42:40.623Z'
 labels:
   - hoarder
   - homemade
@@ -14,13 +17,15 @@ milestone: m-1
 dependencies:
   - SURUS-012
   - SURUS-018
-  - SURUS-024
 priority: high
 type: feature
 ordinal: 24500
 workflow_history:
   - at: '2026-12-25T22:30:46Z'
     status: To Do
+  - at: '2026-12-25T22:42:40Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -65,3 +70,9 @@ The owner found the hunter far too easy to outrun: it can be escaped almost at o
 - [ ] #4 Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade
 - [ ] #5 Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+The owner approved building this before the play verdict on SURUS-023, so that the test build includes it. It no longer waits for SURUS-024.
+<!-- SECTION:NOTES:END -->

@@ -1,12 +1,15 @@
 ---
 id: SURUS-087
 title: Show hunter noise as ripples that paint the area around it
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-25T22:38:14Z'
-updated_date: '2026-12-25T22:39:22Z'
+updated_date: '2026-12-25T22:42:41Z'
 field_updated_at:
-  content: '2026-12-25T22:39:22.045Z'
+  content: '2026-12-25T22:42:41.211Z'
+  status: '2026-12-25T22:42:41.211Z'
+  assignee: '2026-12-25T22:42:41.211Z'
 labels:
   - hoarder
 milestone: m-1
@@ -14,13 +17,15 @@ dependencies:
   - SURUS-012
   - SURUS-013
   - SURUS-018
-  - SURUS-024
 priority: high
 type: feature
 ordinal: 24700
 workflow_history:
   - at: '2026-12-25T22:38:14Z'
     status: To Do
+  - at: '2026-12-25T22:42:41Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -68,4 +73,6 @@ You should be able to see how loud a hunter is, and its noise should show you th
 
 <!-- SECTION:NOTES:BEGIN -->
 Dependencies checked against the code: noise (012), echo drawing (013), the hunter (018) and the play verdict (024). It does not need SURUS-085: ripples follow the loudness of each noise, which exists already.
+
+The owner approved building this before the play verdict on SURUS-023, so that the test build includes it. It no longer waits for SURUS-024.
 <!-- SECTION:NOTES:END -->

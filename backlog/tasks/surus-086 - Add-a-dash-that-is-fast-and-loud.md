@@ -1,19 +1,21 @@
 ---
 id: SURUS-086
 title: Add a dash that is fast and loud
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-25T22:38:14Z'
-updated_date: '2026-12-25T22:39:21Z'
+updated_date: '2026-12-25T22:42:40Z'
 field_updated_at:
-  content: '2026-12-25T22:39:21.961Z'
+  content: '2026-12-25T22:42:40.918Z'
+  status: '2026-12-25T22:42:40.918Z'
+  assignee: '2026-12-25T22:42:40.918Z'
 labels:
   - hoarder
 milestone: m-1
 dependencies:
   - SURUS-009
   - SURUS-012
-  - SURUS-024
   - SURUS-085
 priority: high
 type: feature
@@ -21,6 +23,9 @@ ordinal: 24600
 workflow_history:
   - at: '2026-12-25T22:38:14Z'
     status: To Do
+  - at: '2026-12-25T22:42:40Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -66,4 +71,6 @@ The hoarder needs a way to get out of trouble that also causes trouble. The owne
 
 <!-- SECTION:NOTES:BEGIN -->
 Dependencies checked against the code: movement (009), noise (012), the play verdict (024), and the hunter speed rule (085), which gives the dash its risk.
+
+The owner approved building this before the play verdict on SURUS-023, so that the test build includes it. It no longer waits for SURUS-024.
 <!-- SECTION:NOTES:END -->

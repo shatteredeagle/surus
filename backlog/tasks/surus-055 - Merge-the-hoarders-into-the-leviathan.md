@@ -4,9 +4,9 @@ title: Merge the hoarders into the leviathan
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:39Z'
-updated_date: '2026-12-25T22:27:44Z'
+updated_date: '2026-12-25T22:42:40Z'
 field_updated_at:
-  content: '2026-12-25T22:27:44.460Z'
+  content: '2026-12-25T22:42:40.326Z'
 labels:
   - hoarder
   - leviathan
@@ -14,6 +14,7 @@ milestone: m-5
 dependencies:
   - SURUS-052
   - SURUS-053
+  - SURUS-091
 references:
   - 'Design doc section: The three phases'
 priority: high

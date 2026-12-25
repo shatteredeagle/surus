@@ -1,20 +1,22 @@
 ---
 id: SURUS-088
 title: Let quiet hunters go dark
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-25T22:38:14Z'
-updated_date: '2026-12-25T22:39:22Z'
+updated_date: '2026-12-25T22:42:41Z'
 field_updated_at:
   labels: '2026-12-25T22:38:27.104Z'
-  content: '2026-12-25T22:39:22.126Z'
+  content: '2026-12-25T22:42:41.508Z'
+  status: '2026-12-25T22:42:41.508Z'
+  assignee: '2026-12-25T22:42:41.508Z'
 labels:
   - hoarder
   - homemade
 milestone: m-1
 dependencies:
   - SURUS-018
-  - SURUS-024
   - SURUS-086
 priority: high
 type: feature
@@ -22,6 +24,9 @@ ordinal: 24800
 workflow_history:
   - at: '2026-12-25T22:38:15Z'
     status: To Do
+  - at: '2026-12-25T22:42:41Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -68,4 +73,6 @@ Silence should feel safe without being safe. The owner wants quiet to lull the p
 
 <!-- SECTION:NOTES:BEGIN -->
 Dependencies checked against the code: the hunter (018), the play verdict (024) and the dash (086), which wakes the hunters. It does not need the ripples (087), but both change how a hunter is drawn, so do not build them at the same time.
+
+The owner approved building this before the play verdict on SURUS-023, so that the test build includes it. It no longer waits for SURUS-024.
 <!-- SECTION:NOTES:END -->
