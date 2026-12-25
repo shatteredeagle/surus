@@ -4,9 +4,9 @@ title: Spend permanent currency between lives
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:34Z'
-updated_date: '2026-12-25T21:32:59Z'
+updated_date: '2026-12-25T22:27:42Z'
 field_updated_at:
-  content: '2026-12-25T21:32:59.358Z'
+  content: '2026-12-25T22:27:42.471Z'
 labels:
   - economy
   - ui
@@ -26,15 +26,25 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The space between runs is where the permanent layer is bought. Its main job is to make the small upgrades better.
+The space between lives is where the permanent layer is bought. Its main job is to make the small upgrades better, so each new life starts stronger and moves faster.
+
+**In scope:** the screen, the first permanent upgrades and applying them. **Out of scope:** the auto-buyer (SURUS-043), the ghost trail (SURUS-044), planet upgrades (SURUS-067), final names (SURUS-071).
+
+**Start here:** `src/rules/progress.gd` (from SURUS-041) holds residue. Reuse `src/rules/upgrade_def.gd` and `src/rules/upgrade_shop.gd` for pricing, with files in `data/permanent/` (new). The screen is `src/ui/between_lives.gd` (new), opened after `src/ui/life_summary.gd` (from SURUS-038). Put its words in one file, `data/text/names.tres` (new), because the shipped names are not chosen (decision-002).
+
+**Check it by:** unit tests that a purchase changes the next life's stats, and captures of the screen with little and with plenty of residue.
+
+**OPEN:** which permanent upgrades come first. Suggested default: "small upgrades are 10 percent stronger", which applies to every phase, including the mote later, plus one that starts a life with a little currency.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A screen after the burst lists permanent upgrades with price and effect
-- [ ] #2 At least one permanent upgrade strengthens each phase's small upgrades
-- [ ] #3 A purchase is felt in the very next life
-- [ ] #4 The labels come from one place, so names can change later
+- [ ] #1 After the summary, a screen lists permanent upgrades with price, effect and level owned
+- [ ] #2 At least one permanent upgrade strengthens each phase's small upgrades, and it needs no new code when a phase is added
+- [ ] #3 A test shows a purchase changes the stats of the very next life
+- [ ] #4 The player can always go on without buying anything
+- [ ] #5 The screen works with mouse, keyboard and controller
+- [ ] #6 All names on it come from one file
 <!-- AC:END -->
 
 ## Definition of Done

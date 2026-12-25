@@ -4,9 +4,9 @@ title: Make people and machines flee or get swallowed
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:32Z'
-updated_date: '2026-12-25T21:32:59Z'
+updated_date: '2026-12-25T22:27:41Z'
 field_updated_at:
-  content: '2026-12-25T21:32:59.345Z'
+  content: '2026-12-25T22:27:41.579Z'
 labels:
   - leviathan
   - proposed
@@ -27,14 +27,23 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Everyone is afraid of you now. They show the leviathan's power and are not food, so they must not become the best way to live longer.
+Everyone is afraid of you now. People and machines on the surface show the leviathan's power. They are proposed as scenery you swallow by accident. They are not food, so they must never become the best way to live longer.
+
+**In scope:** surface people and machines that hear, flee, make noise and can be swallowed. **Out of scope:** hunters that fight back (SURUS-069), hunters of the hoarder (SURUS-056), final models (SURUS-075).
+
+**Start here:** `src/hoarder/walker.gd` already crosses the surface and makes footstep noises. The hunter in `src/rules/hunter_brain.gd` shows how to react to a heard place. Make a fleeing version of that in `src/rules/flee_brain.gd` (new). The leviathan must itself make noise on the shared bus in `src/rules/noise_bus.gd`, louder with speed.
+
+**Check it by:** `tests/unit/test_flee_brain.gd` (new), a test that swallowing leaves energy unchanged, and captures of a breach near a camp.
+
+**OPEN:** are children among those who can be swallowed? Suggested default: no. In this phase show only adults and machines, and show no gore.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Surface people and machines run when they hear the leviathan
-- [ ] #2 Those caught in the open mouth are swallowed and give no energy
-- [ ] #3 Fleeing makes noise that the leviathan can hear
+- [ ] #1 Surface people and machines run away from where they heard the leviathan, not from its live position
+- [ ] #2 Those caught in the open mouth are swallowed and give no energy, growth or currency, checked in a test
+- [ ] #3 Fleeing makes noise that the leviathan can hear and see
+- [ ] #4 They calm down some time after the leviathan has gone quiet
 <!-- AC:END -->
 
 ## Definition of Done

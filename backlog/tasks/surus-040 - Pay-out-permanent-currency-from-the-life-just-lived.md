@@ -4,9 +4,9 @@ title: Pay out permanent currency from the life just lived
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:33Z'
-updated_date: '2026-12-25T21:32:59Z'
+updated_date: '2026-12-25T22:27:42Z'
 field_updated_at:
-  content: '2026-12-25T21:32:59.353Z'
+  content: '2026-12-25T22:27:42.165Z'
 labels:
   - economy
   - rules
@@ -26,15 +26,24 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-A bigger life pays more, but each doubling must pay less than double, or one long run beats many. Shipped idle games use square or cube roots.
+The burst pays residue, the permanent currency. A bigger life pays more, but doubling a life must pay less than double. Otherwise one endless run beats many, and the loop of lives stops making sense.
+
+**In scope:** the payout rule, its data, a place to hold residue, and the payout line on the summary. **Out of scope:** what resets (SURUS-041), spending it (SURUS-042), saving it (SURUS-045), tuning the curve over many lives (SURUS-058).
+
+**Start here:** `src/rules/life_record.gd` (from SURUS-038) is the input. Add `src/rules/payout.gd` (new), `src/rules/payout_tuning.gd` (new) and `data/economy/payout.tres` (new). Show the result in `src/ui/life_summary.gd` (from SURUS-038). Shipped idle games use square or cube roots, so this is an established pattern. Ordinary numbers are enough.
+
+**Check it by:** `tests/unit/test_payout.gd` (new), and a capture of the summary for a short and a long life.
+
+**OPEN:** what counts as a bigger life. The design says only that a larger life pays more. Suggested default: a weighted sum of food eaten, time lived and largest size, with the weights in data, then a square root, rounded down. A first life should pay enough for one permanent upgrade.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The payout is a fractional power of what the run earned, with the exponent in a data file
-- [ ] #2 A longer or larger life never pays less
-- [ ] #3 The summary shows how the payout was reached
-- [ ] #4 Tests cover zero, tiny and very large lives
+- [ ] #1 The payout is a fractional power of what the run earned, with the exponent and weights in the data file
+- [ ] #2 Raising any one part of a life never lowers the payout, and doubling the whole score pays less than double
+- [ ] #3 The summary shows what the life earned and how that became residue
+- [ ] #4 Each life is paid exactly once
+- [ ] #5 Tests cover zero, tiny and very large lives, and none gives a negative or invalid number
 <!-- AC:END -->
 
 ## Definition of Done

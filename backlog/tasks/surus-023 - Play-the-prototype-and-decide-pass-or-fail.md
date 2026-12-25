@@ -5,9 +5,9 @@ status: To Do
 assignee:
   - '@owner'
 created_date: '2026-12-25T21:10:27Z'
-updated_date: '2026-12-25T22:18:27Z'
+updated_date: '2026-12-25T22:28:25Z'
 field_updated_at:
-  content: '2026-12-25T22:18:27.553Z'
+  content: '2026-12-25T22:28:25.935Z'
 labels:
   - needs-owner
 milestone: m-1
@@ -31,7 +31,17 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The owner decides here whether the core idea works. Every later card depends on this one. If it fails, new cards change the movement or the view before anything else is built.
+The owner decides here whether the core idea works: does moving through dark sand by sound feel good for ten minutes? Every later card waits for this answer. If it fails, new cards change the movement or the view before anything else is built.
+
+**How to play it:** doc-3 has the browser link, the Mac build steps, the controls and how to send values back. Play at least one unbroken ten minutes. Then let someone who knows nothing about the game try it, without explaining anything.
+
+**What to answer:** pass or fail. Early feedback in the comments is not the verdict. Please settle these too, because SURUS-024 builds on them:
+- Is it too easy? Is the hunter too easy to escape, and the water too easy to find?
+- Do you still know which way is up when you look steeply down?
+- Are the upgrades too strong? Late upgrades can hear across most of the map.
+- Keep, change or drop the rippling ceiling.
+
+**OPEN:** which build counts for the frame rate. Suggested default: the Mac app, because the browser uses a simpler renderer. The tuning panel shows the frame rate in both.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -42,6 +52,14 @@ The owner decides here whether the core idea works. Every later card depends on 
 - [ ] #4 Someone who has not read the design doc understands what an echo is without being told
 - [ ] #5 The verdict, play notes and copied slider values are recorded on this card
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Every criterion was judged by playing, not from captures or tests
+- [ ] #2 Copied tuning values are on this card, or a note says the defaults were kept
+- [ ] #3 Each problem is written as its own line, so that SURUS-024 can turn it into a card
+- [ ] #4 The verdict is pass or fail, in the owner's own words, with the build commit it applies to
+<!-- DOD:END -->
 
 ## Comments
 

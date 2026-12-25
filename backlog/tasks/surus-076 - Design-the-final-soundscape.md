@@ -4,9 +4,9 @@ title: Design the final soundscape
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:47Z'
-updated_date: '2026-12-25T21:32:59Z'
+updated_date: '2026-12-25T22:28:12Z'
 field_updated_at:
-  content: '2026-12-25T21:32:59.416Z'
+  content: '2026-12-25T22:28:12.199Z'
 labels:
   - audio
 milestone: m-7
@@ -25,14 +25,24 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Rich audio does much of the work when the screen is dark. Each area and creature needs its own voice.
+With so little to see, the ears carry much of the game. Each area and creature needs its own voice, so that a player can find their way by ear. All sounds so far are stand-ins made from maths.
+
+**In scope:** final sounds for every noise, area ambience, the burst and the menus. **Out of scope:** the leviathan's music (SURUS-062) and visible cues for sound (SURUS-061).
+
+**Start here:** `src/hoarder/placeholder_sounds.gd` makes the stand-ins and `src/hoarder/noise_audio.gd` plays them. The full list of noises is in `src/rules/noise_event.gd`. Put sound files in `assets/audio/` (new) and record sources in `assets/CREDITS.md` (new, or from SURUS-075). Give each of the five areas in `src/hoarder/hoarder_world.gd` a quiet sound of its own.
+
+**Check it by:** a test that every noise kind has a final sound and none is generated, a loudness check by script, and then real ears. Workers have no speakers, so ask the owner for a listening test: 20 clips, name each one.
+
+**OPEN:** does area ambience count as noise for the listening sense? Suggested default: no, it is heard but does not draw. **OPEN:** where sounds come from. Suggested default: recordings in the public domain, and sounds made here.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 All placeholder sounds are replaced
-- [ ] #2 Every creature and area can be told apart with eyes closed
-- [ ] #3 Sources and licences are recorded
+- [ ] #1 All placeholder sounds are replaced, and a test fails if a noise kind has none
+- [ ] #2 In a listening test with eyes closed, a person names every creature and area correctly at least nine times out of ten
+- [ ] #3 No sound clips or drowns out a hunter's warning, checked by a loudness script
+- [ ] #4 Sounds still fall silent at exactly the distance where the maker can no longer be seen by sound
+- [ ] #5 Sources and licences are recorded
 <!-- AC:END -->
 
 ## Definition of Done

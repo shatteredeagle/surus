@@ -4,9 +4,9 @@ title: Absorb traces and join with other motes
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:36Z'
-updated_date: '2026-12-25T21:32:59Z'
+updated_date: '2026-12-25T22:28:11Z'
 field_updated_at:
-  content: '2026-12-25T21:32:59.370Z'
+  content: '2026-12-25T22:28:11.729Z'
 labels:
   - mote
 milestone: m-4
@@ -25,15 +25,24 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Decided: you mostly look for things to absorb, or for other motes to join. Joining is also how the phase ends.
+Decided: the player searches for traces to take in and for other motes to team up with. Proposed: the phase ends when enough have joined to form a hoarder. Joining is therefore both the reward and the goal.
+
+**In scope:** traces as currency, other motes that join, visible progress and the end of the phase. **Out of scope:** spending traces (SURUS-050), losing motes (SURUS-049), what follows the phase (SURUS-052).
+
+**Start here:** `src/rules/joining.gd` (new) counts joined motes and reports the end. Drifting things go in `src/mote/drifters.gd` (new). Traces are earned through an `UpgradeShop` from `src/rules/upgrade_shop.gd`, the same as water. Numbers go in `data/mote/tuning.tres` (from SURUS-046).
+
+**Check it by:** `tests/unit/test_joining.gd` (new), a scripted drift that reaches the end, and captures at the start, half way and just before the end.
+
+**OPEN:** how many must join. Suggested default: 24, reached in 3 to 5 minutes by a relaxed player. **OPEN:** how progress shows without numbers. Suggested default: joined motes gather round you and slowly take on the outline of a hoarder.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Touching a trace absorbs it as currency
-- [ ] #2 Other motes join on contact and stay with you
-- [ ] #3 Progress toward becoming a hoarder is visible without numbers
-- [ ] #4 The phase reports its end when enough have joined, with the amount in a data file
+- [ ] #1 Touching a trace absorbs it and adds currency
+- [ ] #2 Other motes join on contact and visibly stay with you
+- [ ] #3 A person shown captures of the start, half way and near the end can put them in order without any number on screen
+- [ ] #4 The phase reports its end exactly once when enough have joined, with the amount in a data file
+- [ ] #5 New traces and motes keep drifting in, so the phase can always be finished
 <!-- AC:END -->
 
 ## Definition of Done

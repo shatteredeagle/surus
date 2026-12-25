@@ -4,9 +4,9 @@ title: Leave a finished planet for a new one
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:43Z'
-updated_date: '2026-12-25T21:32:59Z'
+updated_date: '2026-12-25T22:27:46Z'
 field_updated_at:
-  content: '2026-12-25T21:32:59.400Z'
+  content: '2026-12-25T22:27:46.275Z'
 labels:
   - planets
   - economy
@@ -26,15 +26,24 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Proposed: carrying hoarders to a new, wetter world starts the cycle again. This is the second prestige layer, so what is lost and kept must be clear before the player agrees.
+Proposed: carrying hoarders to a new, wetter world starts the cycle again. This is the second big reset, so what is lost and what is kept must be clear before the player agrees.
+
+**In scope:** the offer to leave, a clear summary, the reset itself, buying planet-tier upgrades, and choosing the next planet. **Out of scope:** the second planet's content (SURUS-068). Use a copy of the first planet with changed levels until then.
+
+**Start here:** the reset table in `data/economy/resets.tres` (from SURUS-041) already has a "new planet" event. Read the decision from SURUS-065 for the currency and upgrades. Put upgrade files in `data/planet_tier/` (new), and the screen in `src/ui/leave_planet.gd` (new). The finish condition comes from `src/rules/terraforming.gd` (from SURUS-066). Raise the save version in `src/rules/save_codec.gd` (from SURUS-045).
+
+**Check it by:** more cases in `tests/unit/test_progress.gd` (from SURUS-041) that leave a planet and compare what stayed, a stored save from before this card, and captures of the summary.
+
+**OPEN:** must the player leave a finished planet? Suggested default: no, they can stay as long as they like. **OPEN:** can they return? Suggested default: not yet, ask the owner.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Leaving is offered only when the planet is finished
-- [ ] #2 The player sees what resets and what stays before confirming
+- [ ] #1 Leaving is offered only when the planet is finished, and is never forced
+- [ ] #2 Before confirming, the player sees what resets and what stays, taken from the reset table and not written by hand
 - [ ] #3 Planet-tier upgrades can be bought and change the next planet
-- [ ] #4 Old saves still load
+- [ ] #4 Leaving cannot be triggered twice, and closing the game during it leaves a valid save
+- [ ] #5 Saves from before this card still load
 <!-- AC:END -->
 
 ## Definition of Done

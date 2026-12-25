@@ -4,9 +4,9 @@ title: Build a second planet that feels different
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:44Z'
-updated_date: '2026-12-25T21:32:59Z'
+updated_date: '2026-12-25T22:27:46Z'
 field_updated_at:
-  content: '2026-12-25T21:32:59.402Z'
+  content: '2026-12-25T22:27:46.415Z'
 labels:
   - planets
 milestone: m-6
@@ -25,14 +25,24 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Decided rule: each planet must feel fundamentally different. The owner's example is a harder mote phase and a safer hoarder phase. The leviathan phase there was not discussed.
+Decided rule: each planet must feel fundamentally different. The owner offered an example for the second one: a harder mote phase and a safer hoarder phase. The player's habits from the first planet should not simply carry over.
+
+**In scope:** one planet file, one special rule, and its own look in gray-box quality. **Out of scope:** the hunted leviathan (SURUS-069) and final art (SURUS-072).
+
+**Start here:** copy `data/planets/first_desert.tres` (from SURUS-064) to `data/planets/second.tres` (new) and change levels and threats. The special rule is the only new code, in the list made in SURUS-064. Mote hazards come from SURUS-049 and hunters from SURUS-056. Colours that carry meaning in `src/sound/palette.gd` stay the same on every planet.
+
+**Check it by:** `tools/simulate_lives.sh` (from SURUS-058) for both planets, soak runs, and side-by-side captures of each phase.
+
+**OPEN:** how the leviathan phase differs. It was not discussed, so ask before building it. Suggested default: food fields are few, large and far apart, so listening matters more. **OPEN:** the special rule. Suggested default: the current changes direction from time to time, in every phase.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The mote phase is clearly harder and the hoarder phase clearly safer than on the first planet
-- [ ] #2 One special rule exists only here
-- [ ] #3 It looks different at a glance
+- [ ] #1 Scripted players lose clearly more motes and get caught clearly less often than on the first planet, with the numbers in the notes
+- [ ] #2 One special rule exists only here, and it can be noticed in all three phases
+- [ ] #3 Captures of the two planets can be told apart at a glance, while rock, water, danger and food keep their colours
+- [ ] #4 The leviathan phase follows the owner's answer, or the stated default if there is none yet
+- [ ] #5 Apart from the special rule, the planet is data only
 <!-- AC:END -->
 
 ## Definition of Done

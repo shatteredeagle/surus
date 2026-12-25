@@ -4,9 +4,9 @@ title: Tune how lives get faster with a simulation
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:40Z'
-updated_date: '2026-12-25T21:32:59Z'
+updated_date: '2026-12-25T22:27:44Z'
 field_updated_at:
-  content: '2026-12-25T21:32:59.384Z'
+  content: '2026-12-25T22:27:44.892Z'
 labels:
   - economy
   - rules
@@ -27,15 +27,25 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Later lives should reach the leviathan sooner and keep it alive longer. Playing hundreds of lives by hand is impossible, so a simulated player should show the curve before anyone tunes it.
+Later lives should reach the leviathan sooner and keep it alive longer. Nobody can play hundreds of lives by hand, so a simulated player shows the curve before anyone tunes it.
+
+**In scope:** the simulation, a written pacing list, and new numbers in the data files. **Out of scope:** new upgrades, and planet pacing (SURUS-067 can reuse the tool).
+
+**Start here:** `tools/soak.gd` plays a real scene fast, but hundreds of lives need rules only. Add `tools/simulate_lives.gd` (new) and `tools/simulate_lives.sh` (new). Drive the same rules the game uses: `src/rules/upgrade_shop.gd`, and the hunger, payout and life rules from SURUS-026, SURUS-040 and SURUS-052. Estimates such as water per minute go in `data/simulation/player.tres` (new). Take them from soak runs and play notes, and say how rough they are.
+
+**Check it by:** comparing the first simulated lives with a real scripted life, and a short version of the run inside `tools/check.sh`.
+
+**OPEN:** how long a first and a late life should last. No default is stated in the design. Suggested default to aim at: 25 minutes for the first and 10 for the tenth. Ask the owner before final tuning.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A headless script simulates many lives and prints time per phase and currency per life
-- [ ] #2 It uses the real rules and data files
-- [ ] #3 Each new life is shorter to the leviathan and longer as one, until the planet's limit
-- [ ] #4 Every permanent layer adds something new to do, checked against a written list
+- [ ] #1 A headless script simulates at least 200 lives and prints time per phase and residue per life
+- [ ] #2 It uses the real rules and data files, with its own guesses about the player kept apart in one data file
+- [ ] #3 Its first life is within 25 percent of a real scripted life for each phase
+- [ ] #4 Each new life reaches the leviathan sooner and lives longer as one, until the planet's limit
+- [ ] #5 No single upgrade is always the best buy, or the exception is noted
+- [ ] #6 Every permanent layer adds something new to do, checked against a written list in the notes
 <!-- AC:END -->
 
 ## Definition of Done

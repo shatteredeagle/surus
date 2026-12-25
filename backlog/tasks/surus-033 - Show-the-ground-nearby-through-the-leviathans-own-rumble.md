@@ -4,9 +4,9 @@ title: Show the ground nearby through the leviathan's own rumble
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:31Z'
-updated_date: '2026-12-25T21:32:59Z'
+updated_date: '2026-12-25T22:27:41Z'
 field_updated_at:
-  content: '2026-12-25T21:32:59.341Z'
+  content: '2026-12-25T22:27:41.149Z'
 labels:
   - leviathan
   - sound-sense
@@ -27,14 +27,27 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Silent rock must never become an unfair wall. Dark Echo lights the ground with footsteps, so the idea is established.
+Silent rock must never become an unfair wall. The leviathan's own movement could shake the sand and show the ground close by. Dark Echo lights the ground with footsteps, so the idea is established. It is proposed here, not agreed.
+
+**Do this only if** SURUS-025 says yes or "try it". If the answer is no, silent rock still needs a warning, so ask on this card.
+
+**Behaviour:** while you move, rock close to the body glows faintly, like touch at a distance. Farther away it stays dark. Food and creatures are not shown this way.
+
+**In scope:** rumble light on rock, and enough warning to steer. **Out of scope:** new rock layouts, and noise that attracts hunters (SURUS-069).
+
+**Start here:** `src/sound/echo_body.gdshader` already has a nearby glow set by the ambient value. Add a rumble term there that depends on speed and applies only to rock. Rock is coloured in `src/sound/palette.gd`. Numbers go in `data/leviathan/tuning.tres` (from SURUS-027).
+
+**Check it by:** a test that works out stopping or turning distance at top speed and compares it with the rumble's reach, and captures at rest, slow and fast.
+
+**OPEN:** does the rumble also show water? Suggested default: no, because SURUS-034 gives water its own warning.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Rock close to the leviathan is visible while it moves
-- [ ] #2 The rumble does not reveal food or creatures
-- [ ] #3 Hitting rock at full speed is always avoidable by a player who is watching
+- [ ] #1 Rock close to the leviathan is visible while it moves, and dark when it rests
+- [ ] #2 The rumble does not reveal food, creatures or water
+- [ ] #3 At every speed the rumble reaches farther than the distance needed to turn away, checked in a test
+- [ ] #4 The effect can be switched off in one place
 <!-- AC:END -->
 
 ## Definition of Done

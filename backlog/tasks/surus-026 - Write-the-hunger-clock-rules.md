@@ -4,9 +4,9 @@ title: Write the hunger clock rules
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:28Z'
-updated_date: '2026-12-25T21:32:59Z'
+updated_date: '2026-12-25T22:27:40Z'
 field_updated_at:
-  content: '2026-12-25T21:32:59.333Z'
+  content: '2026-12-25T22:27:40.137Z'
 labels:
   - leviathan
   - rules
@@ -26,16 +26,27 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-A limited time starts the moment the leviathan forms, and it must keep eating to live. Moving burns energy, and a bigger body burns faster, so growing is a choice and not a free win.
+From the moment the leviathan forms, time is limited. It must keep eating to live. That clock turns power into tension, so its rules must be right before any scene uses them.
+
+**Behaviour:** energy falls all the time, faster with speed and with body size. Eating adds energy up to a limit that grows with size. At zero the run ends, once. The idea of a limited time is decided. The cost of speed and size is proposed.
+
+**In scope:** rules, data and tests only. **Out of scope:** the scene (SURUS-027), eating fields (SURUS-028), growing (SURUS-029), the burst (SURUS-038).
+
+**Start here:** `src/rules/hunger_clock.gd` (new), `src/rules/hunger_tuning.gd` (new), `data/leviathan/hunger.tres` (new) and `tests/unit/test_hunger_clock.gd` (new). Copy the pattern of `src/rules/hunter_brain.gd`: a plain object with a tick method, and a typed Resource for its numbers. Make the result independent of frame rate, as `src/rules/burrow_motion.gd` does.
+
+**Check it by:** unit tests that run a route as a list of speeds and meals.
+
+**OPEN:** how long a first leviathan life lasts (see also SURUS-058). Suggested default: about 90 seconds without food at cruising speed, and about 5 minutes on a fair route.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Energy falls over time, faster with speed and with size
-- [ ] #2 Eating restores energy up to a limit set by size
-- [ ] #3 Life expectancy for a given route can be computed in a test, without a scene
-- [ ] #4 Running out reports the end of the run exactly once
-- [ ] #5 All rates live in a data file
+- [ ] #1 Energy falls over time, and tests show it falls faster with more speed and with more size
+- [ ] #2 Eating restores energy up to a limit set by size, and never above it
+- [ ] #3 A test computes life expectancy for a given route of speeds and meals, without a scene
+- [ ] #4 The same route gives the same life expectancy at 30 and 120 steps per second, within one percent
+- [ ] #5 Running out reports the end of the run exactly once, and eating afterwards does not revive it
+- [ ] #6 All rates live in the data file
 <!-- AC:END -->
 
 ## Definition of Done

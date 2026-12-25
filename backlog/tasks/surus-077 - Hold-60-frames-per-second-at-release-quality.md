@@ -4,9 +4,9 @@ title: Hold 60 frames per second at release quality
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:47Z'
-updated_date: '2026-12-25T21:32:59Z'
+updated_date: '2026-12-25T22:27:48Z'
 field_updated_at:
-  content: '2026-12-25T21:32:59.418Z'
+  content: '2026-12-25T22:27:48.040Z'
 labels:
   - tooling
 milestone: m-7
@@ -27,14 +27,24 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Final art tends to eat the budget that the prototype had to spare.
+Final art tends to eat the budget that the prototype had to spare. A slow frame in the dark feels like a control that failed, so speed is part of the feel.
+
+**In scope:** measuring, fixing the worst cases, and quality settings. **Out of scope:** new effects, and other platforms' builds (SURUS-079).
+
+**Start here:** the frame rate is shown in `src/ui/tuning_panel.gd`. Add `tools/benchmark.gd` (new), which plays set moments and prints average and worst frame times, like `tools/soak.gd` but with drawing on. Known suspects: 32 pings worked out per pixel in `src/sound/echo.gdshaderinc`, the surface mesh in `src/hoarder/desert_surface.gd`, large mote fields (SURUS-028), a full swarm (SURUS-053) and trails (SURUS-074). Quality settings go in the screen from SURUS-059.
+
+**Check it by:** the benchmark before and after each fix. **Needs the owner:** software rendering on a worker's machine says nothing about real speed. Give the owner one command, or one menu entry, and ask for the printed text on this card.
+
+**OPEN:** the weakest machine to support. Suggested default: ask in SURUS-078, and until then aim at 30 frames per second on integrated graphics at the lowest setting.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The slowest known moment in each phase holds 60 frames per second on the MacBook
-- [ ] #2 Quality settings exist for weaker machines
-- [ ] #3 A repeatable measurement is documented
+- [ ] #1 The slowest known moment in each phase, on every planet built so far, holds 60 frames per second on the MacBook
+- [ ] #2 No single frame in the benchmark takes longer than 50 milliseconds, including changes of phase
+- [ ] #3 At least two quality settings exist, and the lower one is measurably faster
+- [ ] #4 Lower quality never hides something the player needs to see, checked with captures
+- [ ] #5 The repeatable measurement is documented in a Backlog doc
 <!-- AC:END -->
 
 ## Definition of Done

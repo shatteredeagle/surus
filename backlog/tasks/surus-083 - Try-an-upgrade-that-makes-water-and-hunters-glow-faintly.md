@@ -4,11 +4,15 @@ title: Try an upgrade that makes water and hunters glow faintly
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:52:48Z'
+updated_date: '2026-12-25T22:28:25Z'
+field_updated_at:
+  content: '2026-12-25T22:28:25.508Z'
 labels:
   - hoarder
 milestone: m-5
 dependencies:
   - SURUS-024
+  - SURUS-054
 priority: medium
 type: feature
 ordinal: 54500
@@ -20,15 +24,26 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Idea from playing the prototype, to try later. Objectives, and maybe enemies, glow subtly so you can see when they pass behind objects. It builds on two things worth keeping: objects underground stay unseen until you ping, and looking up from below shows them as dark shapes against the brighter sand as they pass over. OPEN: whether this is bought within a run or kept between runs. Default to try first, not decided: within a run. Untested alternatives: a faint glow from deep below, or glowing pockets that light objects from behind.
+An idea from playing the prototype, to try later. Water, and maybe hunters, glow faintly, so you notice them as they pass behind objects.
+
+**Keep two things the owner liked:** things underground stay unseen until you ping, and from below they show as dark shapes against the brighter sand.
+
+**In scope:** one upgrade, a separate switch for hunters, and an easy way to compare. **Out of scope:** changing the normal ping or the surface light.
+
+**Start here:** `src/sound/echo_body.gd` already has a glow value for each body, which the hoarder uses for itself. Water is in `src/hoarder/water_pocket.gd` and the hunter in `src/hoarder/hunter.gd`. A thing behind rock is hidden, so the glow must spill past the edge: a soft halo is the simplest try. Add `data/hoarder/upgrades/glow.tres` (new). SURUS-054 makes room for more than three upgrades.
+
+**Check it by:** captures of water behind rock with and without the upgrade, and from below against the surface.
+
+**OPEN:** does it last one life, or is it permanent? Default to try first, not decided: one life. **OPEN:** do hunters glow too? Suggested default: built, but off. **Untested alternatives:** a faint glow from deep below, or glowing pockets that light objects from behind. The owner tries it all in SURUS-063.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 With the upgrade, a water pocket passing behind rock can be noticed by its glow without a ping
-- [ ] #2 Whether hunters glow too has been tried and decided by the owner
+- [ ] #1 With the upgrade, a water pocket passing behind rock can be noticed by its glow without a ping, seen in a capture
+- [ ] #2 Hunters can glow too, by a separate setting, and a test build lets the owner compare both
 - [ ] #3 Without the upgrade, objects still stay unseen until a ping, and still show dark against the surface from below
-- [ ] #4 Whether it lasts one run or is permanent is decided by the owner
+- [ ] #4 One setting in data chooses between lasting one life and being permanent
+- [ ] #5 The two open choices are asked on this card, for the owner to answer in SURUS-063
 <!-- AC:END -->
 
 ## Definition of Done

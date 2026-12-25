@@ -5,9 +5,9 @@ status: To Do
 assignee:
   - '@owner'
 created_date: '2026-12-25T21:10:28Z'
-updated_date: '2026-12-25T21:32:59Z'
+updated_date: '2026-12-25T22:27:39Z'
 field_updated_at:
-  content: '2026-12-25T21:32:59.330Z'
+  content: '2026-12-25T22:27:39.986Z'
 labels:
   - needs-owner
   - decision
@@ -28,14 +28,33 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The leviathan never pings, so something else must make sound. The owner is considering distant hoarder pings, and the leviathan's own movement. The doc marks this as one of two questions that matter most. The prototype's listen-only switch gives a first feel for it.
+The leviathan never pings. Something else must make the sound it sees by, or its world stays black. The design names this as one of the two questions that matter most, and only the owner can answer it.
+
+**What to decide:**
+1. Do distant hoarder pings light the leviathan's world? The owner's idea is to tie its senses back to the hoarders. No other game was found that does this, so it is a risk to test.
+2. Does the leviathan's own movement make sound that shows the ground close by? This is an established idea.
+
+**Choices:** both, only one, or neither. With neither, only food, creatures and machines would show, and silent rock would need another warning.
+
+**How to get a feel for it:** press L in the prototype and swim for a few minutes. Only things that make noise draw themselves. No leviathan code is needed.
+
+**OPEN:** both questions. The design states no default. Suggested default, not decided: build both as separate switches (SURUS-032 and SURUS-033), so the owner can compare them in SURUS-039.
+
+**What hangs on it:** SURUS-030 waits for this card. If an answer is no, archive the matching card.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The choice is recorded as a project decision
-- [ ] #2 Cards for hoarder pings and own rumble are updated or archived to match
+- [ ] #1 Each of the two questions has a yes, no or "try it" answer, recorded in one project decision
+- [ ] #2 SURUS-032 and SURUS-033 are updated or archived to match, and SURUS-030 and SURUS-039 no longer depend on an archived card
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 The decision is in the owner's own words and marked accepted with the backlog CLI
+- [ ] #2 Both questions on this card are answered there
+- [ ] #3 The decision holds no private links or personal names
+<!-- DOD:END -->
 
 ## Questions & answers
 

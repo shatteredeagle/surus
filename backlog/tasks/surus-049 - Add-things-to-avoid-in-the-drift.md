@@ -4,9 +4,9 @@ title: Add things to avoid in the drift
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:37Z'
-updated_date: '2026-12-25T21:32:59Z'
+updated_date: '2026-12-25T22:27:43Z'
 field_updated_at:
-  content: '2026-12-25T21:32:59.371Z'
+  content: '2026-12-25T22:27:43.541Z'
 labels:
   - mote
   - proposed
@@ -26,14 +26,24 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-There are still some things to avoid, but pressure is almost none. Proposed hazards stir the sand: a burrowing animal, or a larger filter feeder.
+Decided: there are still some things to avoid. Proposed: pressure is almost none. Hazards should make the player pay attention without ending the calm. The proposed ones stir the sand: a burrowing animal, or a larger filter feeder.
+
+**In scope:** two hazards, their early signs and what a hit costs. **Out of scope:** the hoarder's hunters (SURUS-056), harder mote phases on other planets (SURUS-068), final looks (SURUS-075).
+
+**Start here:** `src/mote/hazard.gd` (new), with numbers in `data/mote/hazards.tres` (new). Lost motes go through `src/rules/joining.gd` (from SURUS-048). The sign must reach the player before the touch glow does, for example grains that start to swirl, or a shadow in the blurred layer below. There is no noise in this phase, but ordinary sound effects are fine.
+
+**Check it by:** unit tests for the cost, a scripted careless player that never avoids anything, and captures of each early sign.
+
+**OPEN:** what a hit costs. Suggested default: a fifth of the joined motes scatter close by and can be joined again.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 At least two hazards exist, and both give an early sign
-- [ ] #2 Being hit costs some joined motes and never ends the run
-- [ ] #3 A careless player still finishes the phase
+- [ ] #1 At least two hazards exist, they behave differently, and each gives a sign at least two seconds before it can hit
+- [ ] #2 Being hit costs some joined motes, set in data, and never ends the run
+- [ ] #3 A scripted player that never avoids anything still finishes the phase, in at most twice the usual time
+- [ ] #4 Nothing appears directly on top of the player
+- [ ] #5 No hazard uses a sudden loud sound or a full-screen flash
 <!-- AC:END -->
 
 ## Definition of Done

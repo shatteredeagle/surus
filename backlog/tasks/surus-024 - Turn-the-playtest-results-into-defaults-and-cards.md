@@ -4,9 +4,9 @@ title: Turn the playtest results into defaults and cards
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:28Z'
-updated_date: '2026-12-25T21:32:59Z'
+updated_date: '2026-12-25T22:27:39Z'
 field_updated_at:
-  content: '2026-12-25T21:32:59.328Z'
+  content: '2026-12-25T22:27:39.841Z'
 labels:
   - tooling
 milestone: m-1
@@ -25,15 +25,27 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-A verdict that stays in chat is lost to the next worker. Tuned values, dropped ideas and new problems need to land in data files, decisions and cards.
+A verdict that stays in chat is lost to the next worker. This card moves the owner's answers from SURUS-023 into data files, decisions and cards, so the next phase starts from the agreed feel.
+
+**In scope:** new default values, small number changes for difficulty, decisions, and updates to cards. **Out of scope:** building new features, which get their own cards, and the leviathan (SURUS-026 onward).
+
+**Start here:** the notes and comments on SURUS-023. Slider defaults live in `data/hoarder/tuning.tres`. Hunter numbers live in `data/hoarder/hunter.tres` and prices in `data/hoarder/upgrades/`. The two homemade ideas are in decision-004, `src/hoarder/hoarder.gd` and `src/hoarder/desert_surface.gd`.
+
+**Known points to settle:** early feedback said the hunter is easy to escape and the water easy to find. Looking steeply down gives no sense of up. A scripted player ended with about 3.9 times the starting hearing range. Keep two things the owner liked: things stay unseen until pinged, and show dark against the bright surface from below.
+
+**Check it by:** `tools/soak.sh` before and after, comparing pockets, chases and catches. Then run `tools/capture.sh` with `tools/capture/hoarder_tour.gd` and look at the frames.
+
+**If the verdict is not a pass:** write cards for the movement or view change, make SURUS-025, SURUS-026 and SURUS-027 depend on them, and stop.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The agreed slider values are the new defaults
-- [ ] #2 Homemade ideas (swimming in sand, rippling ceiling) are each recorded as kept, changed or dropped
-- [ ] #3 Every problem from the play notes has a card or a recorded reason for none
-- [ ] #4 The live design doc is re-read and affected cards are updated
+- [ ] #1 The agreed slider values are the defaults in the data files, and Reset in the tuning panel returns to them
+- [ ] #2 Swimming in sand and the rippling ceiling are each recorded as kept, changed or dropped, and decision-004 matches
+- [ ] #3 Every problem in the play notes has a card or a recorded reason for none, including the four known points in the description
+- [ ] #4 Soak results before and after any difficulty change are recorded in the notes
+- [ ] #5 The live design doc is re-read, or the notes say it could not be opened, and affected cards are updated
+- [ ] #6 If the verdict is not a pass, the next phase depends on the new fix cards
 <!-- AC:END -->
 
 ## Definition of Done

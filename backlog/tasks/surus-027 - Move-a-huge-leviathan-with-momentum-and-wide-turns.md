@@ -4,17 +4,18 @@ title: Move a huge leviathan with momentum and wide turns
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:29Z'
-updated_date: '2026-12-25T21:32:59Z'
+updated_date: '2026-12-25T22:27:40Z'
 field_updated_at:
-  content: '2026-12-25T21:32:59.335Z'
+  content: '2026-12-25T22:27:40.276Z'
+  labels: '2026-12-25T22:27:40.276Z'
 labels:
   - leviathan
+  - homemade
 milestone: m-2
 dependencies:
   - SURUS-024
 references:
-  - 'Design doc section: Sand'
-  - view and graphics
+  - 'Design doc section: Sand view and graphics'
 priority: high
 type: feature
 ordinal: 27000
@@ -26,15 +27,25 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The leviathan should feel clearly different from the hoarder: huge momentum, wide turns, in control. Each phase gets its own scene and unit scale, because one shared world from speck to giant would break number precision.
+This is the payoff phase, so it must feel nothing like the hoarder: huge momentum, wide turns, and still in control. The player should have to plan a turn, not fight it.
+
+**In scope:** a playable gray-box scene with its own unit scale, some rock, the segmented body, the far camera, and a way to open it from a build. **Out of scope:** hunger (SURUS-026), food (SURUS-028), hearing (SURUS-030), dunes (SURUS-035).
+
+**Start here:** `src/leviathan/leviathan_phase.tscn` (new), `src/leviathan/leviathan.gd` (new), `src/rules/leviathan_tuning.gd` (new) and `data/leviathan/tuning.tres` (new). Reuse `src/rules/burrow_motion.gd` for the momentum. `src/hoarder/follow_camera.gd`, `src/hoarder/player_input.gd` and `src/ui/tuning_panel.gd` are tied to hoarder types, so loosen them instead of copying them. Body segments follow the head's recorded path, which is an established method. Swimming freely in solid sand is homemade (decision-004).
+
+**Check it by:** tests in `tests/integration/test_leviathan_phase.gd` (new), and `tools/capture.sh` with this scene and `tools/capture/leviathan_tour.gd` (new): cruising, mid-turn, and beside rock.
+
+**OPEN:** its size and speed. Suggested default: one unit is about ten metres, and a U-turn at full speed takes about 8 seconds. **OPEN:** how to pick a phase in a build. Suggested default: a plain start list, which SURUS-059 later replaces.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The leviathan has its own scene with its own scale, staying within Godot's recommended distance from the origin
-- [ ] #2 A segmented body follows the path of the head
-- [ ] #3 Turning around takes visibly longer and wider than for the hoarder
-- [ ] #4 The camera sits much farther back and still levels itself
+- [ ] #1 The leviathan has its own scene and scale, and its play space stays within about 4,000 units of the origin
+- [ ] #2 Body segments follow the path the head took and do not cut the corner, checked in a test
+- [ ] #3 A half turn at top speed takes at least three times as long and as wide as the hoarder's, measured in a test
+- [ ] #4 The camera sits far enough back to show the whole body, pulls in for rock, and still levels itself
+- [ ] #5 Speed, momentum, turn rate and camera numbers come from the data file and can be changed with live sliders
+- [ ] #6 Both the hoarder and the leviathan scene can be opened from the browser or Mac build
 <!-- AC:END -->
 
 ## Definition of Done

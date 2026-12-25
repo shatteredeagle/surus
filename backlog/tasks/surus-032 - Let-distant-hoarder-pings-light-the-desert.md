@@ -4,9 +4,9 @@ title: Let distant hoarder pings light the desert
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:31Z'
-updated_date: '2026-12-25T21:32:59Z'
+updated_date: '2026-12-25T22:28:11Z'
 field_updated_at:
-  content: '2026-12-25T21:32:59.340Z'
+  content: '2026-12-25T22:28:11.474Z'
 labels:
   - leviathan
   - sound-sense
@@ -28,14 +28,27 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The habit that put you at risk as a hoarder would then guide you as the leviathan. No other game was found that does this, so it is homemade. Test it with a few pinging hoarders before relying on it.
+As a hoarder, pinging gave you away. As the leviathan, the same pings from others would show you the way. That ties the two phases together. The owner is considering it but has not agreed to it. No other game was found that does this, so it is homemade.
+
+**Do this only if** SURUS-025 says yes or "try it".
+
+**Behaviour:** far-off hoarders ping on their own. Each ping spreads and briefly lights the rock, water and food around it. The player pieces together a route from these flashes.
+
+**In scope:** a few stationary or wandering pinging hoarders, and one off switch. **Out of scope:** a full swarm (SURUS-053) and eating or merging with them.
+
+**Start here:** pings already travel through `src/rules/noise_bus.gd` and are drawn by `src/sound/echo_field.gd`. In listen mode the field must refuse the player's pings but accept these. It keeps only the last 32 pings, so space them out. Add `src/leviathan/distant_hoarder.gd` (new), with its numbers in `data/leviathan/tuning.tres` (from SURUS-027).
+
+**Check it by:** a test that the switch removes every such ping, captures of one flash over time, and a ten-minute play note.
+
+**OPEN:** how many, and how often. Suggested default: five hoarders, one ping each every 6 to 10 seconds.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A few distant hoarders ping on their own and light what is around them
-- [ ] #2 The feature can be switched off in one place
-- [ ] #3 A short play note records whether a route can be planned from pings alone
+- [ ] #1 A few distant hoarders ping on their own, out of step with each other, and light what is around them
+- [ ] #2 The light fades like any echo and never tracks a moving thing live
+- [ ] #3 One setting switches the feature off everywhere
+- [ ] #4 A short play note records whether a route can be planned from pings alone, so the owner can judge it in SURUS-039
 <!-- AC:END -->
 
 ## Definition of Done

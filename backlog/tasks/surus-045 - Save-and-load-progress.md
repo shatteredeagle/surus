@@ -4,9 +4,9 @@ title: Save and load progress
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:35Z'
-updated_date: '2026-12-25T21:32:59Z'
+updated_date: '2026-12-25T22:27:42Z'
 field_updated_at:
-  content: '2026-12-25T21:32:59.362Z'
+  content: '2026-12-25T22:27:42.921Z'
 labels:
   - economy
   - tooling
@@ -27,14 +27,24 @@ workflow_history:
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Permanent progress is worthless if closing the game loses it. The format will change often while the design moves, so old saves need a way forward.
+
+**In scope:** saving and loading permanent progress, versions, damaged files. **Out of scope:** saving in the middle of a life, cloud saves, settings (SURUS-059), more than one save slot.
+
+**Start here:** `src/rules/progress.gd` (from SURUS-041) holds what to save. Turn it into plain data in `src/rules/save_codec.gd` (new), and touch the disk only in `src/save/save_store.gd` (new). Use JSON, not Godot resource files, because a resource file can carry a script. Write to a temporary file, then rename it over the old one, which is the established safe way. In the browser, Godot keeps user files in the browser's own storage, so test there too.
+
+**Check it by:** `tests/unit/test_save_codec.gd` (new), an integration test that damages a file on purpose, and one real close and reopen of a build.
+
+**OPEN:** does anything progress while the game is closed? Build the stated default: no. **OPEN:** when to save. Suggested default: after each burst and each permanent purchase, and leaving in mid-life loses only that life.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Permanent progress survives closing the game and a crash during saving
-- [ ] #2 Saves carry a version, and an older one is upgraded in a test
-- [ ] #3 A damaged save is kept aside and reported, not silently replaced
-- [ ] #4 Loading a save cannot run code from the file
+- [ ] #1 Permanent progress survives closing and reopening the game, on desktop and in the browser
+- [ ] #2 If saving stops halfway, the last good save still loads, checked in a test
+- [ ] #3 Saves carry a version, and a test upgrades a stored sample of an older version
+- [ ] #4 A damaged save is kept aside under another name and the player is told, and it is never silently replaced
+- [ ] #5 A save from a newer version is refused politely and left untouched
+- [ ] #6 Loading a save cannot run code from the file
 <!-- AC:END -->
 
 ## Definition of Done

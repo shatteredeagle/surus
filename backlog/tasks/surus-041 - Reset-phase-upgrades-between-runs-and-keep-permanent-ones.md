@@ -4,9 +4,9 @@ title: Reset phase upgrades between runs and keep permanent ones
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:34Z'
-updated_date: '2026-12-25T21:32:59Z'
+updated_date: '2026-12-25T22:27:42Z'
 field_updated_at:
-  content: '2026-12-25T21:32:59.355Z'
+  content: '2026-12-25T22:27:42.309Z'
 labels:
   - economy
   - rules
@@ -26,14 +26,25 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The two kinds of upgrade need clearly different lifetimes. Whether phase currency really resets every run is still open.
+There are two kinds of upgrade. Small ones belong to one life, and permanent ones make every later life better. The player must be able to trust which is which.
+
+**Behaviour:** starting a new life sets water, biomass and their upgrades back to nothing. Residue and permanent unlocks stay.
+
+**In scope:** one place that holds progress, and one rule for what resets when. **Out of scope:** the shop between lives (SURUS-042), saving to disk (SURUS-045), leaving a planet (SURUS-067).
+
+**Start here:** `src/rules/upgrade_shop.gd` holds one phase's currency and upgrades. Add `src/rules/progress.gd` (new) to own the permanent side and to make fresh shops for each life. Put the reset table in `data/economy/resets.tres` (new): each layer, and the event that clears it (new life, new planet, never). Keep it plain data, because SURUS-045 has to save it.
+
+**Check it by:** `tests/unit/test_progress.gd` (new), which runs several lives and a planet change without a scene.
+
+**OPEN:** the reset rules, asked in the question below. Build the design's defaults: phase currency resets every run, permanent currency resets on a new planet, and the planet tier never resets.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Starting a new life clears phase currency and phase upgrades
-- [ ] #2 Permanent currency and unlocks survive
-- [ ] #3 Which layer resets when is one setting in data, not spread through code
+- [ ] #1 Starting a new life clears phase currency and phase upgrades for every phase
+- [ ] #2 Permanent currency and unlocks survive a new life
+- [ ] #3 Which layer resets when is one table in data, and a test changes that table and sees a different result
+- [ ] #4 Asking for a new life twice in a row does no harm
 <!-- AC:END -->
 
 ## Definition of Done

@@ -4,9 +4,9 @@ title: Make speed cost hearing
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:30Z'
-updated_date: '2026-12-25T21:32:59Z'
+updated_date: '2026-12-25T22:28:11Z'
 field_updated_at:
-  content: '2026-12-25T21:32:59.339Z'
+  content: '2026-12-25T22:28:11.394Z'
 labels:
   - leviathan
   - sound-sense
@@ -26,14 +26,26 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Decided, and the owner likes this push and pull: charging reaches food sooner, going slowly lets you hear where the next food is. Real sonar has the same problem. The strength of the effect is open for tuning.
+A fast leviathan gets to its meal earlier, but a slow one knows where the meal after that is. The owner has decided on this push and pull and likes it. Only its strength is open.
+
+**Behaviour:** as speed rises, hearing range shrinks smoothly. Distant things fall silent and dark first. Slow down and the world opens up again.
+
+**In scope:** the curve, its effect on sight and sound, a visible cue and a slider. **Out of scope:** music that swells with speed (SURUS-062).
+
+**Start here:** `loudness_at` in `src/rules/noise_event.gd` already takes a hearing factor. Work the factor out in `src/rules/speed_hearing.gd` (new), from smoothed speed as a share of top speed. Feed it to `src/sound/echo_field.gd` and to the distance limit in `src/hoarder/noise_audio.gd`, so eyes and ears always agree. The curve goes in `data/leviathan/tuning.tres` (from SURUS-027).
+
+**Check it by:** `tests/unit/test_speed_hearing.gd` (new), and captures of the same spot at rest and at full speed.
+
+**OPEN:** the strength. Suggested default: at top speed the range falls to 35 percent. **OPEN:** the cue. Suggested default: the edges of the view darken and a rushing sand noise rises.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Hearing range shrinks smoothly as speed rises, following a curve in a data file
-- [ ] #2 The player can see and hear the loss as it happens
-- [ ] #3 Strength is a live slider, down to off
+- [ ] #1 Hearing range shrinks smoothly as speed rises, following a curve in the data file, and returns when slowing
+- [ ] #2 What is seen and what is heard use the same range, checked in a test
+- [ ] #3 The player can see and hear the loss as it happens, without reading a number
+- [ ] #4 The cue does not flicker at a steady speed
+- [ ] #5 Strength is a live slider, and zero turns the effect off fully
 <!-- AC:END -->
 
 ## Definition of Done
