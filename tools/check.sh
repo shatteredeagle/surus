@@ -46,4 +46,6 @@ if [ "$expected" != "$ran" ]; then
 fi
 step "Ten minutes of scripted play"
 tools/soak.sh 10
+step "Test players finish short games"
+tools/bots.sh --seeds 1 --minutes 1 --only all --out build/bots-check
 printf '\nAll checks passed.\n'

@@ -4,9 +4,9 @@ title: Turn the playtest results into defaults and cards
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:28Z'
-updated_date: '2026-12-25T22:27:39Z'
+updated_date: '2026-12-25T23:29:20Z'
 field_updated_at:
-  content: '2026-12-25T22:27:39.841Z'
+  content: '2026-12-25T23:29:20.718Z'
 labels:
   - tooling
 milestone: m-1
@@ -56,3 +56,9 @@ A verdict that stays in chat is lost to the next worker. This card moves the own
 - [ ] #4 Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade
 - [ ] #5 Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+From the bots (SURUS-100): being caught costs a loud player too little. The reckless bot was caught about 14 times in 5 minutes and still bought about three times as many upgrades as the careful one. Ask the owner whether being loud should pay this well. Nothing was changed.
+<!-- SECTION:NOTES:END -->

@@ -31,6 +31,7 @@ No personal names, account or billing details, links to private docs, or links t
 - `tools/check.sh` runs every check. Run it before each push; GitHub runs it again on every push.
 - A push to `main` publishes the browser version to https://shatteredeagle.github.io/surus/. `tools/export_web.sh <commit>` builds the same thing into `build/web`.
 - `tools/export_mac.sh <commit>` builds the Mac app into `build/`. The GitHub Mac build starts only by hand.
+- `tools/bots.sh` lets test players play many games side by side and compares each hazard with none. Run it when you change hazards, hunters or noise. It takes about 10 minutes for `--seeds 24`.
 - `tools/capture.sh` renders real frames to `captures/` on a machine without a display. Use it, and look at the images, for anything visible. Passing headless tests do not prove the screen is right.
 
 <!-- BACKLOG.MD GUIDELINES START -->
