@@ -72,6 +72,8 @@ func values_as_text() -> String:
 			line += "  (default %s)" % snappedf(_defaults.get(property) as float, 0.001)
 		lines.append(line)
 	lines.append("invert_pitch = %s" % _tuning.invert_pitch)
+	for device: int in Input.get_connected_joypads():
+		lines.append("controller = %s" % Input.get_joy_name(device))
 	lines.append("echo_fade 0 means never. Upgrades are not included.")
 	return "\n".join(lines)
 

@@ -5,13 +5,15 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-25T21:47:10Z'
-updated_date: '2026-12-25T21:52:48Z'
+updated_date: '2026-12-25T22:26:47Z'
 field_updated_at:
   status: '2026-12-25T21:48:13.786Z'
-  content: '2026-12-25T21:52:48.745Z'
+  content: '2026-12-25T22:26:47.479Z'
+  labels: '2026-12-25T22:26:47.479Z'
 labels:
   - hoarder
   - ui
+  - homemade
 milestone: m-1
 dependencies:
   - SURUS-019
@@ -22,6 +24,7 @@ modified_files:
   - src/ui/input_hints.gd
   - src/ui/tuning_panel.gd
   - project.godot
+  - tools/web/controller_fix.js
 priority: high
 type: feature
 ordinal: 22500
@@ -72,4 +75,6 @@ Keep Godot's input actions. Swap the built-in cancel action for an Escape-only o
 Tested with simulated controller events only, no physical controller. The last criterion waits for a real one on the MacBook. A power curve on the stick and hints by last-used device are established patterns. CI has not run; tools/check.sh passes.
 
 The controller to be used for the real test is an 8BitDo with the Xbox layout.
+
+First real play with an 8BitDo over Bluetooth, in a Firefox-based browser on the Mac: the sticks did the wrong things. That browser hands unknown controllers over raw, with the D-pad as the first axis, so every stick arrived one place late. tools/web/controller_fix.js translates them to the browser standard layout before Godot looks. Homemade, but modelled on how Firefox translates pads it knows; Godot's own mappings cannot describe a D-pad that is an axis. Stick order comes from the play report, button order from SDL's controller database. The trigger order and exact model still need the real controller. Copy values now includes the controller's name.
 <!-- SECTION:NOTES:END -->

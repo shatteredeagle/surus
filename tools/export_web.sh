@@ -19,6 +19,8 @@ if grep -qE '^(SCRIPT ERROR|ERROR):' build/export-web.log; then
 	echo "Export failed" >&2
 	exit 1
 fi
+cp tools/web/controller_fix.js build/web/
+grep -q controller_fix.js build/web/index.html || { echo "The page does not load controller_fix.js" >&2; exit 1; }
 for file in index.html index.js index.wasm index.pck; do
 	[ -s "build/web/$file" ] || { echo "Export failed: $file is missing" >&2; exit 1; }
 done

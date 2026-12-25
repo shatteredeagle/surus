@@ -25,6 +25,10 @@ step "Format"
 gdformat --check src tests tools
 step "Lint"
 gdlint src tests tools
+if command -v node >/dev/null; then
+	step "Browser controller fix"
+	node --test tools/web/test_controller_fix.js
+fi
 step "Import"
 godot_clean --headless --import
 step "Scripts load with full typing"
