@@ -1,8 +1,9 @@
 ---
+updated_date: '2026-12-26T14:44:19Z'
 id: decision-004
 title: Swim through sand as a medium and draw only solid things
 date: '2026-12-25T21:11:21Z'
-status: proposed
+status: accepted
 ---
 ## Context
 

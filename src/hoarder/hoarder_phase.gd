@@ -7,6 +7,7 @@ const WALKERS := 4
 @export var tuning: HoarderTuning
 @export var hunter_tuning: HunterTuning
 @export var hazard_tuning: HazardTuning
+@export var run_tuning: RunTuning
 @export var upgrades: Array[UpgradeDef] = []
 @export var body_material: ShaderMaterial
 @export var surface_material: ShaderMaterial
@@ -19,6 +20,9 @@ const WALKERS := 4
 var bus := NoiseBus.new()
 var shop: UpgradeShop
 var stats: HoarderStats
+var clock: RunClock
+## The upgrades on show between two runs.
+var offer: UpgradeOffer
 var hoarder := Hoarder.new()
 var field := EchoField.new()
 var surface := DesertSurface.new()
@@ -29,22 +33,29 @@ var edge := SandEdge.new()
 var camera_rig := FollowCamera.new()
 var hud := HoarderHud.new()
 var panel := TuningPanel.new()
+var between := BetweenRuns.new()
 ## Only there when a person plays.
 var touch: TouchControls
 var times_caught := 0
 
 var _until_ping := 0.0
 var _until_burrow_noise := 0.0
+var _rng := RandomNumberGenerator.new()
+var _offer_rng := RandomNumberGenerator.new()
+var _input: PlayerInput
 
 
 func _ready() -> void:
 	tuning = tuning.duplicate() as HoarderTuning
 	hunter_tuning = hunter_tuning.duplicate() as HunterTuning
 	hazard_tuning = hazard_tuning.duplicate() as HazardTuning
+	run_tuning = run_tuning.duplicate() as RunTuning
 	shop = UpgradeShop.new(upgrades)
 	stats = HoarderStats.new(tuning, shop)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = play_seed
+	clock = RunClock.new(run_tuning)
+	clock.ended.connect(_on_run_ended)
+	_rng.seed = play_seed
+	_offer_rng.seed = play_seed
 
 	_add_darkness()
 	var world := HoarderWorld.new()
@@ -67,7 +78,7 @@ func _ready() -> void:
 	for _index: int in WALKERS:
 		var walker := Walker.new()
 		add_child(walker)
-		walker.setup(bus, rng)
+		walker.setup(bus, _rng)
 
 	add_child(hazards)
 	hazards.setup(hazard_tuning, bus, field, hoarder, hunter, body_material, sand_material)
@@ -77,12 +88,12 @@ func _ready() -> void:
 
 	add_child(water)
 	water.is_taken = hazards.is_taken
-	water.setup(bus, stats, hoarder, body_material, rng)
-	water.drained.connect(shop.earn)
+	water.setup(bus, stats, hoarder, body_material, _rng)
+	water.drained.connect(clock.drink)
 
 	hunter.position = HoarderWorld.AREAS[&"crossed_beams"]
 	add_child(hunter)
-	hunter.setup(hunter_tuning, bus, hoarder, field, body_material, rng)
+	hunter.setup(hunter_tuning, bus, hoarder, field, body_material, _rng)
 	hunter.caught_hoarder.connect(_on_caught)
 
 	add_child(camera_rig)
@@ -91,9 +102,15 @@ func _ready() -> void:
 	add_child(audio)
 	audio.setup(bus, stats)
 	add_child(hud)
-	hud.setup(shop)
+	hud.setup(shop, clock)
 	add_child(panel)
-	panel.setup([tuning, hunter_tuning, hazard_tuning])
+	panel.setup([tuning, hunter_tuning, hazard_tuning, run_tuning])
+	add_child(between)
+	between.setup(shop)
+	between.buy_asked.connect(buy_upgrade)
+	between.redraw_asked.connect(redraw_offer)
+	between.next_run_asked.connect(start_run)
+	clock.start()
 	if player_controlled:
 		_add_player()
 
@@ -102,11 +119,12 @@ func _physics_process(delta: float) -> void:
 	edge.visible = hazard_tuning.edges_on
 	_until_ping -= delta
 	_make_burrow_noise(delta)
+	clock.tick(delta)
 
 
 ## Sends a ping if the sense and the cooldown allow it.
 func ping() -> bool:
-	if field.mode == EchoField.Mode.LISTEN or _until_ping > 0.0:
+	if not clock.is_running() or field.mode == EchoField.Mode.LISTEN or _until_ping > 0.0:
 		return false
 	_until_ping = tuning.ping_cooldown
 	bus.make(
@@ -121,7 +139,7 @@ func ping() -> bool:
 
 ## A fast, loud burst forward. Hunters in range hear where it began.
 func dash() -> bool:
-	if not hoarder.dash():
+	if not clock.is_running() or not hoarder.dash():
 		return false
 	bus.make(
 		NoiseEvent.Kind.DASH,
@@ -134,24 +152,72 @@ func dash() -> bool:
 
 
 func toggle_listening() -> void:
+	if not clock.is_running():
+		return
 	var listening := field.mode == EchoField.Mode.LISTEN
 	field.mode = EchoField.Mode.SPEAK if listening else EchoField.Mode.LISTEN
 	hud.show_mode(field.mode)
 
 
+## Buys one of the upgrades on offer. Only possible between runs.
 func buy_upgrade(index: int) -> bool:
-	var def := shop.defs[index]
-	if shop.buy(def):
-		hud.say(def.title)
-		return true
-	hud.say("%s costs %d water" % [def.title, shop.cost(def)])
-	return false
+	if clock.is_running() or not offer.buy(index):
+		return false
+	between.refresh()
+	return true
+
+
+func redraw_offer() -> void:
+	if not clock.is_running() and offer.redraw():
+		between.refresh()
+
+
+## Leaves the screen between runs. The rock stays the same, and the water is somewhere new.
+func start_run() -> void:
+	if clock.is_running():
+		return
+	between.hide()
+	hud.show()
+	process_mode = Node.PROCESS_MODE_INHERIT
+	hoarder.restart(HoarderWorld.START)
+	camera_rig.snap()
+	hunter.restart(HoarderWorld.AREAS[&"crossed_beams"])
+	water.refill()
+	field.forget_pings()
+	_until_ping = 0.0
+	clock.start()
+	if _input != null:
+		_input.active = true
+		touch.set_playing(true)
+		_free_or_catch_mouse()
+
+
+func _on_run_ended(found: float) -> void:
+	shop.earn(found)
+	offer = UpgradeOffer.new(shop.defs, shop, _offer_rng)
+	if field.mode == EchoField.Mode.LISTEN:
+		field.mode = EchoField.Mode.SPEAK
+		hud.show_mode(field.mode)
+	panel.hide()
+	hud.hide()
+	between.open(clock, offer)
+	process_mode = Node.PROCESS_MODE_DISABLED
+	if _input != null:
+		_input.active = false
+		touch.set_playing(false)
+		_free_or_catch_mouse()
+
+
+func _free_or_catch_mouse() -> void:
+	var needs_pointer := panel.visible or between.visible or (touch != null and touch.visible)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if needs_pointer else Input.MOUSE_MODE_CAPTURED
 
 
 func toggle_tuning() -> void:
+	if not clock.is_running():
+		return
 	panel.visible = not panel.visible
-	var needs_pointer := panel.visible or (touch != null and touch.visible)
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if needs_pointer else Input.MOUSE_MODE_CAPTURED
+	_free_or_catch_mouse()
 
 
 func _make_burrow_noise(delta: float) -> void:
@@ -176,6 +242,9 @@ func _on_device_changed(device: PlayerInput.Device, pad_name: String) -> void:
 	hud.show_controls(pad_name)
 	touch.show_for_touch(device == PlayerInput.Device.TOUCH)
 	hud.leave_room_for_touch(device == PlayerInput.Device.TOUCH)
+	between.show_controls(pad_name)
+	if device == PlayerInput.Device.TOUCH:
+		between.hide_controls()
 
 
 func _on_sand_changed(sand: HazardField.Sand) -> void:
@@ -188,23 +257,23 @@ func _on_ghost_touched() -> void:
 
 func _on_caught(by: Hunter) -> void:
 	times_caught += 1
-	var lost := shop.lose_share(hunter_tuning.water_lost)
+	var lost := clock.lose_share(hunter_tuning.water_lost)
 	hoarder.push(by.global_position.direction_to(hoarder.global_position) * 16.0)
 	hud.say("Caught: lost %d water" % roundi(lost))
 
 
 func _add_player() -> void:
-	var input := PlayerInput.new()
+	_input = PlayerInput.new()
+	var input := _input
 	add_child(input)
 	input.device_changed.connect(_on_device_changed)
 	touch = TouchControls.new()
 	add_child(touch)
-	touch.setup(shop, panel)
+	touch.setup(panel)
 	input.setup(hoarder, tuning, panel)
 	input.ping_pressed.connect(ping)
 	input.dash_pressed.connect(dash)
 	input.listen_pressed.connect(toggle_listening)
-	input.upgrade_pressed.connect(buy_upgrade)
 	input.tuning_pressed.connect(toggle_tuning)
 
 

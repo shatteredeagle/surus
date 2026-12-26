@@ -1,9 +1,15 @@
 ---
 id: SURUS-104
 title: End a hoarder run when its energy runs out
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - '@claude'
 created_date: '2026-12-26T14:22:55Z'
+updated_date: '2026-12-26T14:44:20Z'
+field_updated_at:
+  status: '2026-12-26T14:44:20.313Z'
+  assignee: '2026-12-26T14:44:20.172Z'
+  content: '2026-12-26T14:44:20.313Z'
 labels:
   - hoarder
   - rules
@@ -18,6 +24,13 @@ ordinal: 24100
 workflow_history:
   - at: '2026-12-26T14:22:55Z'
     status: To Do
+  - at: '2026-12-26T14:44:20Z'
+    from: To Do
+    status: In Progress
+  - at: '2026-12-26T14:44:20Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [1, 2, 3, 4, 5, 6], dod: [1, 2, 3, 4, 5]}
 ---
 
 ## Description
@@ -42,19 +55,31 @@ A hoarder run becomes short. Its own energy falls while you search, and when it 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Energy falls faster the longer a run lasts, and with unlimited water a run still ends, checked in a test
-- [ ] #2 Draining water adds to this run and gives back some energy, never above full
-- [ ] #3 Being caught takes half of the water found on this run, and never energy, banked water or the run itself, checked in a test
-- [ ] #4 At zero the run ends exactly once, and the water found is added to the bank and to the total for this life
-- [ ] #5 Energy and water can be told apart at a glance in captured frames, on a computer and on a phone
-- [ ] #6 All rates live in the data file and have sliders in the tuning panel
+- [x] #1 Energy falls faster the longer a run lasts, and with unlimited water a run still ends, checked in a test
+- [x] #2 Draining water adds to this run and gives back some energy, never above full
+- [x] #3 Being caught takes half of the water found on this run, and never energy, banked water or the run itself, checked in a test
+- [x] #4 At zero the run ends exactly once, and the water found is added to the bank and to the total for this life
+- [x] #5 Energy and water can be told apart at a glance in captured frames, on a computer and on a phone
+- [x] #6 All rates live in the data file and have sliders in the tuning panel
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 tools/check.sh passes locally (format, lint, import, full GUT suite) and CI is green on the pushed commit
-- [ ] #2 Game rules live in node-free scripts under src/rules with GUT tests; tunable numbers live in data files, not code
-- [ ] #3 Anything visible was run and looked at (tools/capture.sh or a real play session), not only tested headless
-- [ ] #4 Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade
-- [ ] #5 Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names
+- [x] #1 tools/check.sh passes locally (format, lint, import, full GUT suite) and CI is green on the pushed commit
+- [x] #2 Game rules live in node-free scripts under src/rules with GUT tests; tunable numbers live in data files, not code
+- [x] #3 Anything visible was run and looked at (tools/capture.sh or a real play session), not only tested headless
+- [x] #4 Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade
+- [x] #5 Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+All stated defaults were built. Test players with all hazards, 10 seeds of 10 minutes: a run lasts about 126 seconds for the careful one, 134 for the middling one and 170 for the reckless one. Captures: tools/capture/run_loop.gd, and the browser build at iPhone size.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Runs end when energy is gone, and only then is the water safe.
+<!-- SECTION:FINAL_SUMMARY:END -->

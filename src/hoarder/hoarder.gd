@@ -81,6 +81,17 @@ func _physics_process(delta: float) -> void:
 	)
 
 
+## Puts it still at a place, looking ahead, as at the start of the game.
+func restart(place: Vector3) -> void:
+	global_position = place
+	velocity = Vector3.ZERO
+	flow = Vector3.ZERO
+	controls = HoarderControls.new()
+	heading = Vector3.FORWARD
+	_yaw = 0.0
+	_pitch = 0.0
+
+
 func push(impulse: Vector3) -> void:
 	velocity += impulse
 

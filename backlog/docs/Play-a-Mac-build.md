@@ -56,7 +56,7 @@ xattr -dr com.apple.quarantine ~/SurusBuilds/Surus.app
 | Burrow forward | W | RT | R2 |
 | Ping | Space or left click | A or RB | Cross or R1 |
 | Switch listening | L | Y | Triangle |
-| Upgrades 1, 2, 3 | 1 2 3 | D-pad left, up, right | D-pad left, up, right |
+| Upgrades and next run, between runs | Mouse, or arrow keys and Enter | D-pad or stick, then the button that pings | Same |
 | Tuning panel | Tab | View | Create (Share on PS4) |
 | In the tuning panel | Mouse | D-pad up and down to pick, left and right to change or press | Same |
 | Free the mouse, then quit | Esc, Esc | Keyboard only | Keyboard only |

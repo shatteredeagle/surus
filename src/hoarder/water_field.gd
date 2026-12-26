@@ -37,6 +37,13 @@ func pockets() -> Array[WaterPocket]:
 	return _pockets
 
 
+## Takes all water away. New pockets come with the next step, near the hoarder's new place.
+func refill() -> void:
+	for pocket: WaterPocket in _pockets:
+		pocket.queue_free()
+	_pockets.clear()
+
+
 func _physics_process(delta: float) -> void:
 	# Filled here and not in setup, because placing needs the physics world to know the rocks.
 	while _pockets.size() < _stats.tuning.pocket_count:

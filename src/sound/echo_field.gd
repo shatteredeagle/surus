@@ -18,8 +18,7 @@ var mode := Mode.SPEAK:
 	set(value):
 		mode = value
 		if mode == Mode.LISTEN:
-			_origins.clear()
-			_reaches.clear()
+			forget_pings()
 ## Game time in seconds. It stops when the game pauses, unlike the shader's own clock.
 var now := 0.0
 var rings := NoiseRings.new()
@@ -71,6 +70,11 @@ func show_walls(walls: Array[SoundWall]) -> void:
 		material.set_shader_parameter(&"wall_count", walls.size())
 		material.set_shader_parameter(&"wall_ends", ends)
 		material.set_shader_parameter(&"wall_heights", heights)
+
+
+func forget_pings() -> void:
+	_origins.clear()
+	_reaches.clear()
 
 
 func ping_count() -> int:

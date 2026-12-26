@@ -31,6 +31,13 @@ func setup(hoarder: Hoarder, tuning: HoarderTuning) -> void:
 	global_position = hoarder.global_position
 
 
+## Jumps to the hoarder at once, for when it was moved and did not swim.
+func snap() -> void:
+	global_position = _hoarder.global_position
+	_arm.quaternion = Basis.looking_at(_hoarder.heading, Vector3.UP).get_rotation_quaternion()
+	_roll = 0.0
+
+
 func _physics_process(delta: float) -> void:
 	var follow := 1.0 - exp(-_tuning.camera_follow * delta)
 	global_position = global_position.lerp(_hoarder.global_position, minf(follow * 2.5, 1.0))

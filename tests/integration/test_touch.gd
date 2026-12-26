@@ -138,12 +138,8 @@ func test_a_gentle_push_is_quiet_and_letting_go_stops() -> void:
 	assert_eq(_phase.hoarder.controls.thrust, 0.0)
 
 
-func test_every_ability_and_upgrade_has_a_button() -> void:
+func test_every_ability_has_a_button() -> void:
 	await _wake()
-	_phase.shop.earn(200.0)
-	for index: int in _phase.shop.defs.size():
-		await _tap(_button(StringName("upgrade_%d" % (index + 1))))
-		assert_eq(_phase.shop.owned(_phase.shop.defs[index].id), 1)
 	await _tap(_button(&"dash"))
 	assert_gt(_phase.hoarder.speed(), 1.0)
 	await _tap(_button(&"listen"))

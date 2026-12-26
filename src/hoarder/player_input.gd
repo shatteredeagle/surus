@@ -5,7 +5,6 @@ extends Node
 signal ping_pressed
 signal dash_pressed
 signal listen_pressed
-signal upgrade_pressed(index: int)
 signal tuning_pressed
 ## Sent when the player picks up another device. The name is empty unless it is a controller.
 signal device_changed(device: Device, pad_name: String)
@@ -17,6 +16,9 @@ const PICKED_UP := 0.5
 const NUDGE_REPEAT_SECONDS := 0.12
 const TOUCH_ECHO_MSEC := 1000
 
+## Off between runs. It then only notices which device is in use.
+var active := true
+
 var _hoarder: Hoarder
 var _tuning: HoarderTuning
 var _panel: TuningPanel
@@ -24,6 +26,10 @@ var _device := Device.KEYBOARD
 var _until_nudge := 0.0
 var _fingers: Dictionary[int, bool] = {}
 var _touched_msec := -TOUCH_ECHO_MSEC
+
+
+func _init() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
 func setup(hoarder: Hoarder, tuning: HoarderTuning, panel: TuningPanel) -> void:
@@ -41,6 +47,8 @@ static func is_phone() -> bool:
 
 
 func _process(delta: float) -> void:
+	if not active:
+		return
 	var controls := _hoarder.controls
 	controls.thrust = Input.get_action_strength(&"thrust")
 	var stick := StickResponse.shape(
@@ -96,7 +104,7 @@ func _is_from_touch(event: InputEvent) -> bool:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _is_from_touch(event):
+	if not active or _is_from_touch(event):
 		return
 	var motion := event as InputEventMouseMotion
 	if motion != null and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -125,13 +133,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_tree().quit()
 	elif event is InputEventJoypadButton and _panel.visible:
 		_steer_panel(event)
-	else:
-		for index: int in 3:
-			if event.is_action_pressed(StringName("upgrade_%d" % (index + 1))):
-				upgrade_pressed.emit(index)
 
 
-## While the panel is open the D-pad works the panel and does not buy upgrades.
+## While the panel is open the D-pad works it.
 func _steer_panel(event: InputEvent) -> void:
 	if event.is_action_pressed(&"panel_up"):
 		_panel.move_selection(-1)

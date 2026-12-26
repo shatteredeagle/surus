@@ -19,6 +19,8 @@ var _late := Vector2.INF
 var _stuck_frames := 0
 var _last_place := Vector3.ZERO
 var _detour := 0
+## The next target is the first of a run, so no pocket was drained for it.
+var _starting := true
 
 
 func _initialize() -> void:
@@ -34,11 +36,17 @@ func _physics_process(_delta: float) -> bool:
 	_frame += 1
 	if _frame < 5:
 		return false
+	if not _phase.clock.is_running():
+		_shop()
+		_phase.start_run()
+		_target = null
+		_starting = true
+		return false
+	if _phase.water.pockets().is_empty():
+		return false
 	_steer()
 	if _frame % (FPS * 3) == 0:
 		_phase.ping()
-	if _frame % (FPS * 5) == 0:
-		_shop()
 	if _frame % (FPS * 45) == 0:
 		_phase.toggle_listening()
 		_phase.toggle_listening()
@@ -58,7 +66,8 @@ func _physics_process(_delta: float) -> bool:
 func _steer() -> void:
 	var hoarder := _phase.hoarder
 	if not is_instance_valid(_target) or _target.is_queued_for_deletion():
-		_pockets += 1 if _frame > 10 else 0
+		_pockets += 0 if _starting else 1
+		_starting = false
 		_target = _nearest()
 	if hoarder.global_position.distance_to(_last_place) < 0.02:
 		_stuck_frames += 1
@@ -88,8 +97,8 @@ func _nearest() -> WaterPocket:
 
 
 func _shop() -> void:
-	for index: int in _phase.shop.defs.size():
-		if _phase.shop.can_buy(_phase.shop.defs[index]) and _phase.buy_upgrade(index):
+	for index: int in _phase.offer.defs.size():
+		if _phase.buy_upgrade(index):
 			_bought += 1
 
 
@@ -110,8 +119,8 @@ func _measure() -> void:
 func _report() -> void:
 	print(
 		(
-			"Soak: %d min, %d pockets, %d upgrades, %d chases, %d catches"
-			% [_minutes, _pockets, _bought, _chases, _phase.times_caught]
+			"Soak: %d min, %d runs, %d pockets, %d upgrades, %d chases, %d catches"
+			% [_minutes, _phase.clock.runs, _pockets, _bought, _chases, _phase.times_caught]
 		)
 	)
 	print(
@@ -121,7 +130,7 @@ func _report() -> void:
 		)
 	)
 	var steady := _late.x < _early.x * 1.05 and _late.y < _early.y * 1.05
-	var played := _pockets > 0 and _bought > 0 and _chases > 0
+	var played := _pockets > 0 and _bought > 0 and _chases > 0 and _phase.clock.runs > 1
 	if not steady or not played:
 		printerr("SOAK FAILED")
 	quit(0 if steady and played else 1)

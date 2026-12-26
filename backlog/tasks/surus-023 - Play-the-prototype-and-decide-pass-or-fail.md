@@ -1,13 +1,14 @@
 ---
 id: SURUS-023
 title: Play the prototype and decide pass or fail
-status: To Do
+status: Done
 assignee:
   - '@owner'
 created_date: '2026-12-25T21:10:27Z'
-updated_date: '2026-12-25T23:12:00Z'
+updated_date: '2026-12-26T14:44:19Z'
 field_updated_at:
-  content: '2026-12-25T23:12:00.439Z'
+  content: '2026-12-26T14:44:19.191Z'
+  status: '2026-12-26T14:44:19.191Z'
 labels:
   - needs-owner
 milestone: m-1
@@ -37,6 +38,10 @@ ordinal: 23000
 workflow_history:
   - at: '2026-12-25T21:10:27Z'
     status: To Do
+  - at: '2026-12-26T14:44:19Z'
+    from: To Do
+    status: Done
+    checked: {ac: [5], dod: [2, 4]}
 ---
 
 ## Description
@@ -61,15 +66,15 @@ The owner decides here whether the core idea works: does moving through dark san
 - [ ] #2 Finding water by sound is still interesting after ten minutes
 - [ ] #3 It holds 60 frames per second on the MacBook
 - [ ] #4 Someone who has not read the design doc understands what an echo is without being told
-- [ ] #5 The verdict, play notes and copied slider values are recorded on this card
+- [x] #5 The verdict, play notes and copied slider values are recorded on this card
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
 - [ ] #1 Every criterion was judged by playing, not from captures or tests
-- [ ] #2 Copied tuning values are on this card, or a note says the defaults were kept
+- [x] #2 Copied tuning values are on this card, or a note says the defaults were kept
 - [ ] #3 Each problem is written as its own line, so that SURUS-024 can turn it into a card
-- [ ] #4 The verdict is pass or fail, in the owner's own words, with the build commit it applies to
+- [x] #4 The verdict is pass or fail, in the owner's own words, with the build commit it applies to
 <!-- DOD:END -->
 
 ## Comments
@@ -116,4 +121,19 @@ created: 2026-12-25T22:30:46Z
 The owner's idea for the hunter being too easy to outrun is on SURUS-085: its speed follows how much noise you made recently, on a smooth gradient. The owner also asked whether listening mode has a point. In the prototype it does not help the player: it turns pings off and clears echoes, and noisy things light up the same way in both modes. It is there to try the leviathan's sense early.
 
 ---
+
+author: @claude
+created: 2026-12-26T14:44:19Z
+
+---
+
+Verdict from the owner on December 26, 2026: "It's a pass". The public build at that time was 36b29d6, whose game code is that of 81ea423. No slider values were sent, so the defaults were kept. The owner did not report separately on finding the way, water after ten minutes, the frame rate on the MacBook, or a new player trying it, so those criteria stay unchecked.
+
+---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Passed by the owner. Still never reported: frame rate on the MacBook and on a phone, and whether a new player understands an echo.
+<!-- SECTION:FINAL_SUMMARY:END -->

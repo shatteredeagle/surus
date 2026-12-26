@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RunTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/rules/run_tuning.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+full_energy = 100.0
+drain_at_start = 0.5
+drain_growth = 0.006
+energy_per_water = 0.5

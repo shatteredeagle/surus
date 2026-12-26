@@ -60,14 +60,10 @@ func test_keyboard_burrows_turns_pings_and_listens() -> void:
 	assert_eq(_phase.field.mode, EchoField.Mode.LISTEN)
 
 
-func test_keyboard_buys_and_opens_tuning() -> void:
-	_phase.shop.earn(50.0)
-	_key(KEY_3, true)
+func test_keyboard_opens_tuning() -> void:
 	_key(KEY_TAB, true)
 	await wait_physics_frames(3)
-	_key(KEY_3, false)
 	_key(KEY_TAB, false)
-	assert_eq(_phase.shop.owned(&"burrow_faster"), 1)
 	assert_true(_phase.panel.visible)
 
 
@@ -91,10 +87,7 @@ func _tap(button: JoyButton) -> void:
 	await wait_physics_frames(2)
 
 
-func test_controller_listens_buys_and_works_the_tuning_panel() -> void:
-	_phase.shop.earn(50.0)
-	await _tap(JOY_BUTTON_DPAD_RIGHT)
-	assert_eq(_phase.shop.owned(&"burrow_faster"), 1)
+func test_controller_listens_and_works_the_tuning_panel() -> void:
 	await _tap(JOY_BUTTON_Y)
 	assert_eq(_phase.field.mode, EchoField.Mode.LISTEN)
 
@@ -108,7 +101,6 @@ func test_controller_listens_buys_and_works_the_tuning_panel() -> void:
 	var fade := _phase.tuning.echo_fade
 	await _tap(JOY_BUTTON_DPAD_RIGHT)
 	assert_gt(_phase.tuning.echo_fade, fade, "first slider moved")
-	assert_eq(_phase.shop.owned(&"burrow_faster"), 1, "and nothing was bought")
 	var hearing := _phase.tuning.hearing_range
 	await _tap(JOY_BUTTON_DPAD_DOWN)
 	await _tap(JOY_BUTTON_DPAD_LEFT)

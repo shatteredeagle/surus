@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HAZARDS = ["ringing", "walls", "clay", "currents", "tunnels", "shelves", "sereth"]
 STYLES = ["careful", "middling", "reckless"]
-SHOWN = [("caught", "Caught"), ("water", "Water found, before losses"), ("upgrades", "Upgrades bought"), ("chased_seconds", "Seconds chased")]
+SHOWN = [("caught", "Caught"), ("water", "Water found, before losses"), ("banked", "Water brought home"), ("upgrades", "Upgrades bought"), ("runs", "Runs finished"), ("run_seconds", "Seconds in finished runs"), ("chased_seconds", "Seconds chased")]
 # Many comparisons are made at once, so a difference counts only when it is far from chance.
 CLEAR = 3.0
 

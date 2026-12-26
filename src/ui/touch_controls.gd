@@ -12,9 +12,7 @@ const STICK_SIZE := 130.0
 const STICK_AREA := Vector2(250, 200)
 ## The left stick only goes up. The other ways need an action that does nothing.
 const UNUSED := &"touch_unused"
-const DIM := Color(1, 1, 1, 0.45)
 
-var _shop: UpgradeShop
 var _panel: TuningPanel
 var _burrow := VirtualJoystick.new()
 var _steer := VirtualJoystick.new()
@@ -23,18 +21,19 @@ var _ping := TouchButton.new()
 var _dash := TouchButton.new()
 var _listen := TouchButton.new()
 var _tuning := TouchButton.new()
-var _upgrades: Array[TouchButton] = []
 var _turn_phone := Label.new()
 var _sticks_shown := true
+var _playing := true
 
 
 func _init() -> void:
-	layer = 2
+	# Above the screen between runs, so it can ask for the phone to be turned there too.
+	layer = 4
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	hide()
 
 
-func setup(shop: UpgradeShop, panel: TuningPanel) -> void:
-	_shop = shop
+func setup(panel: TuningPanel) -> void:
 	_panel = panel
 	if not InputMap.has_action(UNUSED):
 		InputMap.add_action(UNUSED)
@@ -44,20 +43,14 @@ func setup(shop: UpgradeShop, panel: TuningPanel) -> void:
 	_add_button(_play, _ping, &"ping", Vector2(92, 92), "Ping")
 	_add_button(_play, _dash, &"dash", Vector2(78, 78), "Dash")
 	_add_button(_play, _listen, &"listen", Vector2(78, 78), "Listen")
-	for index: int in shop.defs.size():
-		var button := TouchButton.new()
-		_add_button(_play, button, StringName("upgrade_%d" % (index + 1)), Vector2(236, 63), "")
-		_upgrades.append(button)
 	_add_button(self, _tuning, &"tuning", Vector2(92, 63), "Tuning")
 	_turn_phone.text = "Turn your phone sideways"
 	_turn_phone.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	_turn_phone.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_turn_phone.add_theme_font_size_override(&"font_size", 40)
 	add_child(_turn_phone)
-	shop.changed.connect(_refresh)
 	panel.visibility_changed.connect(_lay_out)
 	get_viewport().size_changed.connect(_lay_out)
-	_refresh()
 	_lay_out()
 
 
@@ -70,6 +63,12 @@ func show_for_touch(touching: bool) -> void:
 	_lay_out()
 
 
+## Off between runs, where the screen has its own buttons.
+func set_playing(playing: bool) -> void:
+	_playing = playing
+	_lay_out()
+
+
 func _exit_tree() -> void:
 	get_window().content_scale_factor = 1.0
 	get_window().scaling_3d_scale = 1.0
@@ -79,8 +78,8 @@ func _lay_out() -> void:
 	var screen := get_viewport().get_visible_rect().size
 	var upright := screen.y > screen.x
 	_turn_phone.visible = upright
-	_play.visible = visible and not upright and not _panel.visible
-	_tuning.visible = visible and not upright
+	_play.visible = visible and _playing and not upright and not _panel.visible
+	_tuning.visible = visible and _playing and not upright
 	_show_sticks(_play.visible)
 	_burrow.position = Vector2(0, screen.y - STICK_AREA.y)
 	_steer.position = screen - STICK_AREA
@@ -88,8 +87,6 @@ func _lay_out() -> void:
 	_dash.position = screen + Vector2(-300, -160)
 	_listen.position = screen + Vector2(-210, -275)
 	_tuning.position = Vector2(340, 42)
-	for index: int in _upgrades.size():
-		_upgrades[index].position = Vector2(134, 114 + 65 * index)
 
 
 ## A stick hidden under a thumb would stay pushed, and only a new size makes it let go.
@@ -121,10 +118,3 @@ func _add_button(
 ) -> void:
 	button.setup(action, size, text)
 	parent.add_child(button)
-
-
-func _refresh() -> void:
-	for index: int in _upgrades.size():
-		var def := _shop.defs[index]
-		_upgrades[index].set_text("%s: %d water" % [def.title, _shop.cost(def)])
-		_upgrades[index].modulate = Color.WHITE if _shop.can_buy(def) else DIM

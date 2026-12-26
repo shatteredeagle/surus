@@ -15,6 +15,7 @@ var brain: HunterBrain
 var _tuning: HunterTuning
 var _bus: NoiseBus
 var _hoarder: Hoarder
+var _rng: RandomNumberGenerator
 var _model: EchoBody
 var _until_dig := 0.0
 var _stuck := 0.0
@@ -33,6 +34,7 @@ func setup(
 	_tuning = tuning
 	_bus = bus
 	_hoarder = hoarder
+	_rng = rng
 	brain = HunterBrain.new(tuning, HoarderWorld.bounds(), rng)
 	motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
 	collision_layer = Layers.HUNTER
@@ -69,6 +71,14 @@ func _physics_process(delta: float) -> void:
 	if gap < _tuning.catch_range and brain.state == HunterBrain.State.LUNGE:
 		brain.back_off(_hoarder.global_position)
 		caught_hoarder.emit(self)
+
+
+## Starts over at a place, with nothing heard yet.
+func restart(place: Vector3) -> void:
+	global_position = place
+	velocity = Vector3.ZERO
+	_stuck = 0.0
+	brain = HunterBrain.new(_tuning, HoarderWorld.bounds(), _rng)
 
 
 func _move(delta: float) -> void:

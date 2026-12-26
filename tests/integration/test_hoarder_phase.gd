@@ -138,9 +138,9 @@ func test_draining_takes_seconds_adds_water_and_moves_the_pocket_out_of_sight() 
 	var count := _phase.water.pockets().size()
 	_phase.hoarder.global_position = pocket.global_position
 	await wait_seconds(0.5)
-	assert_between(_phase.shop.currency, 1.0, _phase.tuning.pocket_water - 1.0)
+	assert_between(_phase.clock.found, 1.0, _phase.tuning.pocket_water - 1.0)
 	await wait_seconds(2.5)
-	assert_almost_eq(_phase.shop.currency, _phase.tuning.pocket_water, 0.01)
+	assert_almost_eq(_phase.clock.found, _phase.tuning.pocket_water, 0.01)
 	assert_false(is_instance_valid(pocket))
 	assert_eq(_phase.water.pockets().size(), count)
 	var newest: WaterPocket = _phase.water.pockets()[-1]
@@ -162,22 +162,16 @@ func test_hunter_investigates_a_ping_and_loses_a_hoarder_that_left() -> void:
 
 
 func test_being_caught_costs_half_the_water_and_leaves_time_to_escape() -> void:
-	_phase.shop.earn(40.0)
+	_phase.shop.earn(7.0)
+	_phase.clock.found = 40.0
 	_phase.hunter.global_position = _phase.hoarder.global_position + Vector3(0, 0, 3)
 	await wait_seconds(1.0)
 	assert_eq(_phase.times_caught, 1)
-	assert_almost_eq(_phase.shop.currency, 20.0, 0.01)
+	assert_almost_eq(_phase.clock.found, 20.0, 0.01)
+	assert_eq(_phase.shop.currency, 7.0, "water at home is safe")
+	assert_true(_phase.clock.is_running())
 	await wait_seconds(2.0)
 	assert_eq(_phase.times_caught, 1, "not caught again at once")
-
-
-func test_upgrades_change_play_at_once_or_say_why_not() -> void:
-	assert_false(_phase.buy_upgrade(0))
-	assert_string_contains(_phase.hud.message(), "costs")
-	var before := _phase.stats.ping_reach()
-	_phase.shop.earn(100.0)
-	assert_true(_phase.buy_upgrade(0))
-	assert_gt(_phase.stats.ping_reach(), before)
 
 
 func test_sliders_change_values_report_them_and_reset() -> void:

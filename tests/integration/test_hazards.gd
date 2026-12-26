@@ -170,7 +170,7 @@ func test_ghost_gives_nothing_vanishes_and_returns() -> void:
 	_put(ghost.global_position)
 	await wait_physics_frames(3)
 	assert_false(ghost.visible)
-	assert_eq(_phase.shop.currency, 0.0)
+	assert_eq(_phase.clock.found, 0.0)
 	assert_string_contains(_phase.hud.message(), "ghost")
 	_put(HoarderWorld.START)
 	await wait_seconds(0.7)

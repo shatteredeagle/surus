@@ -5,10 +5,7 @@ extends RefCounted
 
 enum Pad { XBOX, PLAYSTATION, NINTENDO }
 
-const KEYBOARD := (
-	"Mouse steer   W burrow   Space ping   Shift dash   L listen   "
-	+ "1 2 3 upgrade   Tab tuning   "
-)
+const KEYBOARD := "Mouse steer   W burrow   Space ping   Shift dash   L listen   " + "Tab tuning   "
 ## Ping, listen, burrow, tuning and dash, in that order.
 const PAD_NAMES: Dictionary[Pad, Array] = {
 	Pad.XBOX: ["A", "Y", "RT", "View", "X"],
@@ -20,6 +17,13 @@ const PAD_NAMES: Dictionary[Pad, Array] = {
 static func keyboard(in_browser: bool) -> String:
 	# A browser only gives the game the mouse after a click, and Escape hands it back.
 	return KEYBOARD + ("Click to steer   Esc to stop" if in_browser else "Esc twice to quit")
+
+
+## For menus, where Godot's own focus actions apply.
+static func menu(pad_name: String) -> String:
+	if pad_name == "":
+		return "Mouse, or arrow keys and Enter"
+	return "D-pad or stick choose   %s select" % PAD_NAMES[pad_from_name(pad_name)][0]
 
 
 static func pad_from_name(joy_name: String) -> Pad:
@@ -36,6 +40,6 @@ static func pad_from_name(joy_name: String) -> Pad:
 static func controller(joy_name: String) -> String:
 	var names := PAD_NAMES[pad_from_name(joy_name)]
 	return (
-		"Stick steer   %s burrow   %s ping   %s dash   %s listen   D-pad upgrade   %s tuning"
+		"Stick steer   %s burrow   %s ping   %s dash   %s listen   %s tuning"
 		% [names[2], names[0], names[4], names[1], names[3]]
 	)

@@ -20,6 +20,9 @@ var counts: Dictionary[StringName, float] = {
 	&"clay_seconds": 0.0,
 	&"current_seconds": 0.0,
 	&"upgrades": 0.0,
+	&"runs": 0.0,
+	&"run_seconds": 0.0,
+	&"banked": 0.0,
 }
 
 var _phase: HoarderPhase
@@ -50,6 +53,9 @@ func setup(phase: HoarderPhase, style: BotStyle, play_seed: int) -> void:
 
 
 func tick(delta: float) -> void:
+	if not _phase.clock.is_running():
+		_shop_and_go_again()
+		return
 	var place := _phase.hoarder.global_position
 	_memory.tick(delta)
 	_count(delta)
@@ -58,9 +64,6 @@ func tick(delta: float) -> void:
 	if _until_ping <= 0.0 and not (in_danger and _style.hides) and _phase.ping():
 		_until_ping = _style.ping_seconds
 		_look(place)
-	for index: int in _phase.shop.defs.size():
-		if _phase.shop.can_buy(_phase.shop.defs[index]) and _phase.buy_upgrade(index):
-			counts[&"upgrades"] += 1
 	var way := _wanted_way(place, delta, in_danger)
 	if _style.avoids_ringing:
 		way = _memory.around_ringing(place, way, _phase.hazard_tuning.ringing_radius)
@@ -70,6 +73,23 @@ func tick(delta: float) -> void:
 	_phase.hoarder.controls.thrust = 0.0 if draining and not in_danger else _style.thrust
 	if (_style.dashes_always and not draining) or (_style.dashes_to_flee and in_danger):
 		_phase.dash()
+
+
+## Buys what it can from left to right, and forgets where the water was.
+func _shop_and_go_again() -> void:
+	counts[&"runs"] += 1
+	counts[&"run_seconds"] += _phase.clock.seconds
+	counts[&"banked"] = _phase.clock.life_total
+	for index: int in _phase.offer.defs.size():
+		if _phase.buy_upgrade(index):
+			counts[&"upgrades"] += 1
+	_phase.start_run()
+	_memory = BotMemory.new()
+	_goal = Vector3.INF
+	_goal_is_water = false
+	_still_seconds = 0.0
+	_detour_seconds = 0.0
+	_check_place = HoarderWorld.START
 
 
 func _wanted_way(place: Vector3, delta: float, in_danger: bool) -> Vector3:
