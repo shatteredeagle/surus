@@ -4,9 +4,9 @@ title: Teach each sense without text
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:40Z'
-updated_date: '2026-12-25T22:27:44Z'
+updated_date: '2026-12-26T14:22:58Z'
 field_updated_at:
-  content: '2026-12-25T22:27:44.748Z'
+  content: '2026-12-26T14:22:58.177Z'
 labels:
   - ui
 milestone: m-5
@@ -26,19 +26,19 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-A new player should understand touch, ping and listening by using them, not by reading. The prototype already had to pass this test for echoes.
+A new player should understand ping and listening by using them, not by reading. The prototype already had to pass this test for echoes.
 
 **Behaviour:** each phase opens with a short, safe moment that can only be passed by using its sense. In the first life, nothing hunts you until you have used it. Later lives skip it.
 
-**In scope:** three opening moments. Naming a button is allowed, but explaining a sense is not. **Out of scope:** menus (SURUS-059), longer tutorials, and pointers to goals.
+**In scope:** two opening moments. Naming a button is allowed, but explaining a sense is not. **Out of scope:** menus (SURUS-059), longer tutorials, and pointers to goals.
 
-**Start here:** `src/hoarder/hoarder_world.gd` for the hoarder's start, and the phase scenes from SURUS-027 and SURUS-046. Hints for buttons are in `src/ui/input_hints.gd`. Whether a moment was seen is saved with `src/rules/progress.gd` (from SURUS-041).
+**Start here:** `src/hoarder/hoarder_world.gd` for the hoarder's start, and the leviathan scene from SURUS-027. Hints for buttons are in `src/ui/input_hints.gd`. Whether a moment was seen is saved with `src/rules/progress.gd` (from SURUS-041).
 
 **Check it by:** an integration test that threats wait for the first use, captures of each opening, and then real people.
 
 **Needs the owner:** finding two people who have not seen the game. Ask on this card, with the build link and three short questions to put to them afterwards. Leave that criterion open until then.
 
-**OPEN:** the three moments. Suggested default: a single warm trace just within touch, a dark hollow with water close by, and one loud food field in total darkness.
+**OPEN:** the two moments. Suggested default: a dark hollow with water close by, and one loud food field in total darkness.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

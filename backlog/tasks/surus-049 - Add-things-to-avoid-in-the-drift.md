@@ -4,9 +4,9 @@ title: Add things to avoid in the drift
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:37Z'
-updated_date: '2026-12-25T22:27:43Z'
+updated_date: '2026-12-26T14:23:00Z'
 field_updated_at:
-  content: '2026-12-25T22:27:43.541Z'
+  content: '2026-12-26T14:23:00.069Z'
 labels:
   - mote
   - proposed
@@ -15,7 +15,7 @@ dependencies:
   - SURUS-048
 references:
   - 'Design doc section: The three phases'
-priority: medium
+priority: low
 type: feature
 ordinal: 49000
 workflow_history:
@@ -26,6 +26,8 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
+> **Parked by the owner on December 26, 2026. Do not build.** The mote phase was replayed every life and did only one job, which the burst now does. Look at it again after SURUS-063, perhaps as an opening that is played once.
+
 Decided: there are still some things to avoid. Proposed: pressure is almost none. Hazards should make the player pay attention without ending the calm. The proposed ones stir the sand: a burrowing animal, or a larger filter feeder.
 
 **In scope:** two hazards, their early signs and what a hit costs. **Out of scope:** the hoarder's hunters (SURUS-056), harder mote phases on other planets (SURUS-068), final looks (SURUS-075).

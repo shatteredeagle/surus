@@ -4,9 +4,9 @@ title: Give the underground its final look
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:46Z'
-updated_date: '2026-12-25T22:27:47Z'
+updated_date: '2026-12-26T14:22:59Z'
 field_updated_at:
-  content: '2026-12-25T22:27:47.041Z'
+  content: '2026-12-26T14:22:59.013Z'
 labels:
   - art
   - sound-sense
@@ -28,7 +28,7 @@ workflow_history:
 <!-- SECTION:DESCRIPTION:BEGIN -->
 The gray box proves the feel. The final look must be beautiful and still just as readable in near darkness. The common complaint about dark games is that every place looks the same.
 
-**In scope:** rock, water, light, echoes, glow and the surface seen from below, in all three phases underground. **Out of scope:** dunes above ground (SURUS-073), trails (SURUS-074), creatures (SURUS-075), quality settings (SURUS-077).
+**In scope:** rock, water, light, echoes, glow and the surface seen from below, in both phases underground. **Out of scope:** dunes above ground (SURUS-073), trails (SURUS-074), creatures (SURUS-075), quality settings (SURUS-077).
 
 **Start here:** the shared light in `src/sound/echo.gdshaderinc`, `src/sound/echo_body.gdshader` and `src/hoarder/surface.gdshader`. Shapes are built in code in `src/hoarder/hoarder_world.gd`. Keep its five areas and their rough outlines, because players find their way by them. Keep what the owner liked: things stay unseen until pinged, and show dark against the bright surface.
 

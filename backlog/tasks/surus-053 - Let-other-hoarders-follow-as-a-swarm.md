@@ -4,15 +4,15 @@ title: Let other hoarders follow as a swarm
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:38Z'
-updated_date: '2026-12-25T22:27:44Z'
+updated_date: '2026-12-26T14:22:57Z'
 field_updated_at:
-  content: '2026-12-25T22:27:44.170Z'
+  content: '2026-12-26T14:22:57.762Z'
 labels:
   - hoarder
   - proposed
 milestone: m-5
 dependencies:
-  - SURUS-051
+  - SURUS-039
 references:
   - 'Design doc section: The three phases'
 priority: medium

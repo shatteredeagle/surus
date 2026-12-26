@@ -4,9 +4,9 @@ title: Tune how lives get faster with a simulation
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:40Z'
-updated_date: '2026-12-25T22:27:44Z'
+updated_date: '2026-12-26T14:23:00Z'
 field_updated_at:
-  content: '2026-12-25T22:27:44.892Z'
+  content: '2026-12-26T14:23:00.475Z'
 labels:
   - economy
   - rules
@@ -35,7 +35,7 @@ Later lives should reach the leviathan sooner and keep it alive longer. Nobody c
 
 **Check it by:** comparing the first simulated lives with a real scripted life, and a short version of the run inside `tools/check.sh`.
 
-**OPEN:** how long a first and a late life should last. No default is stated in the design. Suggested default to aim at: 25 minutes for the first and 10 for the tenth. Ask the owner before final tuning.
+**Settled as a first guess, to change after play:** about 20 minutes for the first life and 8 for the tenth. A first life could be six hoarder runs of about two and a half minutes, and 5 minutes as the leviathan. Ask the owner again after SURUS-063.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -46,6 +46,7 @@ Later lives should reach the leviathan sooner and keep it alive longer. Nobody c
 - [ ] #4 Each new life reaches the leviathan sooner and lives longer as one, until the planet's limit
 - [ ] #5 No single upgrade is always the best buy, or the exception is noted
 - [ ] #6 Every permanent layer adds something new to do, checked against a written list in the notes
+- [ ] #7 The report shows hoarder runs per life, and how far the first and tenth life are from 20 and 8 minutes
 <!-- AC:END -->
 
 ## Definition of Done
@@ -65,4 +66,8 @@ Later lives should reach the leviathan sooner and keep it alive longer. Nobody c
 Asked 2026-12-25T21:10:40Z by @claude
 
 > How long should a first run last, and a late one? No default is stated in the doc.
+
+Answered 2026-12-26T14:23:00Z
+
+> A first guess settled by the owner on December 26, 2026, to change after play: about 20 minutes for the first life and 8 for the tenth.
 <!-- SECTION:QUESTIONS:END -->

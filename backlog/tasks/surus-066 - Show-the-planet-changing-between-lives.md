@@ -4,9 +4,9 @@ title: Show the planet changing between lives
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:43Z'
-updated_date: '2026-12-25T22:27:46Z'
+updated_date: '2026-12-26T14:22:58Z'
 field_updated_at:
-  content: '2026-12-25T22:27:46.123Z'
+  content: '2026-12-26T14:22:58.704Z'
 labels:
   - planets
   - proposed
@@ -29,7 +29,7 @@ workflow_history:
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Progress should be seen, not only counted. Over many lives the world visibly turns to desert. This is proposed.
 
-**Behaviour:** between lives, the player sees the planet from a distance. Each life pushes it a little further toward desert. The three phases also shift with it, for example less water and more open sand.
+**Behaviour:** between lives, the player sees the planet from a distance. Each life pushes it a little further toward desert. Both phases also shift with it, for example less water and more open sand.
 
 **In scope:** the measure of progress, the planet view and small changes inside the phases. **Out of scope:** leaving the planet (SURUS-067) and final art (SURUS-072, SURUS-073).
 

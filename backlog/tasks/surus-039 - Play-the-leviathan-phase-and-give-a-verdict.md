@@ -5,9 +5,9 @@ status: To Do
 assignee:
   - '@owner'
 created_date: '2026-12-25T21:10:33Z'
-updated_date: '2026-12-25T22:28:26Z'
+updated_date: '2026-12-26T14:22:59Z'
 field_updated_at:
-  content: '2026-12-25T22:28:26.019Z'
+  content: '2026-12-26T14:22:59.657Z'
 labels:
   - needs-owner
   - leviathan
@@ -34,7 +34,7 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-This gate checks that the payoff phase feels powerful yet starving, and clearly unlike the hoarder. The payout, the mote phase and everything after wait for it.
+This gate checks that the payoff phase feels powerful yet starving, and clearly unlike the hoarder. The payout and everything after wait for it.
 
 **How to play it:** open the leviathan scene from the current build and play at least three lives in a row. In one, only charge. In another, stop often to listen. Try the live sliders, above all how much speed costs hearing.
 
@@ -57,12 +57,13 @@ If it fails, new cards change this phase before any other work goes on.
 - [ ] #4 It holds 60 frames per second on the MacBook in the densest food field
 - [ ] #5 Pings, rumble, growth and water are each marked keep, change or drop
 - [ ] #6 Notes and tuned values are recorded on this card
+- [ ] #7 The owner has said whether choosing when and where to burst felt like a real choice
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
 - [ ] #1 Every criterion was judged by playing at least three lives, not from captures or tests
 - [ ] #2 Copied tuning values are on this card, or a note says the defaults were kept
-- [ ] #3 Each problem has a card or a recorded reason for none, and tuned values are in the data files, before SURUS-040 or SURUS-046 starts
-- [ ] #4 The verdict is pass or fail, in the owner's own words, with the build commit it applies to
+- [ ] #3 The verdict is pass or fail, in the owner's own words, with the build commit it applies to
+- [ ] #4 Each problem has a card or a recorded reason for none, and tuned values are in the data files, before SURUS-040 starts
 <!-- DOD:END -->

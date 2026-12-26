@@ -4,9 +4,9 @@ title: Unlock an auto-buyer for small upgrades
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:34Z'
-updated_date: '2026-12-25T22:28:11Z'
+updated_date: '2026-12-26T14:22:57Z'
 field_updated_at:
-  content: '2026-12-25T22:28:11.556Z'
+  content: '2026-12-26T14:22:57.425Z'
 labels:
   - economy
 milestone: m-3
@@ -25,13 +25,13 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Later lives repeat the same small purchases. The auto-buyer is the owner's decided example of automation: once unlocked, it keeps buying whatever costs least, and the player can stay in the sand.
+Later lives repeat the same small purchases. The auto-buyer is the owner's decided example of automation: once unlocked, it keeps buying whatever costs least, and the player can stay in the sand. Between hoarder runs it buys the cheapest of the upgrades on offer, and the player may skip the screen. In the leviathan phase it buys during play.
 
 **In scope:** the choice rule, the unlock, the switches and a small sign that something was bought. **Out of scope:** new upgrades (SURUS-054) and other kinds of automation.
 
-**Start here:** add `src/rules/auto_buyer.gd` (new), which looks at an `UpgradeShop` from `src/rules/upgrade_shop.gd` and picks one upgrade. The unlock is a permanent upgrade in `data/permanent/` (from SURUS-042). Call it from each phase scene at a steady pace. An auto-buyer as a reward for a reset is an established pattern.
+**Start here:** add `src/rules/auto_buyer.gd` (new), which looks at an `UpgradeShop` from `src/rules/upgrade_shop.gd` and picks one upgrade. The unlock is a permanent upgrade in `data/permanent/` (from SURUS-042). Call it from the screen between hoarder runs, and from the leviathan scene at a steady pace. An auto-buyer as a reward for a reset is an established pattern.
 
-**Check it by:** `tests/unit/test_auto_buyer.gd` (new) for the rule, and an integration test in the hoarder scene that levels rise without a key press.
+**Check it by:** `tests/unit/test_auto_buyer.gd` (new) for the rule, and an integration test that levels rise between two hoarder runs without a key press.
 
 **OPEN:** what breaks a tie. Suggested default: the lowest level first, then list order. **OPEN:** how fast it buys. Suggested default: at most one purchase per second, so the player notices each one.
 <!-- SECTION:DESCRIPTION:END -->
@@ -42,7 +42,7 @@ Later lives repeat the same small purchases. The auto-buyer is the owner's decid
 - [ ] #2 It can be switched off as a whole and for each upgrade, and stays that way in the next life
 - [ ] #3 It never spends permanent currency, checked in a test
 - [ ] #4 The choice rule is tested, including ties, nothing affordable and everything switched off
-- [ ] #5 It works in both existing phases without code for each upgrade
+- [ ] #5 It works in the hoarder and leviathan phases without code for each upgrade
 <!-- AC:END -->
 
 ## Definition of Done

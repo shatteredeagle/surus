@@ -5,9 +5,9 @@ status: To Do
 assignee:
   - '@owner'
 created_date: '2026-12-25T21:10:37Z'
-updated_date: '2026-12-25T22:28:26Z'
+updated_date: '2026-12-26T14:23:00Z'
 field_updated_at:
-  content: '2026-12-25T22:28:26.106Z'
+  content: '2026-12-26T14:23:00.271Z'
 labels:
   - needs-owner
   - mote
@@ -17,7 +17,7 @@ dependencies:
   - SURUS-050
 references:
   - 'Design doc section: The three phases'
-priority: medium
+priority: low
 type: task
 ordinal: 51000
 workflow_history:
@@ -28,6 +28,8 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
+> **Parked by the owner on December 26, 2026. Do not build.** The mote phase was replayed every life and did only one job, which the burst now does. Look at it again after SURUS-063, perhaps as an opening that is played once.
+
 This gate checks that the opening is calm without being dull. It is the first thing a new player meets, so it also sets the mood for the whole game. Joining the phases together (SURUS-052) waits for it.
 
 **How to play it:** open the mote scene from the current build. Play it once from start to end without rushing. Play a second time and touch the controls as little as you can.

@@ -4,15 +4,15 @@ title: Add desert animals and settlement children as hunters
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:39Z'
-updated_date: '2026-12-25T22:27:44Z'
+updated_date: '2026-12-26T14:22:58Z'
 field_updated_at:
-  content: '2026-12-25T22:27:44.608Z'
+  content: '2026-12-26T14:22:58.072Z'
 labels:
   - hoarder
   - proposed
 milestone: m-5
 dependencies:
-  - SURUS-051
+  - SURUS-039
 references:
   - 'Design doc section: The three phases'
 priority: medium

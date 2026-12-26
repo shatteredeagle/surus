@@ -4,9 +4,9 @@ title: Spend permanent currency between lives
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:34Z'
-updated_date: '2026-12-25T22:27:42Z'
+updated_date: '2026-12-26T14:22:57Z'
 field_updated_at:
-  content: '2026-12-25T22:27:42.471Z'
+  content: '2026-12-26T14:22:57.323Z'
 labels:
   - economy
   - ui
@@ -26,7 +26,7 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The space between lives is where the permanent layer is bought. Its main job is to make the small upgrades better, so each new life starts stronger and moves faster.
+The space between lives is where the permanent layer is bought. It is not the screen between hoarder runs, which is a new card and spends water. Its main job is to make the small upgrades better, so each new life starts stronger and moves faster.
 
 **In scope:** the screen, the first permanent upgrades and applying them. **Out of scope:** the auto-buyer (SURUS-043), the ghost trail (SURUS-044), planet upgrades (SURUS-067), final names (SURUS-071).
 
@@ -34,7 +34,7 @@ The space between lives is where the permanent layer is bought. Its main job is 
 
 **Check it by:** unit tests that a purchase changes the next life's stats, and captures of the screen with little and with plenty of residue.
 
-**OPEN:** which permanent upgrades come first. Suggested default: "small upgrades are 10 percent stronger", which applies to every phase, including the mote later, plus one that starts a life with a little currency.
+**OPEN:** which permanent upgrades come first. Suggested default: "small upgrades are 10 percent stronger", which applies to every phase, plus one that starts a life with a little currency.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

@@ -4,9 +4,9 @@ title: Write the hunger clock rules
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:28Z'
-updated_date: '2026-12-25T22:27:40Z'
+updated_date: '2026-12-26T14:22:56Z'
 field_updated_at:
-  content: '2026-12-25T22:27:40.137Z'
+  content: '2026-12-26T14:22:56.787Z'
 labels:
   - leviathan
   - rules
@@ -28,7 +28,7 @@ workflow_history:
 <!-- SECTION:DESCRIPTION:BEGIN -->
 From the moment the leviathan forms, time is limited. It must keep eating to live. That clock turns power into tension, so its rules must be right before any scene uses them.
 
-**Behaviour:** energy falls all the time, faster with speed and with body size. Eating adds energy up to a limit that grows with size. At zero the run ends, once. The idea of a limited time is decided. The cost of speed and size is proposed.
+**Behaviour:** energy falls all the time, faster with speed, with body size and with time lived. The owner settled that hunger always forces the burst in the end, so no amount of food may keep a life going for ever. Eating adds energy up to a limit that grows with size. At zero the run ends, once. The idea of a limited time is decided. The cost of speed and size is proposed. A drain that grows with time is an established way to do this: in Nodebuster it drains "faster and faster the longer you stay".
 
 **In scope:** rules, data and tests only. **Out of scope:** the scene (SURUS-027), eating fields (SURUS-028), growing (SURUS-029), the burst (SURUS-038).
 
@@ -47,6 +47,7 @@ From the moment the leviathan forms, time is limited. It must keep eating to liv
 - [ ] #4 The same route gives the same life expectancy at 30 and 120 steps per second, within one percent
 - [ ] #5 Running out reports the end of the run exactly once, and eating afterwards does not revive it
 - [ ] #6 All rates live in the data file
+- [ ] #7 With unlimited food, a life still ends, within a time set in the data file, checked in a test
 <!-- AC:END -->
 
 ## Definition of Done

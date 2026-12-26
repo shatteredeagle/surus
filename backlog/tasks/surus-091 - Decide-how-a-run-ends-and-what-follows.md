@@ -1,13 +1,14 @@
 ---
 id: SURUS-091
 title: Decide how a run ends and what follows
-status: To Do
+status: Done
 assignee:
   - '@owner'
 created_date: '2026-12-25T22:42:39Z'
-updated_date: '2026-12-26T13:50:31Z'
+updated_date: '2026-12-26T14:23:23Z'
 field_updated_at:
-  content: '2026-12-26T13:50:31.051Z'
+  content: '2026-12-26T14:23:23.526Z'
+  status: '2026-12-26T14:23:23.526Z'
 labels:
   - decision
 milestone: m-5
@@ -18,20 +19,26 @@ ordinal: 24950
 workflow_history:
   - at: '2026-12-25T22:42:39Z'
     status: To Do
+  - at: '2026-12-26T14:23:00Z'
+    checked: {ac: [1, 2, 3, 4]}
+  - at: '2026-12-26T14:23:23Z'
+    from: To Do
+    status: Done
+    checked: {dod: [4, 5]}
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-This decision sets the whole structure of the game, and it is not settled. It belongs to the owner. Several later cards depend on it.
+This decision sets the whole structure of the game. The owner settled it on December 25 and 26, 2026. The answers are below and in the new project decision "Split a life into short hoarder runs and one long leviathan run".
 
 **The model the owner has in mind:** incremental games that run on a timer or on energy. You gather as much as you can, go to a screen, maybe buy upgrades, and start another run. It is not settled that there should be a real fail state at all.
 
-**OPEN, the main question:** when the hoarder's energy runs out, does the player go to the upgrade screen, or on to the leviathan?
-**OPEN:** is there a real fail state anywhere, or does every run pay something?
-**OPEN:** what is the hoarder's energy? Suggestion, not decided: its water drains slowly as energy, and hunters and nets cost water.
+**Settled:** when the hoarder's energy runs out, the player goes to an upgrade screen and then on another short run. The leviathan is unlocked by the total water gathered in this life, and the player chooses when.
+**Settled:** there is no fail state. Being caught costs half of the water found on this run, and never ends the run.
+**Settled:** energy is its own meter, separate from water. If water were both, the player would always reach the upgrade screen with nothing to spend.
 
-**What the present plan assumes:** one run is a whole life, from mote to leviathan. The hoarder phase has no time limit, and only the leviathan starves (SURUS-026, SURUS-038). Upgrades are bought during play, and the permanent ones between lives (SURUS-042).
+**Words to use from now on:** a *run* is one hoarder outing. A *life* is everything up to the burst: several hoarder runs, then one leviathan run. The mote phase is parked.
 
 **In scope:** the decision, and updates to the cards it changes. **Out of scope:** building any of it.
 
@@ -44,10 +51,10 @@ This decision sets the whole structure of the game, and it is not settled. It be
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The owner has said what happens when the hoarder's energy runs out
-- [ ] #2 The owner has said whether the game has a real fail state
-- [ ] #3 The owner has said what the hoarder's energy is, or that there is none
-- [ ] #4 The answers are recorded as a decision with backlog decision, and every card that depends on this one is updated to match
+- [x] #1 The owner has said what happens when the hoarder's energy runs out
+- [x] #2 The owner has said whether the game has a real fail state
+- [x] #3 The owner has said what the hoarder's energy is, or that there is none
+- [x] #4 The answers are recorded as a decision with backlog decision, and every card that depends on this one is updated to match
 <!-- AC:END -->
 
 ## Definition of Done
@@ -55,8 +62,8 @@ This decision sets the whole structure of the game, and it is not settled. It be
 - [ ] #1 tools/check.sh passes locally (format, lint, import, full GUT suite) and CI is green on the pushed commit
 - [ ] #2 Game rules live in node-free scripts under src/rules with GUT tests; tunable numbers live in data files, not code
 - [ ] #3 Anything visible was run and looked at (tools/capture.sh or a real play session), not only tested headless
-- [ ] #4 Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade
-- [ ] #5 Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names
+- [x] #4 Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade
+- [x] #5 Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names
 <!-- DOD:END -->
 
 ## Implementation Notes
@@ -70,3 +77,9 @@ Examples for the decision, from web search summaries only. The pages themselves 
 
 Suggestion, not decided: small runs like 1 for the hoarder, inside a bigger life that ends as the leviathan. Water drains as energy. Running out leads to the upgrade screen. The merge into the leviathan is earned over several runs.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The owner settled the run structure. It is recorded in decision-007, and the cards that depend on it are updated. New cards: SURUS-104, SURUS-105 and SURUS-106. The mote cards SURUS-046 to SURUS-051 are parked. No game code changed, so the parts of the definition of done about code and captures do not apply.
+<!-- SECTION:FINAL_SUMMARY:END -->

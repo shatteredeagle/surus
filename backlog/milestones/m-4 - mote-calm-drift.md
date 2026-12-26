@@ -5,4 +5,4 @@ title: "Mote: calm drift"
 
 ## Description
 
-The opening phase: drift, absorb, join, avoid. Can be fully abstract.
+Parked by the owner on December 26, 2026. Do not build. It was the opening phase: drift, absorb, join, avoid. Look at it again after SURUS-063.

@@ -4,9 +4,9 @@ title: Add main menu, pause and settings
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:40Z'
-updated_date: '2026-12-25T22:27:45Z'
+updated_date: '2026-12-26T14:22:58Z'
 field_updated_at:
-  content: '2026-12-25T22:27:45.062Z'
+  content: '2026-12-26T14:22:58.392Z'
 labels:
   - ui
 milestone: m-5
@@ -33,7 +33,7 @@ Until now the game starts straight in play and quits with Escape. It needs a fro
 
 **Check it by:** tests that hunger, echoes and hunters stand still while paused, a full menu trip with simulated controller events, and captures of each screen.
 
-**OPEN:** what "continue" does. Suggested default: it starts a new life with all permanent progress, because a life in progress is not saved (SURUS-045). **OPEN:** does the tuning panel stay? Suggested default: only in development builds.
+**OPEN:** what "continue" does. Suggested default: it returns to the life in progress, at the start of the next run, because progress is saved between runs (SURUS-045). **OPEN:** does the tuning panel stay? Suggested default: only in development builds.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

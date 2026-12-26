@@ -4,9 +4,9 @@ title: Let settlement children drop nets into the sand
 status: To Do
 assignee: []
 created_date: '2026-12-25T22:39:21Z'
-updated_date: '2026-12-25T22:42:40Z'
+updated_date: '2026-12-26T14:22:59Z'
 field_updated_at:
-  content: '2026-12-25T22:42:40.047Z'
+  content: '2026-12-26T14:22:59.219Z'
 labels:
   - hoarder
 milestone: m-5
@@ -39,7 +39,7 @@ The people walking on the surface look good from below, and the owner would like
 
 **Practice:** hidden traps are common, and advice on trap design is to always give a clue the player could have noticed. Here the clues are the footsteps that stop and the faint echo. Both must work before nets are added in number.
 
-**OPEN, ask the owner before building:** how you struggle free, and what it costs. Suggested default: press the dash button a few times. Each press makes noise and costs a little water. What water loss means depends on SURUS-091. Nobody is shown hurting or being hurt, as on SURUS-056.
+**OPEN, ask the owner before building:** how you struggle free, and what it costs. Suggested default: press the dash button a few times. Each press makes noise and costs a little of the water found on this run. It never costs energy or water already banked, and it never ends the run. Nobody is shown hurting or being hurt, as on SURUS-056.
 **OPEN:** what else they drop. Suggested default: only nets at first.
 **OPEN:** does dropping a net make a sound you can hear? Suggested default: yes, a soft one, for players who listen closely.
 **OPEN, values to tune:** how faint a net is under a ping, how many can lie in the sand, and how long they stay.

@@ -4,9 +4,9 @@ title: Describe a planet entirely in data
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:42Z'
-updated_date: '2026-12-25T22:27:45Z'
+updated_date: '2026-12-26T14:22:58Z'
 field_updated_at:
-  content: '2026-12-25T22:27:45.796Z'
+  content: '2026-12-26T14:22:58.601Z'
 labels:
   - planets
   - rules
@@ -30,7 +30,7 @@ Each planet replays the same three acts but must feel different. If a planet is 
 
 **In scope:** a planet description, the present desert moved into it, and a check at start. **Out of scope:** a real second planet (SURUS-068), the visible change to desert (SURUS-066), travel (SURUS-067).
 
-**Start here:** `src/rules/planet_def.gd` (new) as a typed Resource, and `data/planets/first_desert.tres` (new). Each phase gets a hazard, food and water level and a threat list, and the planet gets one special rule. The levels scale the existing numbers in `data/hoarder/tuning.tres`, `data/hoarder/hunter.tres` and the mote and leviathan data. The layout seed and areas are constants in `src/hoarder/hoarder_world.gd` and need to come from the planet.
+**Start here:** `src/rules/planet_def.gd` (new) as a typed Resource, and `data/planets/first_desert.tres` (new). Each phase gets a hazard, food and water level and a threat list, and the planet gets one special rule. The levels scale the existing numbers in `data/hoarder/tuning.tres`, `data/hoarder/hunter.tres` and the leviathan data. The layout seed and areas are constants in `src/hoarder/hoarder_world.gd` and need to come from the planet.
 
 **Check it by:** `tests/unit/test_planet_def.gd` (new), soak results on the first planet before and after, and captures with a changed second file.
 
@@ -40,7 +40,7 @@ Each planet replays the same three acts but must feel different. If a planet is 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 The current desert is described by one planet file, and soak results before and after are the same
-- [ ] #2 A second, test-only file with changed levels alters all three phases without code changes
+- [ ] #2 A second, test-only file with changed levels alters both phases without code changes
 - [ ] #3 Each phase takes its threat list from the planet
 - [ ] #4 A missing value, an unknown threat or an unknown rule is reported at start with the file and field name, checked in a test
 - [ ] #5 Every file in the planets folder is checked by `tools/check.sh`

@@ -4,9 +4,9 @@ title: Sense by touch with a soft glow
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:36Z'
-updated_date: '2026-12-25T22:27:43Z'
+updated_date: '2026-12-26T14:22:59Z'
 field_updated_at:
-  content: '2026-12-25T22:27:43.229Z'
+  content: '2026-12-26T14:22:59.866Z'
 labels:
   - mote
   - sound-sense
@@ -15,7 +15,7 @@ dependencies:
   - SURUS-046
 references:
   - 'Design doc section: Seeing by sound'
-priority: high
+priority: low
 type: feature
 ordinal: 47000
 workflow_history:
@@ -26,6 +26,8 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
+> **Parked by the owner on December 26, 2026. Do not build.** The mote phase was replayed every life and did only one job, which the burst now does. Look at it again after SURUS-063, perhaps as an opening that is played once.
+
 Decided: motes only feel what is right around them. The sense should be close and warm, in contrast to the hoarder's sharp pings. It teaches the player that this world is met through senses, before sound becomes the display.
 
 **In scope:** the glow around the mote, and the soft response when something is touched. **Out of scope:** what touching gives you (SURUS-048), hazards and their early signs (SURUS-049), teaching the sense (SURUS-057).

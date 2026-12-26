@@ -4,9 +4,9 @@ title: Add the mote's own upgrades
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:37Z'
-updated_date: '2026-12-25T22:27:43Z'
+updated_date: '2026-12-26T14:23:00Z'
 field_updated_at:
-  content: '2026-12-25T22:27:43.698Z'
+  content: '2026-12-26T14:23:00.171Z'
 labels:
   - mote
   - economy
@@ -16,7 +16,7 @@ dependencies:
   - SURUS-019
 references:
   - 'Design doc section: Upgrades and prestige'
-priority: medium
+priority: low
 type: feature
 ordinal: 50000
 workflow_history:
@@ -27,6 +27,8 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
+> **Parked by the owner on December 26, 2026. Do not build.** The mote phase was replayed every life and did only one job, which the burst now does. Look at it again after SURUS-063, perhaps as an opening that is played once.
+
 Small, steady upgrades paid in traces, so that even the calm phase has something growing. The proposed first three are absorb radius, drift speed and joining range.
 
 **In scope:** the three upgrades, and a way to buy them that fits the mood. **Out of scope:** permanent upgrades (SURUS-042) and changing the shared pricing rules.

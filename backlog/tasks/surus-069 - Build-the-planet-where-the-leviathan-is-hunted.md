@@ -4,9 +4,9 @@ title: Build the planet where the leviathan is hunted
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:44Z'
-updated_date: '2026-12-25T22:28:11Z'
+updated_date: '2026-12-26T14:22:58Z'
 field_updated_at:
-  content: '2026-12-25T22:28:11.822Z'
+  content: '2026-12-26T14:22:58.914Z'
 labels:
   - planets
   - leviathan
@@ -41,7 +41,7 @@ The owner's example of a later planet: relaxed early phases, then the leviathan 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The mote and hoarder phases are more relaxed than on the first planet, with the scripted numbers in the notes
+- [ ] #1 The hoarder phase is more relaxed than on the first planet, with the scripted numbers in the notes
 - [ ] #2 Hunters track the leviathan only by its noise, and a test shows one loses a leviathan that slowed down and turned
 - [ ] #3 Escaping always leaves a way to food: a scripted careful player lives at least half as long as on the first planet
 - [ ] #4 A catch costs what the data says and ends the run at most through hunger

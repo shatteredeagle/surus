@@ -4,9 +4,9 @@ title: Pay out permanent currency from the life just lived
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:33Z'
-updated_date: '2026-12-25T22:42:40Z'
+updated_date: '2026-12-26T14:22:57Z'
 field_updated_at:
-  content: '2026-12-25T22:42:40.142Z'
+  content: '2026-12-26T14:22:57.107Z'
 labels:
   - economy
   - rules
@@ -27,7 +27,7 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The burst pays residue, the permanent currency. A bigger life pays more, but doubling a life must pay less than double. Otherwise one endless run beats many, and the loop of lives stops making sense.
+The burst pays residue, the permanent currency. A bigger life pays more, but doubling a life must pay less than double. Otherwise one endless life beats many, and the loop of lives stops making sense. A chosen burst and a starved one pay the same for the same life, so the reason to choose is the place and the moment, and a bigger life still pays more.
 
 **In scope:** the payout rule, its data, a place to hold residue, and the payout line on the summary. **Out of scope:** what resets (SURUS-041), spending it (SURUS-042), saving it (SURUS-045), tuning the curve over many lives (SURUS-058).
 
@@ -45,6 +45,7 @@ The burst pays residue, the permanent currency. A bigger life pays more, but dou
 - [ ] #3 The summary shows what the life earned and how that became residue
 - [ ] #4 Each life is paid exactly once
 - [ ] #5 Tests cover zero, tiny and very large lives, and none gives a negative or invalid number
+- [ ] #6 The same life pays the same whether the burst was chosen or forced by hunger, checked in a test
 <!-- AC:END -->
 
 ## Definition of Done

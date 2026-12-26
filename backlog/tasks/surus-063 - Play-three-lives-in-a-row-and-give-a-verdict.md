@@ -5,9 +5,9 @@ status: To Do
 assignee:
   - '@owner'
 created_date: '2026-12-25T21:10:42Z'
-updated_date: '2026-12-25T22:28:25Z'
+updated_date: '2026-12-26T14:22:58Z'
 field_updated_at:
-  content: '2026-12-25T22:28:25.420Z'
+  content: '2026-12-26T14:22:58.499Z'
 labels:
   - needs-owner
 milestone: m-5
@@ -42,6 +42,7 @@ This gate checks that the loop holds together, and that a second life feels bett
 - Are the ghost trail, the swarm and the two hunters worth keeping as they are?
 - The glow upgrade (SURUS-083): should hunters glow too? Should it last one life or be permanent?
 - Was there a point where you wanted to stop?
+- Do you miss a calm start? If so, the parked mote phase could come back as an opening that is played once.
 
 If it fails, new cards change the loop before planets begin.
 <!-- SECTION:DESCRIPTION:END -->

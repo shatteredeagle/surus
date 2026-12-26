@@ -1,6 +1,6 @@
 # Surus: how to work here
 
-Surus is a native 3D game about the life cycle of a sand creature: mote, then hoarder, then leviathan. It is inspired by Dune's ecology but is **not** a Dune game. Use original names only.
+Surus is a native 3D game about the life cycle of a sand creature: hoarder, then leviathan. Motes are the leviathan's food. It is inspired by Dune's ecology but is **not** a Dune game. Use original names only.
 
 - **Design:** the design doc is private and is not kept in this repo. Ask the owner for access if you cannot open it, and never commit its link or a copy. It marks things as decided, proposed or open. Never guess an open item silently: ask on the card, and build the stated default.
 - **Plan:** `backlog doc view doc-2` maps the design to cards. `backlog decision list` holds the standing decisions.

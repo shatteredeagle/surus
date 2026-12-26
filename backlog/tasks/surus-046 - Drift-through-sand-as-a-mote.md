@@ -4,17 +4,18 @@ title: Drift through sand as a mote
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:36Z'
-updated_date: '2026-12-25T22:27:43Z'
+updated_date: '2026-12-26T14:22:59Z'
 field_updated_at:
-  content: '2026-12-25T22:27:43.069Z'
+  content: '2026-12-26T14:22:59.766Z'
 labels:
   - mote
 milestone: m-4
 dependencies:
   - SURUS-039
+  - SURUS-063
 references:
   - 'Design doc section: The three phases'
-priority: high
+priority: low
 type: feature
 ordinal: 46000
 workflow_history:
@@ -25,6 +26,8 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
+> **Parked by the owner on December 26, 2026. Do not build.** The mote phase was replayed every life and did only one job, which the burst now does. Look at it again after SURUS-063, perhaps as an opening that is played once.
+
 The game opens here. Decided: the mood is calm, and you drift. Proposed: the current carries you and you steer gently. flOw and the first stage of Spore are the references. This phase can be completely abstract.
 
 **In scope:** the scene, the current, gentle steering, drifting layers and the view. **Out of scope:** what you can feel (SURUS-047), absorbing and joining (SURUS-048), hazards (SURUS-049), final art (SURUS-072).
