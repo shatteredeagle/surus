@@ -17,6 +17,7 @@ static func make(kind: NoiseEvent.Kind) -> AudioStreamWAV:
 		NoiseEvent.Kind.RING: [1.4, _ring],
 		NoiseEvent.Kind.ECHO: [1.0, _echo],
 		NoiseEvent.Kind.RUMBLE: [1.0, _rumble],
+		NoiseEvent.Kind.CREAK: [0.9, _creak],
 	}
 	var recipe: Array = recipes[kind]
 	return _render(recipe[0] as float, recipe[1] as Callable)
@@ -55,6 +56,14 @@ static func _echo(time: float, _noise: float) -> float:
 
 static func _rumble(time: float, noise: float) -> float:
 	return (noise * 0.9 + sin(TAU * 38.0 * time) * 0.4) * sin(PI * time)
+
+
+## A slow, rough groan, like stone about to slip. High enough for small speakers.
+static func _creak(time: float, noise: float) -> float:
+	var phase := TAU * (420.0 * time + 12.0 * sin(TAU * 1.4 * time))
+	var grip := maxf(0.0, sin(TAU * 19.0 * time + 2.0 * sin(TAU * 3.0 * time)))
+	var tone := sin(phase) * 0.45 + sin(phase * 1.56) * 0.3 + noise * 0.15
+	return tone * grip * sin(PI * time / 0.9)
 
 
 static func _dig(time: float, noise: float) -> float:

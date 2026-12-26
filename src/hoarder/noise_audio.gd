@@ -6,6 +6,8 @@ const VOICES := 14
 ## Distance in metres at which a sound has its own loudness. Digging fades more slowly.
 const UNIT := 9.0
 const FAR_UNIT := 14.0
+## A creak leads you to a tunnel, so it must still be heard at the distance that starts it.
+const CREAK_HEARD_FARTHER := 2.0
 const BUS_VOLUME_DB: Dictionary[NoiseEvent.Kind, float] = {
 	NoiseEvent.Kind.PING: -8.0,
 	NoiseEvent.Kind.DIG: 0.0,
@@ -16,6 +18,7 @@ const BUS_VOLUME_DB: Dictionary[NoiseEvent.Kind, float] = {
 	NoiseEvent.Kind.RING: 2.0,
 	NoiseEvent.Kind.ECHO: 2.0,
 	NoiseEvent.Kind.RUMBLE: 2.0,
+	NoiseEvent.Kind.CREAK: 4.0,
 }
 ## These can be soft or loud. The rest always sound the same.
 const VARYING: Array[NoiseEvent.Kind] = [NoiseEvent.Kind.DIG, NoiseEvent.Kind.BURROW]
@@ -52,6 +55,8 @@ func _on_noise(noise: NoiseEvent) -> void:
 	voice.max_distance = noise.reach * _stats.hearing()
 	if noise.kind == NoiseEvent.Kind.DIG:
 		voice.max_distance *= _stats.tuning.dig_heard_farther
+	elif noise.kind == NoiseEvent.Kind.CREAK:
+		voice.max_distance *= CREAK_HEARD_FARTHER
 	voice.unit_size = FAR_UNIT if noise.kind == NoiseEvent.Kind.DIG else UNIT
 	voice.volume_db += linear_to_db(maxf(_let_through(noise), 0.001))
 	voice.pitch_scale = randf_range(0.94, 1.06)

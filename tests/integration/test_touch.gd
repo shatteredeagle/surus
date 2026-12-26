@@ -42,6 +42,7 @@ func _touch(finger: int, place: Vector2, down: bool) -> void:
 	event.position = get_viewport().get_screen_transform() * place
 	event.pressed = down
 	Input.parse_input_event(event)
+	Input.flush_buffered_events()
 
 
 func _drag(finger: int, from: Vector2, to: Vector2) -> void:
@@ -50,6 +51,7 @@ func _drag(finger: int, from: Vector2, to: Vector2) -> void:
 	event.position = get_viewport().get_screen_transform() * to
 	event.relative = to - from
 	Input.parse_input_event(event)
+	Input.flush_buffered_events()
 
 
 func _tap(place: Vector2) -> void:
@@ -84,12 +86,14 @@ func test_controls_come_with_a_touch_and_go_with_another_device() -> void:
 	key.physical_keycode = KEY_W
 	key.pressed = true
 	Input.parse_input_event(key)
+	Input.flush_buffered_events()
 	await wait_physics_frames(2)
 	assert_false(_phase.touch.visible)
 	assert_eq(get_window().content_scale_factor, 1.0)
 	key = key.duplicate() as InputEventKey
 	key.pressed = false
 	Input.parse_input_event(key)
+	Input.flush_buffered_events()
 
 
 func test_mouse_movement_during_a_touch_changes_nothing() -> void:
@@ -99,6 +103,7 @@ func test_mouse_movement_during_a_touch_changes_nothing() -> void:
 	var motion := InputEventMouseMotion.new()
 	motion.relative = Vector2(5, 5)
 	Input.parse_input_event(motion)
+	Input.flush_buffered_events()
 	await wait_physics_frames(2)
 	assert_true(_phase.touch.visible)
 

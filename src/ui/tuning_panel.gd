@@ -43,6 +43,7 @@ const SLIDERS: Array[Array] = [
 	[&"grain_brightness", "Currents: streaming sand brightness", 0.0, 2.0, 0.1],
 	[&"tunnel_loudness", "Tunnels: noise that breaks them", 0.1, 1.0, 0.05],
 	[&"tunnel_closed", "Tunnels: closed for (seconds)", 3.0, 60.0, 1.0],
+	[&"tunnel_creak_reach", "Tunnels: creak heard within (metres)", 0.0, 80.0, 2.0],
 	[&"shelf_range", "Echo shelves: ping within (metres)", 3.0, 30.0, 1.0],
 	[&"shelf_reach", "Echo shelves: heard within (metres)", 10.0, 140.0, 5.0],
 ]

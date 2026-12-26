@@ -45,7 +45,8 @@ func test_fixed_hazards_are_clear_of_rock() -> void:
 		assert_false(_is_rock(lane, Transform3D(turn, current.from.lerp(current.to, 0.5))))
 	for place: Vector3 in HazardMap.TUNNELS:
 		var inside := BoxShape3D.new()
-		inside.size = Vector3(LooseTunnel.INNER - 0.5, LooseTunnel.INNER - 0.5, 28)
+		# The slabs round each mouth lean in and cut its corners.
+		inside.size = Vector3(5.5, 5.5, 28)
 		assert_false(_is_rock(inside, Transform3D(Basis.IDENTITY, place)))
 
 
@@ -311,3 +312,31 @@ func test_a_moving_hunter_is_heard_wherever_a_ping_can_show_it() -> void:
 	)
 	assert_eq(playing.size(), 1)
 	assert_almost_eq((playing[0] as AudioStreamPlayer3D).max_distance, heard, 0.01)
+
+
+func test_a_near_tunnel_creaks_without_calling_hunters() -> void:
+	var tunnel := _phase.hazards.tunnels()[0]
+	_put(tunnel.global_position + Vector3(0, 0, 20))
+	_phase.hunter.global_position = tunnel.global_position + Vector3(0, 0, 12)
+	_made.clear()
+	await wait_seconds(_phase.hazard_tuning.tunnel_creak_every + 0.5)
+	assert_between(_count(NoiseEvent.Kind.CREAK), 1, 2)
+	assert_eq(_phase.hunter.brain.recent.level, 0.0)
+	assert_eq(tunnel.state, LooseTunnel.State.OPEN, "its own creak does not break it")
+	_put(tunnel.global_position + Vector3(60, 10, -60))
+	_made.clear()
+	await wait_seconds(_phase.hazard_tuning.tunnel_creak_every + 0.5)
+	assert_eq(_made.filter(_is_from.bind(tunnel)).size(), 0, "too far away")
+
+
+func _is_from(noise: NoiseEvent, maker: Node) -> bool:
+	return noise.maker_id == maker.get_instance_id()
+
+
+func test_tunnel_mouths_leave_the_way_in_clear() -> void:
+	var tunnel := _phase.hazards.tunnels()[0]
+	for z: float in range(-13, 14, 1):
+		var ball := SphereShape3D.new()
+		ball.radius = 2.6
+		var at := tunnel.global_position + Vector3(0, 0, z)
+		assert_false(_is_rock(ball, Transform3D(Basis.IDENTITY, at)), "at %d" % z)

@@ -24,6 +24,7 @@ func _key(code: Key, pressed: bool) -> void:
 	event.keycode = code
 	event.pressed = pressed
 	Input.parse_input_event(event)
+	Input.flush_buffered_events()
 
 
 func _button(button: JoyButton, pressed: bool) -> void:
@@ -31,6 +32,7 @@ func _button(button: JoyButton, pressed: bool) -> void:
 	event.button_index = button
 	event.pressed = pressed
 	Input.parse_input_event(event)
+	Input.flush_buffered_events()
 
 
 func _axis(axis: JoyAxis, value: float) -> void:
@@ -38,6 +40,7 @@ func _axis(axis: JoyAxis, value: float) -> void:
 	event.axis = axis
 	event.axis_value = value
 	Input.parse_input_event(event)
+	Input.flush_buffered_events()
 
 
 func test_keyboard_burrows_turns_pings_and_listens() -> void:

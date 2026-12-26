@@ -5,6 +5,9 @@ status: To Do
 assignee:
   - '@owner'
 created_date: '2026-12-25T22:42:39Z'
+updated_date: '2026-12-26T13:50:31Z'
+field_updated_at:
+  content: '2026-12-26T13:50:31.051Z'
 labels:
   - decision
 milestone: m-5
@@ -55,3 +58,15 @@ This decision sets the whole structure of the game, and it is not settled. It be
 - [ ] #4 Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade
 - [ ] #5 Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Examples for the decision, from web search summaries only. The pages themselves could not be opened from the build machine, so check before relying on details.
+
+1. Nodebuster: short runs. Health drains faster the longer you stay. A run ends at zero health, at the boss, or when you quit. Then a skill tree. Beating the boss raises a prestige level. About 4 hours in all. https://higherplaingames.com/pc/nodebuster-review/ and https://www.incrementaldb.com/community/review/5808
+2. Hungry Shark Evolution: a big creature that must keep eating, because health doubles as hunger. Coins buy upgrades. Bigger sharks are unlocked over many runs. https://www.levelwinner.com/hungry-shark-evolution-guide-2021-update-tips-tricks-strategies/
+3. Kaiju Evolution Survivor: four size stages from microscopic to giant, about 20 minutes a run, permanent upgrades between runs. It looks like growth happens inside one run, but no source says so outright. https://store.steampowered.com/app/3412230/Kaiju_Evolution_Survivor/
+
+Suggestion, not decided: small runs like 1 for the hoarder, inside a bigger life that ends as the leviathan. Water drains as energy. Running out leads to the upgrade screen. The merge into the leviathan is earned over several runs.
+<!-- SECTION:NOTES:END -->

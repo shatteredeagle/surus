@@ -49,6 +49,9 @@ extends Resource
 @export var tunnel_loudness := 0.6
 @export var tunnel_warning := 1.0
 @export var tunnel_closed := 20.0
+## Seconds between creaks while the hoarder is near, and how far they carry.
+@export var tunnel_creak_every := 5.0
+@export var tunnel_creak_reach := 32.0
 
 @export_group("Echo shelves")
 @export var shelf_range := 10.0

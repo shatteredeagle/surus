@@ -9,6 +9,24 @@ const INNER := 8.0
 const THICK := 2.0
 ## Length of the part that fills with rock.
 const PLUG := 6.0
+## Slabs leaning round each mouth: place across it, turn in degrees, and size. The sides and
+## roof lean in and the roof sags, so it reads as a cave about to fall and not as a box.
+const MOUTH: Array[Array] = [
+	[Vector2(-5.4, -1.5), 14.0, Vector3(3.0, 10.0, 3.0)],
+	[Vector2(5.4, -1.2), -17.0, Vector3(2.8, 10.6, 3.2)],
+	[Vector2(-2.8, 5.6), -24.0, Vector3(7.0, 2.8, 3.4)],
+	[Vector2(3.0, 5.5), 21.0, Vector3(7.2, 2.6, 3.0)],
+]
+## Teeth hanging from the roof: across, down the tunnel, and length.
+const TEETH: Array[Vector3] = [
+	Vector3(-2.4, -6.5, 1.9),
+	Vector3(1.4, -3.4, 2.4),
+	Vector3(-0.8, 0.2, 1.7),
+	Vector3(2.5, 3.2, 2.2),
+	Vector3(-1.9, 6.4, 2.5),
+]
+## How brightly a creak shows the tunnel, next to a ping.
+const CREAK_LIGHT := 0.45
 
 var state := State.OPEN
 
@@ -20,6 +38,8 @@ var _left := 0.0
 var _plug := StaticBody3D.new()
 var _plug_shape := CollisionShape3D.new()
 var _solids: Array[CollisionShape3D] = []
+var _looks: Array[EchoBody] = []
+var _until_creak := 0.0
 
 
 func setup(
@@ -39,6 +59,9 @@ func setup(
 	_add_slab(Vector3(-side, 0, 0), Vector3(THICK, wide, LENGTH), material)
 	_add_slab(Vector3(0, side, 0), Vector3(wide, THICK, LENGTH), material)
 	_add_slab(Vector3(0, -side, 0), Vector3(wide, THICK, LENGTH), material)
+	_build_mouth(LENGTH / 2.0, material)
+	_build_mouth(-LENGTH / 2.0, material)
+	_build_teeth(material)
 	_build_plug(material)
 	bus.noise_made.connect(_on_noise)
 
@@ -57,6 +80,7 @@ func set_active(active: bool) -> void:
 
 func _physics_process(delta: float) -> void:
 	if state == State.OPEN:
+		_creak(delta)
 		return
 	_left -= delta
 	if state == State.CLOSED:
@@ -109,15 +133,54 @@ func _push_out() -> void:
 			creature.global_position = to_global(place)
 
 
+## An open tunnel groans while the hoarder is near, and shows itself faintly as it does. The
+## hoarder is always the first creature. Hunters only listen for the hoarder.
+func _creak(delta: float) -> void:
+	_until_creak -= delta
+	if not visible or _until_creak > 0.0:
+		return
+	var reach := _tuning.tunnel_creak_reach
+	if _creatures[0].global_position.distance_to(global_position) > reach:
+		return
+	_until_creak = _tuning.tunnel_creak_every
+	for look: EchoBody in _looks:
+		look.sounded(_field.now, CREAK_LIGHT)
+	_bus.make(NoiseEvent.Kind.CREAK, global_position, reach, 0.5, get_instance_id())
+
+
 func _rumble() -> void:
 	_bus.make(NoiseEvent.Kind.RUMBLE, global_position, 45.0, 1.0, get_instance_id())
 
 
-func _add_slab(place: Vector3, size: Vector3, material: Material) -> void:
+## The leaning slabs are solid, and all lie outside the opening.
+func _build_mouth(along: float, material: Material) -> void:
+	for slab: Array in MOUTH:
+		var across: Vector2 = slab[0]
+		var lean: float = slab[1]
+		var place := Vector3(across.x, across.y, along)
+		_add_slab(place, slab[2] as Vector3, material, deg_to_rad(lean))
+
+
+## Only to look at, so nothing can snag on them.
+func _build_teeth(material: Material) -> void:
+	for tooth: Vector3 in TEETH:
+		var mesh := CylinderMesh.new()
+		mesh.top_radius = 0.75
+		mesh.bottom_radius = 0.05
+		mesh.height = tooth.z
+		mesh.radial_segments = 5
+		var look := EchoBody.create(mesh, material, Palette.LOOSE_ROCK)
+		look.position = Vector3(tooth.x, (INNER - tooth.z) / 2.0, tooth.y)
+		add_child(look)
+		_looks.append(look)
+
+
+func _add_slab(place: Vector3, size: Vector3, material: Material, lean: float = 0.0) -> void:
 	var body := StaticBody3D.new()
 	body.collision_layer = Layers.ROCK
 	body.collision_mask = 0
 	body.position = place
+	body.rotation.z = lean
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
 	box.size = size
@@ -126,7 +189,9 @@ func _add_slab(place: Vector3, size: Vector3, material: Material) -> void:
 	_solids.append(shape)
 	var mesh := BoxMesh.new()
 	mesh.size = size
-	body.add_child(EchoBody.create(mesh, material, Palette.LOOSE_ROCK))
+	var look := EchoBody.create(mesh, material, Palette.LOOSE_ROCK)
+	body.add_child(look)
+	_looks.append(look)
 	add_child(body)
 
 
