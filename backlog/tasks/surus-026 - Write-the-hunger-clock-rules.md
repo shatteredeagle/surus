@@ -1,12 +1,15 @@
 ---
 id: SURUS-026
 title: Write the hunger clock rules
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-25T21:10:28Z'
-updated_date: '2026-12-26T14:22:56Z'
+updated_date: '2026-12-26T15:09:47Z'
 field_updated_at:
-  content: '2026-12-26T14:22:56.787Z'
+  status: '2026-12-26T15:09:47.379Z'
+  assignee: '2026-12-26T15:09:47.379Z'
+  content: '2026-12-26T15:09:47.878Z'
 labels:
   - leviathan
   - rules
@@ -21,6 +24,9 @@ ordinal: 26000
 workflow_history:
   - at: '2026-12-25T21:10:29Z'
     status: To Do
+  - at: '2026-12-26T15:09:47Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -58,3 +64,9 @@ From the moment the leviathan forms, time is limited. It must keep eating to liv
 - [ ] #4 Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade
 - [ ] #5 Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+HungerClock and HungerTuning: drain from speed, size and age; a reserve that shrinks to nothing at the longest life. Tests over routes.
+<!-- SECTION:PLAN:END -->

@@ -1,13 +1,16 @@
 ---
 id: SURUS-027
 title: Move a huge leviathan with momentum and wide turns
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-25T21:10:29Z'
-updated_date: '2026-12-25T22:27:40Z'
+updated_date: '2026-12-26T15:09:48Z'
 field_updated_at:
-  content: '2026-12-25T22:27:40.276Z'
+  status: '2026-12-26T15:09:47.731Z'
+  assignee: '2026-12-26T15:09:47.731Z'
   labels: '2026-12-25T22:27:40.276Z'
+  content: '2026-12-26T15:09:48.010Z'
 labels:
   - leviathan
   - homemade
@@ -22,6 +25,9 @@ ordinal: 27000
 workflow_history:
   - at: '2026-12-25T21:10:29Z'
     status: To Do
+  - at: '2026-12-26T15:09:47Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -56,3 +62,9 @@ This is the payoff phase, so it must feel nothing like the hoarder: huge momentu
 - [ ] #4 Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade
 - [ ] #5 Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Share camera, input, panel and rock building between creatures; heavy turning as a rule; body on the head's recorded path; start list as main scene; captures and measured turns.
+<!-- SECTION:PLAN:END -->
