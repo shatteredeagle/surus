@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="LeviathanTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/rules/leviathan_tuning.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+top_speed = 26.0
+turn_response = 2.5
+aim_lead = 80.0
+full_turn_speed = 0.4
+still_turn = 0.25
+body_length = 60.0
+ambient_brightness = 0.45
+response = 0.45
+coast = 0.14
+grip = 0.9
+turn_rate = 26.0
+pitch_limit = 60.0
+mouse_sensitivity = 0.08
+stick_turn_rate = 24.0
+stick_curve = 1.4
+invert_pitch = false
+camera_distance = 92.0
+camera_height = 30.0
+camera_height_kept = 0.6
+camera_follow = 1.6
+bank_degrees = 10.0
+camera_lead = 0.5
+camera_look_ahead = 25.0
+camera_probe = 2.0
+camera_below_surface = 3.0
+camera_far = 1600.0

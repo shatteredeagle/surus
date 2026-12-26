@@ -57,7 +57,7 @@ func _ready() -> void:
 	_rng.seed = play_seed
 	_offer_rng.seed = play_seed
 
-	_add_darkness()
+	add_child(Darkness.new())
 	var world := HoarderWorld.new()
 	add_child(world)
 	world.setup(body_material)
@@ -104,6 +104,10 @@ func _ready() -> void:
 	add_child(hud)
 	hud.setup(shop, clock)
 	add_child(panel)
+	panel.sliders = HoarderSliders.SLIDERS
+	panel.switches = HoarderSliders.SWITCHES
+	panel.extras = HoarderSliders.EXTRAS
+	panel.leave_asked.connect(StartList.open.bind(get_tree()))
 	panel.setup([tuning, hunter_tuning, hazard_tuning, run_tuning])
 	add_child(between)
 	between.setup(shop)
@@ -278,15 +282,3 @@ func _add_player() -> void:
 	input.dash_pressed.connect(dash)
 	input.listen_pressed.connect(toggle_listening)
 	input.tuning_pressed.connect(toggle_tuning)
-
-
-func _add_darkness() -> void:
-	var environment := Environment.new()
-	environment.background_mode = Environment.BG_COLOR
-	environment.background_color = Color.BLACK
-	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	environment.glow_enabled = true
-	environment.glow_intensity = 0.5
-	var holder := WorldEnvironment.new()
-	holder.environment = environment
-	add_child(holder)

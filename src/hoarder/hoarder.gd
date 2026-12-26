@@ -1,5 +1,5 @@
 class_name Hoarder
-extends CharacterBody3D
+extends Swimmer
 ## The second-phase creature: quick, tight turns, with enough weight to drift.
 
 const RADIUS := 0.7
@@ -10,10 +10,6 @@ const FLOW_GRIP := 4.0
 ## The hoarder can press against the surface but never leaves the sand.
 const HIGHEST := -0.6
 
-var controls := HoarderControls.new()
-var heading := Vector3.FORWARD
-## Signed turn speed as a share of the fastest turn, for the camera to lean into.
-var turning := 0.0
 ## Speed and direction of the current it is in, or zero.
 var flow := Vector3.ZERO
 ## Share of its own push that works in a current.
@@ -86,7 +82,7 @@ func restart(place: Vector3) -> void:
 	global_position = place
 	velocity = Vector3.ZERO
 	flow = Vector3.ZERO
-	controls = HoarderControls.new()
+	controls = SwimControls.new()
 	heading = Vector3.FORWARD
 	_yaw = 0.0
 	_pitch = 0.0
@@ -99,14 +95,6 @@ func push(impulse: Vector3) -> void:
 ## Bursts forward, or returns false if it is too soon after the last time.
 func dash() -> bool:
 	return _dash.start(_stats.tuning.dash_seconds, _stats.tuning.dash_wait)
-
-
-func speed() -> float:
-	return velocity.length()
-
-
-func depth() -> float:
-	return -global_position.y
 
 
 func _build_model(material: Material) -> void:

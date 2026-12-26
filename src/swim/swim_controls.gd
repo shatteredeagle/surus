@@ -1,4 +1,4 @@
-class_name HoarderControls
+class_name SwimControls
 extends RefCounted
 ## What the pilot wants this frame. A player, a test or a scripted run can fill it in.
 

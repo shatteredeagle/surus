@@ -10,6 +10,8 @@ uniform float now = 0.0;
 uniform float ping_speed = 38.0;
 uniform float echo_fade = 4.0; // zero or less: never fades
 uniform float ambient = 0.02;
+// Metres become smaller units in a larger creature's world. Light has to reach as far there.
+uniform float unit_scale = 1.0;
 
 // Ripples from hunters. A separate short list, so they never crowd out pings.
 const int MAX_RINGS = 8;

@@ -59,15 +59,15 @@ void vertex() {
 
 void fragment() {
 	// Long wind ridges, so the ceiling has a direction and a texture the floor does not.
-	float bend = smooth_noise(world.xz * 0.06) * 14.0;
-	float ridge = pow(0.5 + 0.5 * sin(world.x * 0.55 + world.z * 0.18 + bend), 5.0);
-	float depth = max(-hoarder_position.y, 0.0);
-	float near = exp(-distance(world.xz, hoarder_position.xz) * 0.07) * exp(-depth * 0.09);
+	float bend = smooth_noise(world.xz * unit_scale * 0.06) * 14.0;
+	float ridge = pow(0.5 + 0.5 * sin((world.x * 0.55 + world.z * 0.18) * unit_scale + bend), 5.0);
+	float depth = max(-hoarder_position.y, 0.0) * unit_scale;
+	float near = exp(-distance(world.xz, hoarder_position.xz) * unit_scale * 0.07) * exp(-depth * 0.09);
 	float light = (base_glow + near_glow * near) * (0.3 + 0.7 * ridge);
 	light += ripple(world.xz) * 0.9;
 	light *= 1.0 + mound(world.xz) * 1.2;
 	light += echo_at(world, 2.0, 1.0).x * 0.12;
-	light *= mix(0.55, 1.3, grain(world, length(VERTEX))) * exp(-length(VERTEX) * 0.012);
+	light *= mix(0.55, 1.3, grain(world, length(VERTEX))) * exp(-length(VERTEX) * unit_scale * 0.012);
 	float ring = ring_light(world) * 0.3;
 	ALBEDO = surface_color * screen_light(light) + ring_color * screen_light(ring);
 }

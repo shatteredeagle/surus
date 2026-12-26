@@ -31,7 +31,7 @@ void fragment() {
 	float own = own_noise.y * fade_for(max(now - own_noise.x, 0.0), own_noise_fade);
 	float speckle = mix(0.3, 1.25, grain(world, length(VERTEX)));
 	float lit = (echo.x * echo_boost + own) * shape * speckle + echo.y * 0.8 * min(echo_boost, 1.0);
-	float nearby = ambient * shape * exp(-length(VERTEX) * 0.14) * ambient_share;
+	float nearby = ambient * shape * exp(-length(VERTEX) * unit_scale * 0.14) * ambient_share;
 	vec3 color = echo_color.rgb * screen_light(lit + nearby + glow * shape * shape);
 	float ring = ring_light(world) * shape * speckle;
 	ALBEDO = color + mix(ring_color, echo_color.rgb, 0.3) * screen_light(ring);

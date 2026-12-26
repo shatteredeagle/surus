@@ -1,0 +1,12 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/leviathan/leviathan_phase.gd" id="1"]
+[ext_resource type="Resource" path="res://data/leviathan/tuning.tres" id="2"]
+[ext_resource type="Material" path="res://data/leviathan/body_material.tres" id="3"]
+[ext_resource type="Material" path="res://data/leviathan/surface_material.tres" id="4"]
+
+[node name="LeviathanPhase" type="Node3D"]
+script = ExtResource("1")
+tuning = ExtResource("2")
+body_material = ExtResource("3")
+surface_material = ExtResource("4")

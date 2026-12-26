@@ -1,6 +1,6 @@
 class_name PlayerInput
 extends Node
-## Turns keyboard, mouse, gamepad and touch into controls for the hoarder.
+## Turns keyboard, mouse, gamepad and touch into controls for a creature.
 
 signal ping_pressed
 signal dash_pressed
@@ -19,8 +19,8 @@ const TOUCH_ECHO_MSEC := 1000
 ## Off between runs. It then only notices which device is in use.
 var active := true
 
-var _hoarder: Hoarder
-var _tuning: HoarderTuning
+var _swimmer: Swimmer
+var _tuning: SwimTuning
 var _panel: TuningPanel
 var _device := Device.KEYBOARD
 var _until_nudge := 0.0
@@ -32,8 +32,8 @@ func _init() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
-func setup(hoarder: Hoarder, tuning: HoarderTuning, panel: TuningPanel) -> void:
-	_hoarder = hoarder
+func setup(swimmer: Swimmer, tuning: SwimTuning, panel: TuningPanel) -> void:
+	_swimmer = swimmer
 	_tuning = tuning
 	_panel = panel
 	if is_phone():
@@ -49,7 +49,7 @@ static func is_phone() -> bool:
 func _process(delta: float) -> void:
 	if not active:
 		return
-	var controls := _hoarder.controls
+	var controls := _swimmer.controls
 	controls.thrust = Input.get_action_strength(&"thrust")
 	var stick := StickResponse.shape(
 		Input.get_vector(&"steer_left", &"steer_right", &"steer_down", &"steer_up"),
@@ -109,8 +109,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	var motion := event as InputEventMouseMotion
 	if motion != null and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var turn := motion.screen_relative * deg_to_rad(_tuning.mouse_sensitivity)
-		_hoarder.controls.yaw -= turn.x
-		_hoarder.controls.pitch -= turn.y * _pitch_sign()
+		_swimmer.controls.yaw -= turn.x
+		_swimmer.controls.pitch -= turn.y * _pitch_sign()
 	elif event is InputEventMouseButton and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		# The click that returns to the game only returns to the game.
 		if event.is_pressed():

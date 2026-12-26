@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Surus"
 config/version="dev"
-run/main_scene="res://src/hoarder/hoarder_phase.tscn"
+run/main_scene="res://src/ui/start_list.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
 [debug]
