@@ -110,6 +110,12 @@ func setup(sources: Array[Resource]) -> void:
 	hide()
 
 
+## Keeps the whole list on screen, however large things are drawn.
+func fit_height() -> void:
+	var room := get_viewport().get_visible_rect().size.y - 60.0
+	_scroll.custom_minimum_size.y = minf(480.0, room)
+
+
 func _process(_delta: float) -> void:
 	if visible:
 		_status.text = (

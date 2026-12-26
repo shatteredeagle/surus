@@ -29,6 +29,8 @@ var edge := SandEdge.new()
 var camera_rig := FollowCamera.new()
 var hud := HoarderHud.new()
 var panel := TuningPanel.new()
+## Only there when a person plays.
+var touch: TouchControls
 var times_caught := 0
 
 var _until_ping := 0.0
@@ -148,7 +150,8 @@ func buy_upgrade(index: int) -> bool:
 
 func toggle_tuning() -> void:
 	panel.visible = not panel.visible
-	Input.mouse_mode = (Input.MOUSE_MODE_VISIBLE if panel.visible else Input.MOUSE_MODE_CAPTURED)
+	var needs_pointer := panel.visible or (touch != null and touch.visible)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if needs_pointer else Input.MOUSE_MODE_CAPTURED
 
 
 func _make_burrow_noise(delta: float) -> void:
@@ -169,6 +172,12 @@ func _make_burrow_noise(delta: float) -> void:
 	)
 
 
+func _on_device_changed(device: PlayerInput.Device, pad_name: String) -> void:
+	hud.show_controls(pad_name)
+	touch.show_for_touch(device == PlayerInput.Device.TOUCH)
+	hud.leave_room_for_touch(device == PlayerInput.Device.TOUCH)
+
+
 func _on_sand_changed(sand: HazardField.Sand) -> void:
 	edge.enter(sand)
 
@@ -187,14 +196,16 @@ func _on_caught(by: Hunter) -> void:
 func _add_player() -> void:
 	var input := PlayerInput.new()
 	add_child(input)
+	input.device_changed.connect(_on_device_changed)
+	touch = TouchControls.new()
+	add_child(touch)
+	touch.setup(shop, panel)
 	input.setup(hoarder, tuning, panel)
-	input.device_changed.connect(hud.show_controls)
 	input.ping_pressed.connect(ping)
 	input.dash_pressed.connect(dash)
 	input.listen_pressed.connect(toggle_listening)
 	input.upgrade_pressed.connect(buy_upgrade)
 	input.tuning_pressed.connect(toggle_tuning)
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _add_darkness() -> void:

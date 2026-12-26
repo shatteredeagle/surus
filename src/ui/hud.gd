@@ -9,6 +9,7 @@ var _shop: UpgradeShop
 var _water := Label.new()
 var _mode := Label.new()
 var _upgrades: Array[Label] = []
+var _upgrade_list := VBoxContainer.new()
 var _message := Label.new()
 var _controls := Label.new()
 var _message_left := 0.0
@@ -24,7 +25,7 @@ func setup(shop: UpgradeShop) -> void:
 	top.add_child(_water)
 	top.add_child(_mode)
 
-	var list := VBoxContainer.new()
+	var list := _upgrade_list
 	_pin(list, Control.PRESET_BOTTOM_LEFT)
 	list.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	add_child(list)
@@ -84,6 +85,12 @@ func show_controls(pad_name: String) -> void:
 		_controls.text = InputHints.keyboard(OS.has_feature("web"))
 	else:
 		_controls.text = InputHints.controller(pad_name)
+
+
+## The on-screen buttons name themselves and show the upgrades.
+func leave_room_for_touch(touching: bool) -> void:
+	_controls.visible = not touching
+	_upgrade_list.visible = not touching
 
 
 func controls_text() -> String:

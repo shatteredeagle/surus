@@ -1,30 +1,43 @@
 class_name PlayerInput
 extends Node
-## Turns keyboard, mouse and gamepad into controls for the hoarder.
+## Turns keyboard, mouse, gamepad and touch into controls for the hoarder.
 
 signal ping_pressed
 signal dash_pressed
 signal listen_pressed
 signal upgrade_pressed(index: int)
 signal tuning_pressed
-## Sent when the player picks up another device. The name is empty for keyboard and mouse.
-signal device_changed(pad_name: String)
+## Sent when the player picks up another device. The name is empty unless it is a controller.
+signal device_changed(device: Device, pad_name: String)
+
+enum Device { KEYBOARD, PAD, TOUCH }
 
 ## A resting stick drifts a little, so only a real push counts as using the controller.
 const PICKED_UP := 0.5
 const NUDGE_REPEAT_SECONDS := 0.12
+const TOUCH_ECHO_MSEC := 1000
 
 var _hoarder: Hoarder
 var _tuning: HoarderTuning
 var _panel: TuningPanel
-var _using_pad := false
+var _device := Device.KEYBOARD
 var _until_nudge := 0.0
+var _fingers: Dictionary[int, bool] = {}
+var _touched_msec := -TOUCH_ECHO_MSEC
 
 
 func setup(hoarder: Hoarder, tuning: HoarderTuning, panel: TuningPanel) -> void:
 	_hoarder = hoarder
 	_tuning = tuning
 	_panel = panel
+	if is_phone():
+		_pick_up(Device.TOUCH)
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+static func is_phone() -> bool:
+	return OS.has_feature("web_android") or OS.has_feature("web_ios") or OS.has_feature("mobile")
 
 
 func _process(delta: float) -> void:
@@ -41,19 +54,50 @@ func _process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	_follow_fingers(event)
 	var axis := event as InputEventJoypadMotion
 	if event is InputEventJoypadButton or (axis != null and absf(axis.axis_value) > PICKED_UP):
-		if not _using_pad:
-			_using_pad = true
-			var pad_name := Input.get_joy_name(event.device)
-			device_changed.emit(pad_name if pad_name != "" else "Controller")
-	elif event is InputEventKey or event is InputEventMouse:
-		if _using_pad:
-			_using_pad = false
-			device_changed.emit("")
+		var pad_name := Input.get_joy_name(event.device)
+		_pick_up(Device.PAD, pad_name if pad_name != "" else "Controller")
+	elif event is InputEventScreenTouch:
+		_pick_up(Device.TOUCH)
+	elif event is InputEventKey or (event is InputEventMouse and not _is_from_touch(event)):
+		_pick_up(Device.KEYBOARD)
+
+
+func _pick_up(device: Device, pad_name: String = "") -> void:
+	if device == _device:
+		return
+	_device = device
+	if device == Device.TOUCH:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	device_changed.emit(device, pad_name)
+
+
+func _follow_fingers(event: InputEvent) -> void:
+	var touch := event as InputEventScreenTouch
+	if touch == null:
+		return
+	_touched_msec = Time.get_ticks_msec()
+	if touch.pressed:
+		_fingers[touch.index] = true
+	else:
+		_fingers.erase(touch.index)
+
+
+## Godot also makes mouse events out of touches, which menus need and the game must ignore.
+## In a browser they do not always carry its mark, so any mouse event while a finger is down,
+## or just after, counts as one.
+func _is_from_touch(event: InputEvent) -> bool:
+	if not event is InputEventMouse:
+		return false
+	var just_now := Time.get_ticks_msec() - _touched_msec < TOUCH_ECHO_MSEC
+	return event.device == InputEvent.DEVICE_ID_EMULATION or not _fingers.is_empty() or just_now
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _is_from_touch(event):
+		return
 	var motion := event as InputEventMouseMotion
 	if motion != null and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var turn := motion.screen_relative * deg_to_rad(_tuning.mouse_sensitivity)
