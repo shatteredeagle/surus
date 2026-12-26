@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FoodTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/rules/food_tuning.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+dense_fields = 10
+dense_motes = 700
+thin_fields = 18
+thin_motes = 180
+smallest_radius = 34.0
+largest_radius = 56.0
+flatness = 0.5
+mote_energy = 0.4
+drift_speed = 1.5
+recover_seconds = 120.0
+hum_seconds = 1.6
+hum_reach = 600.0

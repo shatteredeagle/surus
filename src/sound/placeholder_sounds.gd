@@ -18,6 +18,11 @@ static func make(kind: NoiseEvent.Kind) -> AudioStreamWAV:
 		NoiseEvent.Kind.ECHO: [1.0, _echo],
 		NoiseEvent.Kind.RUMBLE: [1.0, _rumble],
 		NoiseEvent.Kind.CREAK: [0.9, _creak],
+		NoiseEvent.Kind.HUM: [1.5, _hum],
+		NoiseEvent.Kind.CALL: [2.0, _call],
+		NoiseEvent.Kind.MACHINE: [0.8, _machine],
+		NoiseEvent.Kind.SWIM: [0.9, _swim],
+		NoiseEvent.Kind.GULP: [0.25, _gulp],
 	}
 	var recipe: Array = recipes[kind]
 	return _render(recipe[0] as float, recipe[1] as Callable)
@@ -64,6 +69,34 @@ static func _creak(time: float, noise: float) -> float:
 	var grip := maxf(0.0, sin(TAU * 19.0 * time + 2.0 * sin(TAU * 3.0 * time)))
 	var tone := sin(phase) * 0.45 + sin(phase * 1.56) * 0.3 + noise * 0.15
 	return tone * grip * sin(PI * time / 0.9)
+
+
+## Food: thousands of tiny clicks over a soft chord.
+static func _hum(time: float, noise: float) -> float:
+	var chord := sin(TAU * 392.0 * time) * 0.2 + sin(TAU * 494.0 * time) * 0.14
+	var clicks := noise * maxf(0.0, sin(TAU * 31.0 * time) * sin(TAU * 47.0 * time)) * 1.6
+	return (chord + clicks) * sin(PI * time / 1.5)
+
+
+## A creature: one long note that slides down.
+static func _call(time: float, _noise: float) -> float:
+	var phase := TAU * (420.0 * time - 55.0 * time * time) + 1.5 * sin(TAU * 5.0 * time)
+	return (sin(phase) * 0.5 + sin(phase * 2.0) * 0.15) * sin(PI * time / 2.0)
+
+
+## A machine: a thud with a clank in it.
+static func _machine(time: float, noise: float) -> float:
+	var thud := sin(TAU * 58.0 * time) * exp(-9.0 * time) * 0.8
+	var clank := (sin(TAU * 830.0 * time) + sin(TAU * 1270.0 * time)) * exp(-14.0 * time) * 0.22
+	return thud + clank + noise * exp(-18.0 * time) * 0.4
+
+
+static func _swim(time: float, noise: float) -> float:
+	return (noise * 0.8 + sin(TAU * 44.0 * time) * 0.4) * sin(PI * time / 0.9)
+
+
+static func _gulp(time: float, noise: float) -> float:
+	return (sin(TAU * (260.0 * time + 500.0 * time * time)) * 0.5 + noise * 0.4) * exp(-9.0 * time)
 
 
 static func _dig(time: float, noise: float) -> float:

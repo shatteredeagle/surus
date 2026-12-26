@@ -1,5 +1,5 @@
 class_name HoarderStats
-extends RefCounted
+extends Listener
 ## The hoarder's current abilities: tuned values with upgrades applied on top.
 
 const HEAR_FARTHER := &"hear_farther"
@@ -9,6 +9,8 @@ const GLOW := &"glow"
 const TOUGHER := &"tougher"
 ## Echo fade value that means the echo stays forever.
 const NEVER := 0.0
+## A creak leads you to a tunnel, so it must still be heard at the distance that starts it.
+const CREAK_HEARD_FARTHER := 2.0
 
 var tuning: HoarderTuning
 var shop: UpgradeShop
@@ -33,6 +35,25 @@ func ping_reach() -> float:
 ## How much farther than normal the hoarder hears noises made by others.
 func hearing() -> float:
 	return ping_reach() / maxf(_default_range, 0.01)
+
+
+## The hunter's digging carries farther than its ripples, because a ping can show it far
+## beyond them.
+func heard_farther(kind: NoiseEvent.Kind) -> float:
+	match kind:
+		NoiseEvent.Kind.DIG:
+			return tuning.dig_heard_farther
+		NoiseEvent.Kind.CREAK:
+			return CREAK_HEARD_FARTHER
+	return 1.0
+
+
+func ping_speed() -> float:
+	return tuning.ping_speed
+
+
+func ambient() -> float:
+	return tuning.ambient_brightness
 
 
 func echo_fade() -> float:

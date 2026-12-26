@@ -115,15 +115,22 @@ func test_the_camera_sees_the_whole_body_and_levels_itself() -> void:
 		assert_true(camera.is_position_in_frustum(part.global_position))
 
 
+func _value(phase: LeviathanPhase, property: StringName) -> float:
+	for source: Resource in [phase.tuning, phase.hunger_tuning, phase.food_tuning]:
+		if property in source:
+			return source.get(property)
+	return NAN
+
+
 func test_sliders_change_the_swim_and_the_hint_names_only_what_works() -> void:
 	var phase := _phase(true)
 	await wait_physics_frames(2)
 	for spec: Array in LeviathanSliders.SLIDERS:
 		var bar := phase.panel.slider(spec[0] as StringName)
-		assert_almost_eq(bar.value, phase.tuning.get(spec[0]) as float, 0.001, spec[0] as String)
+		assert_almost_eq(bar.value, _value(phase, spec[0] as StringName), 0.001, spec[0] as String)
 	phase.panel.slider(&"top_speed").value = 50.0
 	assert_eq(phase.tuning.top_speed, 50.0)
-	assert_false(phase.hint_text().contains("ping"))
+	assert_false(phase.hud.hint_text().contains("ping"))
 
 
 func test_the_start_list_opens_both_creatures() -> void:

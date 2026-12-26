@@ -46,6 +46,10 @@ static func is_phone() -> bool:
 	return OS.has_feature("web_android") or OS.has_feature("web_ios") or OS.has_feature("mobile")
 
 
+func is_touching() -> bool:
+	return _device == Device.TOUCH
+
+
 func _process(delta: float) -> void:
 	if not active:
 		return

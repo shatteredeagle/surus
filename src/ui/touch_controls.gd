@@ -33,8 +33,8 @@ func _init() -> void:
 	hide()
 
 
-## Only the hoarder has [param abilities] to put on buttons.
-func setup(panel: TuningPanel, abilities: bool = true) -> void:
+## [param names] are for the ping, dash and listen buttons. One without a name is left out.
+func setup(panel: TuningPanel, names: Array[String] = ["Ping", "Dash", "Listen"]) -> void:
 	_panel = panel
 	if not InputMap.has_action(UNUSED):
 		InputMap.add_action(UNUSED)
@@ -44,8 +44,10 @@ func setup(panel: TuningPanel, abilities: bool = true) -> void:
 	_add_button(_play, _ping, &"ping", Vector2(92, 92), "Ping")
 	_add_button(_play, _dash, &"dash", Vector2(78, 78), "Dash")
 	_add_button(_play, _listen, &"listen", Vector2(78, 78), "Listen")
-	for button: TouchButton in [_ping, _dash, _listen]:
-		button.visible = abilities
+	var buttons: Array[TouchButton] = [_ping, _dash, _listen]
+	for index: int in buttons.size():
+		buttons[index].set_text(names[index])
+		buttons[index].visible = names[index] != ""
 	_add_button(self, _tuning, &"tuning", Vector2(92, 63), "Tuning")
 	_turn_phone.text = "Turn your phone sideways"
 	_turn_phone.set_anchors_and_offsets_preset(Control.PRESET_CENTER)

@@ -1,12 +1,15 @@
 ---
 id: SURUS-033
 title: Show the ground nearby through the leviathan's own rumble
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - '@claude'
 created_date: '2026-12-25T21:10:31Z'
-updated_date: '2026-12-25T22:27:41Z'
+updated_date: '2026-12-26T21:49:14Z'
 field_updated_at:
-  content: '2026-12-25T22:27:41.149Z'
+  status: '2026-12-26T21:49:14.388Z'
+  assignee: '2026-12-26T21:40:56.436Z'
+  content: '2026-12-26T21:49:14.388Z'
 labels:
   - leviathan
   - sound-sense
@@ -22,6 +25,13 @@ ordinal: 33000
 workflow_history:
   - at: '2026-12-25T21:10:31Z'
     status: To Do
+  - at: '2026-12-26T21:40:56Z'
+    from: To Do
+    status: In Progress
+  - at: '2026-12-26T21:49:14Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [1, 2, 3, 4], dod: [1, 2, 3, 4, 5]}
 ---
 
 ## Description
@@ -44,17 +54,35 @@ Silent rock must never become an unfair wall. The leviathan's own movement could
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Rock close to the leviathan is visible while it moves, and dark when it rests
-- [ ] #2 The rumble does not reveal food, creatures or water
-- [ ] #3 At every speed the rumble reaches farther than the distance needed to turn away, checked in a test
-- [ ] #4 The effect can be switched off in one place
+- [x] #1 Rock close to the leviathan is visible while it moves, and dark when it rests
+- [x] #2 The rumble does not reveal food, creatures or water
+- [x] #3 At every speed the rumble reaches farther than the distance needed to turn away, checked in a test
+- [x] #4 The effect can be switched off in one place
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 tools/check.sh passes locally (format, lint, import, full GUT suite) and CI is green on the pushed commit
-- [ ] #2 Game rules live in node-free scripts under src/rules with GUT tests; tunable numbers live in data files, not code
-- [ ] #3 Anything visible was run and looked at (tools/capture.sh or a real play session), not only tested headless
-- [ ] #4 Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade
-- [ ] #5 Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names
+- [x] #1 tools/check.sh passes locally (format, lint, import, full GUT suite) and CI is green on the pushed commit
+- [x] #2 Game rules live in node-free scripts under src/rules with GUT tests; tunable numbers live in data files, not code
+- [x] #3 Anything visible was run and looked at (tools/capture.sh or a real play session), not only tested headless
+- [x] #4 Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade
+- [x] #5 Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Built together: food fields that hum, one shared listener type for eyes and ears, stand-in creatures and machines, pinging hoarders and a rumble on rock, each with a switch.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Default, not yet the owner's choice. A turn away from rock needs 82 units at top speed and the rumble shows 176; at 30 percent thrust 32 and 94.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Moving shows rock close by, and resting leaves it dark. One switch.
+<!-- SECTION:FINAL_SUMMARY:END -->

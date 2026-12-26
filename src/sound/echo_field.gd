@@ -12,6 +12,7 @@ const MAX_WALLS := 4
 @export var body_material: ShaderMaterial
 @export var surface_material: ShaderMaterial
 @export var shell_material: ShaderMaterial
+## Anything see-through that pings also light.
 @export var sand_material: ShaderMaterial
 
 var mode := Mode.SPEAK:
@@ -22,21 +23,25 @@ var mode := Mode.SPEAK:
 ## Game time in seconds. It stops when the game pauses, unlike the shader's own clock.
 var now := 0.0
 var rings := NoiseRings.new()
+## Off to show only who pinged.
+var pings_light_rock := true
 
 var _bus: NoiseBus
-var _stats: HoarderStats
+var _ears: Listener
 var _listener: Node3D
-var _bodies: Dictionary[int, EchoBody] = {}
+var _bodies: Dictionary[int, GeometryInstance3D] = {}
 var _origins: Array[Vector4] = []
 var _reaches: Array[Vector4] = []
 
 
-func setup(bus: NoiseBus, stats: HoarderStats, listener: Node3D) -> void:
+## Only a world with hunters has [param ripples].
+func setup(bus: NoiseBus, ears: Listener, listener: Node3D, ripples: HoarderTuning = null) -> void:
 	_bus = bus
-	_stats = stats
+	_ears = ears
 	_listener = listener
 	add_child(rings)
-	rings.setup(stats.tuning, [body_material, surface_material], shell_material)
+	if ripples != null:
+		rings.setup(ripples, [body_material, surface_material], shell_material)
 	show_walls([])
 	bus.noise_made.connect(_on_noise)
 	_send_uniforms()
@@ -49,7 +54,7 @@ func _process(delta: float) -> void:
 
 
 ## Lets [param body] light up when the maker with [param maker_id] is heard.
-func register(maker_id: int, body: EchoBody) -> void:
+func register(maker_id: int, body: GeometryInstance3D) -> void:
 	_bodies[maker_id] = body
 
 
@@ -83,25 +88,39 @@ func ping_count() -> int:
 
 func _on_noise(noise: NoiseEvent) -> void:
 	if noise.kind == NoiseEvent.Kind.PING:
-		_add_ping(noise)
+		_hear_ping(noise)
 		return
-	var body: EchoBody = _bodies.get(noise.maker_id)
+	var body: GeometryInstance3D = _bodies.get(noise.maker_id)
 	if body == null:
 		return
-	var heard := _bus.loudness_at(noise, _listener.global_position, _stats.hearing())
+	var heard := _bus.loudness_at(noise, _listener.global_position, _ears.hearing())
 	if heard > 0.0:
-		body.sounded(now, sqrt(heard))
+		EchoBody.light(body, now, sqrt(heard))
 		if noise.kind == NoiseEvent.Kind.DIG:
 			rings.add(noise.position, noise.loudness, heard, now)
 
 
-func _add_ping(noise: NoiseEvent) -> void:
+## A ping lights all it reaches, and also whoever made it.
+func _hear_ping(noise: NoiseEvent) -> void:
+	var strength := noise.loudness
+	if _ears.far_pings() > 0.0 and noise.maker_id != _listener.get_instance_id():
+		strength = sqrt(_bus.loudness_at(noise, _listener.global_position, _ears.far_pings()))
+	if strength <= 0.0:
+		return
+	if pings_light_rock:
+		_add_ping(noise, strength)
+	var body: GeometryInstance3D = _bodies.get(noise.maker_id)
+	if body != null:
+		EchoBody.light(body, now, strength)
+
+
+func _add_ping(noise: NoiseEvent, strength: float) -> void:
 	if _origins.size() == MAX_PINGS:
 		_origins.pop_front()
 		_reaches.pop_front()
 	var at := noise.position
 	_origins.append(Vector4(at.x, at.y, at.z, now))
-	_reaches.append(Vector4(noise.reach, noise.loudness, 0.0, 0.0))
+	_reaches.append(Vector4(noise.reach, strength, 0.0, 0.0))
 
 
 func _send_uniforms() -> void:
@@ -110,9 +129,9 @@ func _send_uniforms() -> void:
 		material.set_shader_parameter(&"ping_count", _origins.size())
 		material.set_shader_parameter(&"ping_origin_time", _padded(_origins))
 		material.set_shader_parameter(&"ping_reach_strength", _padded(_reaches))
-		material.set_shader_parameter(&"echo_fade", _stats.echo_fade())
-		material.set_shader_parameter(&"ping_speed", _stats.tuning.ping_speed)
-		material.set_shader_parameter(&"ambient", _stats.tuning.ambient_brightness)
+		material.set_shader_parameter(&"echo_fade", _ears.echo_fade())
+		material.set_shader_parameter(&"ping_speed", _ears.ping_speed())
+		material.set_shader_parameter(&"ambient", _ears.ambient())
 
 
 func _lit_materials() -> Array[ShaderMaterial]:

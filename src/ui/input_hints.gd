@@ -23,9 +23,9 @@ static func keyboard(in_browser: bool) -> String:
 static func swimming(pad_name: String, in_browser: bool) -> String:
 	if pad_name != "":
 		var names := PAD_NAMES[pad_from_name(pad_name)]
-		return "Stick steer   %s swim   %s tuning" % [names[2], names[3]]
+		return "Stick steer   %s swim   %s mouth   %s tuning" % [names[2], names[0], names[3]]
 	var mouse := "Click to steer   Esc to stop" if in_browser else "Esc twice to quit"
-	return "Mouse steer   W swim   Tab tuning   " + mouse
+	return "Mouse steer   W swim   Hold Space to eat   Tab tuning   " + mouse
 
 
 ## For menus, where Godot's own focus actions apply.

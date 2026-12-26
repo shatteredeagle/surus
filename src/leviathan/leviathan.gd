@@ -5,6 +5,8 @@ extends Swimmer
 
 const RADIUS := 3.2
 const PARTS := 26
+## The mouth opens in a third of a second.
+const GAPE_SPEED := 3.0
 
 var path: BodyPath
 
@@ -14,6 +16,9 @@ var _pitch := 0.0
 ## Turn speed now, in radians per second: yaw and pitch.
 var _spin := Vector2.ZERO
 var _parts: Array[EchoBody] = []
+var _lips: EchoBody
+## How far the mouth is open, from 0 to 1.
+var _gape := 0.0
 
 
 func setup(tuning: LeviathanTuning, material: Material) -> void:
@@ -34,11 +39,13 @@ func setup(tuning: LeviathanTuning, material: Material) -> void:
 
 func _physics_process(delta: float) -> void:
 	_steer(delta)
+	var open := controls.mouth or _tuning.mouth_always_open
+	_gape = move_toward(_gape, 1.0 if open else 0.0, delta * GAPE_SPEED)
 	velocity = BurrowMotion.step_velocity(
 		velocity,
 		heading,
 		controls.thrust,
-		_tuning.top_speed,
+		_tuning.top_speed * lerpf(1.0, _tuning.mouth_drag, _gape),
 		_tuning.response,
 		_tuning.coast,
 		_tuning.grip,
@@ -64,6 +71,26 @@ func restart(place: Vector3, way: Vector3) -> void:
 	heading = way.normalized()
 	path.restart(place, heading)
 	_place_parts()
+
+
+func is_mouth_open() -> bool:
+	return _gape > 0.5
+
+
+## Middle of the open mouth, a little ahead of the head.
+func mouth() -> Vector3:
+	return global_position + heading * RADIUS
+
+
+func speed_share() -> float:
+	return clampf(speed() / maxf(_tuning.top_speed, 0.01), 0.0, 1.0)
+
+
+## Its own noise lights it, so the faster it swims the brighter it is.
+func show_effort() -> void:
+	for body: EchoBody in _parts:
+		body.set_glow(0.06 + 0.08 * speed_share())
+	_lips.set_glow(0.1 + 0.15 * _gape)
 
 
 func parts() -> Array[EchoBody]:
@@ -99,6 +126,15 @@ func _build_body(material: Material) -> void:
 		body.set_ambient_share(0.0)
 		add_child(body)
 		_parts.append(body)
+	var lips := TorusMesh.new()
+	lips.inner_radius = 0.82
+	lips.outer_radius = 1.0
+	lips.rings = 32
+	lips.ring_segments = 8
+	_lips = EchoBody.create(lips, material, Palette.SELF)
+	_lips.top_level = true
+	_lips.set_ambient_share(0.0)
+	add_child(_lips)
 
 
 func _place_parts() -> void:
@@ -115,3 +151,9 @@ func _place_parts() -> void:
 		var basis_now := Basis.looking_at(way, Vector3.UP)
 		var size := Vector3(width, width, maxf(spacing * 0.8, width * 0.55))
 		_parts[index].global_transform = Transform3D(basis_now.scaled_local(size), place)
+	# The lips spread as far as the mouth reaches, so the player sees what it will take.
+	var face := _parts[0].global_basis.orthonormalized() * Basis(Vector3.RIGHT, PI / 2.0)
+	var spread := lerpf(RADIUS * 0.8, _tuning.mouth_reach, _gape)
+	_lips.global_transform = Transform3D(
+		face.scaled_local(Vector3(spread, RADIUS, spread)), mouth()
+	)

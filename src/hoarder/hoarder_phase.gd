@@ -71,7 +71,7 @@ func _ready() -> void:
 	field.shell_material = shell_material
 	field.sand_material = sand_material
 	add_child(field)
-	field.setup(bus, stats, hoarder)
+	field.setup(bus, stats, hoarder, tuning)
 
 	add_child(surface)
 	surface.setup(bus, field, hoarder, surface_material)

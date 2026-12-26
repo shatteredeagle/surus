@@ -16,9 +16,41 @@ extends SwimTuning
 @export_group("Body")
 @export var body_length := 60.0
 
-@export_group("Gray box")
-## Faint light on everything near. It stands in until sound lights this world.
-@export var ambient_brightness := 0.3
+@export_group("Mouth")
+## How far from the middle of the open mouth it eats.
+@export var mouth_reach := 12.0
+## Share of top speed left with the mouth open.
+@export var mouth_drag := 0.8
+## For comparing: eats without holding the button.
+@export var mouth_always_open := false
+
+@export_group("Hearing")
+## How far it hears, as a multiple of how far each noise carries.
+@export var hearing := 1.0
+## Faint light on everything near the camera. Normally only sound shows the world.
+@export var ambient_brightness := 0.0
+## Its own rumble shows rock this far away, at rest and at top speed.
+@export var rumble_on := true
+@export var rumble_reach_slow := 60.0
+@export var rumble_reach := 190.0
+@export var rumble_brightness := 0.35
+
+@export_group("Distant hoarders")
+@export var hoarders_on := true
+## Whether their pings also light the rock and food around them.
+@export var pings_light_rock := true
+@export var hoarder_count := 5
+@export var hoarder_ping_reach := 130.0
+@export var hoarder_wait_shortest := 6.0
+@export var hoarder_wait_longest := 10.0
+@export var ping_heard_farther := 6.0
+@export var ping_speed := 90.0
+@export var echo_fade := 4.0
+
+
+## How far the rumble shows rock, at a share of top speed.
+func rumble_at(share: float) -> float:
+	return lerpf(rumble_reach_slow, rumble_reach, clampf(share, 0.0, 1.0))
 
 
 func turn_share(speed: float) -> float:

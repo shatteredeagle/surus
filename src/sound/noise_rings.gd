@@ -49,6 +49,8 @@ func newest_reach() -> float:
 
 
 func show_at(now: float) -> void:
+	if _tuning == null:
+		return
 	while not _origins.is_empty() and now - _origins[0].w > _life(_reaches[0].x):
 		_drop_oldest()
 	for index: int in MAX_RINGS:

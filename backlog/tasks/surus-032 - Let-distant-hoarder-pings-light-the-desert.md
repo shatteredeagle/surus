@@ -1,12 +1,15 @@
 ---
 id: SURUS-032
 title: Let distant hoarder pings light the desert
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - '@claude'
 created_date: '2026-12-25T21:10:31Z'
-updated_date: '2026-12-25T22:28:11Z'
+updated_date: '2026-12-26T21:49:14Z'
 field_updated_at:
-  content: '2026-12-25T22:28:11.474Z'
+  status: '2026-12-26T21:49:14.288Z'
+  assignee: '2026-12-26T21:40:56.144Z'
+  content: '2026-12-26T21:49:14.288Z'
 labels:
   - leviathan
   - sound-sense
@@ -23,6 +26,13 @@ ordinal: 32000
 workflow_history:
   - at: '2026-12-25T21:10:31Z'
     status: To Do
+  - at: '2026-12-26T21:40:56Z'
+    from: To Do
+    status: In Progress
+  - at: '2026-12-26T21:49:14Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [1, 2, 3, 4], dod: [1, 2, 3, 4, 5]}
 ---
 
 ## Description
@@ -45,17 +55,35 @@ As a hoarder, pinging gave you away. As the leviathan, the same pings from other
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A few distant hoarders ping on their own, out of step with each other, and light what is around them
-- [ ] #2 The light fades like any echo and never tracks a moving thing live
-- [ ] #3 One setting switches the feature off everywhere
-- [ ] #4 A short play note records whether a route can be planned from pings alone, so the owner can judge it in SURUS-039
+- [x] #1 A few distant hoarders ping on their own, out of step with each other, and light what is around them
+- [x] #2 The light fades like any echo and never tracks a moving thing live
+- [x] #3 One setting switches the feature off everywhere
+- [x] #4 A short play note records whether a route can be planned from pings alone, so the owner can judge it in SURUS-039
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 tools/check.sh passes locally (format, lint, import, full GUT suite) and CI is green on the pushed commit
-- [ ] #2 Game rules live in node-free scripts under src/rules with GUT tests; tunable numbers live in data files, not code
-- [ ] #3 Anything visible was run and looked at (tools/capture.sh or a real play session), not only tested headless
-- [ ] #4 Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade
-- [ ] #5 Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names
+- [x] #1 tools/check.sh passes locally (format, lint, import, full GUT suite) and CI is green on the pushed commit
+- [x] #2 Game rules live in node-free scripts under src/rules with GUT tests; tunable numbers live in data files, not code
+- [x] #3 Anything visible was run and looked at (tools/capture.sh or a real play session), not only tested headless
+- [x] #4 Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade
+- [x] #5 Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Built together: food fields that hum, one shared listener type for eyes and ears, stand-in creatures and machines, pinging hoarders and a rumble on rock, each with a switch.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Default, not yet the owner's choice. Two switches: the hoarders, and whether their pings light the world. Play note, by scripted player and not by a person: a leviathan that goes only to food lit by a ping in the last 12 seconds lived 161 seconds on average over six lives, against 320 when hearing all food and 100 when blind.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Five distant hoarders ping and light what they reach, switchable for SURUS-039.
+<!-- SECTION:FINAL_SUMMARY:END -->

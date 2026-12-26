@@ -4,15 +4,10 @@ extends CanvasLayer
 ## explains echoes, because the prototype has to show that on its own.
 
 const DIM := Color(1, 1, 1, 0.45)
-const BAR := Vector2(220, 16)
-## Below this share the bar blinks.
-const LOW := 0.2
 
 var _shop: UpgradeShop
 var _clock: RunClock
-var _energy := ProgressBar.new()
-var _energy_name := Label.new()
-var _warned := false
+var _energy := EnergyBar.new()
 var _water := Label.new()
 var _mode := Label.new()
 var _tough := Label.new()
@@ -26,7 +21,8 @@ var _message_left := 0.0
 func setup(shop: UpgradeShop, clock: RunClock) -> void:
 	_shop = shop
 	_clock = clock
-	_add_energy()
+	add_child(_energy)
+	_energy.setup()
 	var top := VBoxContainer.new()
 	top.position = Vector2(24, 18)
 	add_child(top)
@@ -61,57 +57,27 @@ func setup(shop: UpgradeShop, clock: RunClock) -> void:
 	_message.position.y = 90
 	add_child(_message)
 
-	var labels: Array[Label] = [_water, _mode, _tough, _controls, _message, _energy_name]
+	var labels: Array[Label] = [_water, _mode, _tough, _controls, _message]
 	labels.append_array(_upgrades)
 	for label: Label in labels:
-		_add_outline(label)
+		outline(label)
 	shop.changed.connect(_refresh)
 	show_controls("")
 	_refresh()
 	show_mode(EchoField.Mode.SPEAK)
 
 
-## A bar, so that it never looks like the water, which is a number.
-func _add_energy() -> void:
-	var holder := VBoxContainer.new()
-	holder.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	holder.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	holder.position.y = 18
-	add_child(holder)
-	_energy.custom_minimum_size = BAR
-	_energy.max_value = 1.0
-	_energy.step = 0.0
-	_energy.show_percentage = false
-	for part: Array in [[&"background", Color(0, 0, 0, 0.6)], [&"fill", Palette.FOOD]]:
-		var box := StyleBoxFlat.new()
-		box.bg_color = part[1]
-		box.set_corner_radius_all(roundi(BAR.y / 2.0))
-		if part[0] == &"background":
-			box.border_color = DIM
-			box.set_border_width_all(1)
-		_energy.add_theme_stylebox_override(part[0] as StringName, box)
-	holder.add_child(_energy)
-	_energy_name.text = "Energy"
-	_energy_name.add_theme_font_size_override(&"font_size", 13)
-	_energy_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	holder.add_child(_energy_name)
-
-
 func _show_energy() -> void:
-	var share := _clock.energy_share()
-	_energy.value = share
-	var low := share < LOW
-	if low and not _warned:
+	if _energy.show_share(_clock.energy_share(), _clock.seconds):
 		say("Energy is running out")
-	_warned = low
-	_energy.modulate.a = 0.65 + 0.35 * sin(_clock.seconds * 9.0) if low else 1.0
 
 
 func _pin(control: Control, corner: Control.LayoutPreset) -> void:
 	control.set_anchors_and_offsets_preset(corner, Control.PRESET_MODE_MINSIZE, 24)
 
 
-func _add_outline(label: Label) -> void:
+## Keeps text readable over anything.
+static func outline(label: Label) -> void:
 	label.add_theme_color_override(&"font_outline_color", Color(0, 0, 0, 0.85))
 	label.add_theme_constant_override(&"outline_size", 6)
 

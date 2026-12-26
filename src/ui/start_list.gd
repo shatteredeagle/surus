@@ -7,7 +7,7 @@ signal picked(scene: String)
 const SCENE := "res://src/ui/start_list.tscn"
 const CREATURES: Array[Array] = [
 	["Hoarder", "Find water by sound", "res://src/hoarder/hoarder_phase.tscn"],
-	["Leviathan", "First swim: only movement so far", "res://src/leviathan/leviathan_phase.tscn"],
+	["Leviathan", "Listen for food before you starve", "res://src/leviathan/leviathan_phase.tscn"],
 ]
 
 var buttons: Array[Button] = []

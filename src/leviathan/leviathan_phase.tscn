@@ -1,12 +1,18 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://src/leviathan/leviathan_phase.gd" id="1"]
 [ext_resource type="Resource" path="res://data/leviathan/tuning.tres" id="2"]
 [ext_resource type="Material" path="res://data/leviathan/body_material.tres" id="3"]
 [ext_resource type="Material" path="res://data/leviathan/surface_material.tres" id="4"]
+[ext_resource type="Resource" path="res://data/leviathan/hunger.tres" id="5"]
+[ext_resource type="Resource" path="res://data/leviathan/food.tres" id="6"]
+[ext_resource type="Material" path="res://data/leviathan/food_material.tres" id="7"]
 
 [node name="LeviathanPhase" type="Node3D"]
 script = ExtResource("1")
 tuning = ExtResource("2")
+hunger_tuning = ExtResource("5")
+food_tuning = ExtResource("6")
+food_material = ExtResource("7")
 body_material = ExtResource("3")
 surface_material = ExtResource("4")

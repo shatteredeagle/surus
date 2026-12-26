@@ -14,7 +14,12 @@ static func create(p_mesh: Mesh, p_material: Material, color: Color) -> EchoBody
 
 ## Lights the thing up because its own noise was heard.
 func sounded(time: float, strength: float) -> void:
-	set_instance_shader_parameter(&"own_noise", Vector2(time, strength))
+	light(self, time, strength)
+
+
+## The same for anything drawn with an echo shader.
+static func light(body: GeometryInstance3D, time: float, strength: float) -> void:
+	body.set_instance_shader_parameter(&"own_noise", Vector2(time, strength))
 
 
 func set_boost(boost: float) -> void:
@@ -27,6 +32,11 @@ func set_reach_scale(scale_factor: float) -> void:
 
 func set_longest_fade(seconds: float) -> void:
 	set_instance_shader_parameter(&"longest_fade", seconds)
+
+
+## Seconds the light of its own noise takes to fade.
+func set_noise_fade(seconds: float) -> void:
+	set_instance_shader_parameter(&"own_noise_fade", seconds)
 
 
 func set_glow(glow: float) -> void:
