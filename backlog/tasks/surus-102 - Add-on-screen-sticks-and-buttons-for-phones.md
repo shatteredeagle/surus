@@ -5,9 +5,9 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-26T05:04:08Z'
-updated_date: '2026-12-26T05:17:50Z'
+updated_date: '2026-12-26T13:39:06Z'
 field_updated_at:
-  content: '2026-12-26T05:17:50.691Z'
+  content: '2026-12-26T13:39:06.810Z'
 labels:
   - hoarder
   - ui
@@ -67,4 +67,6 @@ The browser build opens on a phone, but nothing there can be played without a ke
 
 <!-- SECTION:NOTES:BEGIN -->
 Evidence: tests/integration/test_touch.gd sends real touch events. In the browser build in Chromium, at iPhone 14 and Pixel 7 sizes held sideways, three fingers burrowed, steered and pinged at once, and a tap flipped a switch in the tuning panel. The rows inside the tuning panel are smaller than 44 points. In the browser, Godot's stand-in mouse events for a touch do not always carry the touch mark, so mouse events while a finger is down, or for a second after, count as touch. Not tried on a real phone, in Safari, or with sound, and the frame rate on a phone is unknown.
+
+The owner says two sticks feel fine, which settles that open question. The owner has not yet reported the frame rate on a phone.
 <!-- SECTION:NOTES:END -->
