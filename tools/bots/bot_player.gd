@@ -30,6 +30,7 @@ var _style: BotStyle
 var _memory := BotMemory.new()
 var _rng := RandomNumberGenerator.new()
 var _until_ping := 0.0
+var _until_glance := 0.0
 var _goal := Vector3.INF
 var _goal_is_water := false
 var _goal_seconds := 0.0
@@ -64,6 +65,7 @@ func tick(delta: float) -> void:
 	if _until_ping <= 0.0 and not (in_danger and _style.hides) and _phase.ping():
 		_until_ping = _style.ping_seconds
 		_look(place)
+	_glance(place, delta)
 	var way := _wanted_way(place, delta, in_danger)
 	if _style.avoids_ringing:
 		way = _memory.around_ringing(place, way, _phase.hazard_tuning.ringing_radius)
@@ -155,6 +157,19 @@ func _around_rock(place: Vector3, way: Vector3, delta: float) -> Vector3:
 	if along.length() < 0.1:
 		along = normal.cross(Vector3.UP if absf(normal.y) < 0.9 else Vector3.RIGHT)
 	return (along.normalized() + normal * 0.4) * FEELER
+
+
+## Notices glowing water that no rock hides.
+func _glance(place: Vector3, delta: float) -> void:
+	_until_glance -= delta
+	var reach := _phase.stats.glow_reach()
+	if reach <= 0.0 or _until_glance > 0.0:
+		return
+	_until_glance = 0.5
+	for pocket: WaterPocket in _phase.water.pockets():
+		var at := pocket.global_position
+		if place.distance_to(at) < reach * 0.8 and _ray(place, at).is_empty():
+			_memory.see_water(at)
 
 
 ## Remembers what the ping it just sent lights up.

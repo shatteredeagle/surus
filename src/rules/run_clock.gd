@@ -8,6 +8,8 @@ signal ended(found: float)
 var energy := 0.0
 var found := 0.0
 var seconds := 0.0
+## Catches that will still cost nothing on this run.
+var hits_left := 0
 ## Runs begun in this life, with the present one.
 var runs := 0
 ## All water brought home in this life. Spending does not lower it.
@@ -21,7 +23,8 @@ func _init(tuning: RunTuning) -> void:
 	_tuning = tuning
 
 
-func start() -> void:
+func start(toughness: int = 0) -> void:
+	hits_left = toughness
 	energy = _tuning.full_energy
 	found = 0.0
 	seconds = 0.0
@@ -59,6 +62,14 @@ func drink(water: float) -> void:
 		return
 	found += water
 	energy = minf(energy + water * _tuning.energy_per_water, _tuning.full_energy)
+
+
+## Uses up one free catch, or returns false when there is none.
+func absorb_hit() -> bool:
+	if hits_left <= 0:
+		return false
+	hits_left -= 1
+	return true
 
 
 ## Takes a share of the water found on this run, and returns how much was lost.

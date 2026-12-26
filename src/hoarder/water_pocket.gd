@@ -8,11 +8,15 @@ const RADIUS := 2.4
 ## Water answers a ping from this much farther away than rock, so it is what pings show best.
 const REACH_SCALE := 1.4
 const BRIGHTNESS := 1.9
+const HALO_RADIUS := 8.0
+## How brightly the pocket itself shines, next to its halo.
+const BODY_GLOW := 0.5
 
 var amount := 0.0
 
 var _full := 1.0
 var _body: EchoBody
+var _halo := Halo.create(HALO_RADIUS, Palette.WATER)
 
 
 func setup(water: float, material: Material) -> void:
@@ -25,6 +29,12 @@ func setup(water: float, material: Material) -> void:
 	_body.set_boost(BRIGHTNESS)
 	_body.set_reach_scale(REACH_SCALE)
 	add_child(_body)
+	add_child(_halo)
+
+
+func glow(strength: float) -> void:
+	_halo.shine(strength)
+	_body.set_glow(strength * BODY_GLOW)
 
 
 func touches(place: Vector3) -> bool:

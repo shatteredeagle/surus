@@ -4,9 +4,9 @@ title: Complete the hoarder's upgrades
 status: To Do
 assignee: []
 created_date: '2026-12-25T21:10:39Z'
-updated_date: '2026-12-26T14:22:57Z'
+updated_date: '2026-12-26T15:01:00Z'
 field_updated_at:
-  content: '2026-12-26T14:22:57.865Z'
+  content: '2026-12-26T15:01:00.315Z'
 labels:
   - hoarder
   - economy
@@ -15,6 +15,7 @@ dependencies:
   - SURUS-053
   - SURUS-043
   - SURUS-105
+  - SURUS-107
 references:
   - 'Design doc section: Upgrades and prestige'
 priority: medium
@@ -28,6 +29,8 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
+**Toughness is built (SURUS-107), and so is the glow (SURUS-083). Only swarm size is left here.**
+
 The prototype has three upgrades: hearing, echo length and burrow speed. The plan also lists toughness and swarm size. With all five, the player can choose to be quick, sharp-eared, sturdy or many.
 
 **In scope:** the two missing upgrades, both added to what the screen between runs can offer. **Out of scope:** the glow idea (SURUS-083) and permanent upgrades (SURUS-042).
@@ -41,10 +44,9 @@ The prototype has three upgrades: hearing, echo length and burrow speed. The pla
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Toughness and swarm size can be offered and bought between runs, and each changes the very next run
-- [ ] #2 With toughness ready, being caught costs no water, and the player sees that it was used
-- [ ] #3 The player can see every upgrade owned in this life, with five or more fitting on screen
-- [ ] #4 The auto-buyer handles the new upgrades with no special case, checked in a test
+- [ ] #1 Swarm size can be offered and bought between runs, and it changes the very next run
+- [ ] #2 The player can see every upgrade owned in this life, with five or more fitting on screen
+- [ ] #3 The auto-buyer handles the new upgrades with no special case, checked in a test
 <!-- AC:END -->
 
 ## Definition of Done

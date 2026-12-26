@@ -15,6 +15,7 @@ var _energy_name := Label.new()
 var _warned := false
 var _water := Label.new()
 var _mode := Label.new()
+var _tough := Label.new()
 var _upgrades: Array[Label] = []
 var _upgrade_list := VBoxContainer.new()
 var _message := Label.new()
@@ -33,6 +34,7 @@ func setup(shop: UpgradeShop, clock: RunClock) -> void:
 	_water.modulate = Palette.WATER.lightened(0.35)
 	top.add_child(_water)
 	top.add_child(_mode)
+	top.add_child(_tough)
 
 	var list := _upgrade_list
 	_pin(list, Control.PRESET_BOTTOM_LEFT)
@@ -59,7 +61,7 @@ func setup(shop: UpgradeShop, clock: RunClock) -> void:
 	_message.position.y = 90
 	add_child(_message)
 
-	var labels: Array[Label] = [_water, _mode, _controls, _message, _energy_name]
+	var labels: Array[Label] = [_water, _mode, _tough, _controls, _message, _energy_name]
 	labels.append_array(_upgrades)
 	for label: Label in labels:
 		_add_outline(label)
@@ -118,6 +120,8 @@ func _process(delta: float) -> void:
 	_message_left -= delta
 	_message.modulate.a = clampf(_message_left, 0.0, 1.0)
 	_water.text = "Water found %d" % floori(_clock.found)
+	_tough.visible = _shop.owned(HoarderStats.TOUGHER) > 0
+	_tough.text = "Tough: %d left" % _clock.hits_left
 	_show_energy()
 
 

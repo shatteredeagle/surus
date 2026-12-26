@@ -131,7 +131,8 @@ func test_upgrades_are_bought_between_runs_only_and_last() -> void:
 	assert_false(_phase.buy_upgrade(0), "not during a run")
 	var normal := _phase.stats.ping_reach()
 	await _end_run(0.0)
-	var index := _phase.offer.defs.find(_phase.shop.defs[0])
+	_phase.offer.defs[0] = _phase.shop.defs[0]
+	var index := 0
 	assert_true(_phase.buy_upgrade(index))
 	assert_false(_phase.buy_upgrade(index), "one level each visit")
 	for _run: int in 2:
@@ -181,9 +182,11 @@ func test_controller_buys_and_starts_the_next_run() -> void:
 	await _end_run(100.0)
 	await _wait_for_screen()
 	await _pad(JOY_BUTTON_DPAD_RIGHT)
-	await _pad(JOY_BUTTON_A)
-	assert_true(_phase.offer.is_bought(1))
+	for index: int in [1, 2]:
+		await _pad(JOY_BUTTON_A)
+		assert_true(_phase.offer.is_bought(index), "and the next one is chosen after it")
 	await _pad(JOY_BUTTON_DPAD_DOWN)
+	assert_eq(get_viewport().gui_get_focus_owner(), _find("Start"))
 	await _pad(JOY_BUTTON_A)
 	assert_true(_phase.clock.is_running())
 	assert_eq(_phase.field.ping_count(), 0)
@@ -220,20 +223,58 @@ func test_without_water_the_next_run_can_still_start() -> void:
 	assert_true(_phase.clock.is_running())
 
 
-func test_other_upgrades_can_be_asked_for_once_when_there_are_more() -> void:
-	await _end_run(0.0)
-	assert_null(_find("others"), "three upgrades in all, so there is nothing else to show")
-	_phase.start_run()
-	var more: Array[UpgradeDef] = _phase.shop.defs.duplicate()
-	for index: int in 3:
-		var def := UpgradeDef.new()
-		def.id = StringName("extra_%d" % index)
-		def.title = "Extra %d" % index
-		more.append(def)
-	_phase.shop.defs = more
+func test_other_upgrades_can_be_asked_for_once() -> void:
 	await _end_run(0.0)
 	await _wait_for_screen()
 	var before := _phase.offer.defs.duplicate()
 	await _click("others")
 	assert_ne(_phase.offer.defs, before)
 	assert_null(_find("others"))
+
+
+func _give(id: StringName, levels: int) -> void:
+	for def: UpgradeDef in _phase.shop.defs:
+		if def.id == id:
+			for _level: int in levels:
+				_phase.shop.earn(_phase.shop.cost(def))
+				_phase.shop.buy(def)
+
+
+func test_toughness_absorbs_catches_and_comes_back_each_run() -> void:
+	_give(HoarderStats.TOUGHER, 1)
+	await _end_run(0.0)
+	_phase.start_run()
+	_phase.hunter.set_physics_process(false)
+	_phase.clock.found = 40.0
+	_phase.hunter.caught_hoarder.emit(_phase.hunter)
+	assert_eq(_phase.clock.found, 40.0)
+	assert_string_contains(_phase.hud.message(), "tough")
+	_phase.hunter.caught_hoarder.emit(_phase.hunter)
+	assert_eq(_phase.clock.found, 20.0)
+	await _end_run(0.0)
+	_phase.start_run()
+	assert_eq(_phase.clock.hits_left, 1)
+
+
+func _shining(near: Node3D) -> bool:
+	return near.find_children("*", "Halo", true, false).any(
+		func(halo: Halo) -> bool: return halo.visible
+	)
+
+
+func test_only_the_upgrade_makes_water_glow_and_hunters_have_their_own_switch() -> void:
+	_phase.hunter.set_physics_process(false)
+	var pocket := _phase.water.pockets()[0]
+	_phase.hoarder.global_position = pocket.global_position + Vector3(0, 0, 8)
+	await wait_physics_frames(3)
+	assert_false(_shining(pocket))
+	_give(HoarderStats.GLOW, 1)
+	await wait_physics_frames(3)
+	assert_true(_shining(pocket))
+	_phase.hunter.global_position = _phase.hoarder.global_position + Vector3(0, 0, 10)
+	_phase.hunter.set_physics_process(true)
+	await wait_physics_frames(3)
+	assert_false(_shining(_phase.hunter))
+	_phase.panel.toggle(&"glow_hunters")
+	await wait_physics_frames(3)
+	assert_true(_shining(_phase.hunter))

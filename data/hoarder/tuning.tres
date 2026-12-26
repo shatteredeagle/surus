@@ -43,3 +43,7 @@ pocket_water = 12.0
 drain_per_second = 5.0
 drain_reach = 14.0
 drain_loudness = 0.35
+glow_range = 24.0
+glow_brightness = 0.12
+glow_always = false
+glow_hunters = false

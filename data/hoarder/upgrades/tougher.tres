@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/rules/upgrade_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"tougher"
+title = "Tougher"
+benefit = "Survive one more catch each run with all your water"
+base_cost = 14.0
+growth = 1.15
+effect_per_level = 1.0

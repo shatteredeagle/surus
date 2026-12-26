@@ -54,6 +54,7 @@ func setup(shop: UpgradeShop) -> void:
 		var card := Button.new()
 		card.custom_minimum_size = CARD
 		card.pressed.connect(func() -> void: buy_asked.emit(index))
+		card.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		row.add_child(card)
 		_cards.append(card)
 	var below := _add_row(rows)
@@ -65,6 +66,7 @@ func setup(shop: UpgradeShop) -> void:
 	_start.custom_minimum_size = BUTTON
 	_start.pressed.connect(func() -> void: next_run_asked.emit())
 	below.add_child(_start)
+	_link_focus()
 	_add_label(rows, _hint, 14)
 	_hint.modulate = DIM
 	show_controls("")
@@ -119,20 +121,34 @@ func _show_card(index: int, waiting: bool) -> void:
 	var def := _offer.defs[index]
 	var card := _cards[index]
 	var level := _shop.owned(def.id)
-	var gain := roundi((def.effect(1) - 1.0) * 100.0)
 	var price := "%d water" % _shop.cost(def)
 	if _offer.is_bought(index):
 		price = "Bought"
-	card.text = "%s\n+%d%%   level %d\n%s" % [def.title, gain, level, price]
+	card.text = "%s, level %d\n%s\n%s" % [def.title, level, def.benefit_text(), price]
 	card.disabled = waiting or not _offer.can_buy(index)
 
 
-## Something that can be pressed is always chosen, starting with an upgrade.
+## Left and right move along a row and wrap, and down from any upgrade leads to the next run.
+## Godot's own guess is the nearest button, which can be in the other row.
+func _link_focus() -> void:
+	for index: int in _cards.size():
+		var card := _cards[index]
+		card.focus_neighbor_left = card.get_path_to(_cards[index - 1])
+		card.focus_neighbor_right = card.get_path_to(_cards[(index + 1) % _cards.size()])
+		card.focus_neighbor_bottom = card.get_path_to(_start)
+	_start.focus_neighbor_left = _start.get_path_to(_redraw)
+	_redraw.focus_neighbor_right = _redraw.get_path_to(_start)
+
+
+## Something that can be pressed is always chosen: the next upgrade within reach, or
+## else the next run.
 func _keep_focus() -> void:
 	var chosen := get_viewport().gui_get_focus_owner() as Button
 	if chosen != null and chosen.is_visible_in_tree() and not chosen.disabled:
 		return
-	for card: Button in _cards:
+	var from := maxi(_cards.find(chosen), 0)
+	for step: int in _cards.size():
+		var card := _cards[(from + step) % _cards.size()]
 		if card.visible and not card.disabled:
 			card.grab_focus()
 			return

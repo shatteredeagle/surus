@@ -67,3 +67,12 @@ extends Resource
 @export var drain_per_second := 5.0
 @export var drain_reach := 14.0
 @export var drain_loudness := 0.35
+
+@export_group("Glow")
+## How far off water glows with the first level of the upgrade.
+@export var glow_range := 24.0
+@export var glow_brightness := 0.12
+## For comparing: glows without the upgrade.
+@export var glow_always := false
+## Hunters glow too, whenever water does.
+@export var glow_hunters := false

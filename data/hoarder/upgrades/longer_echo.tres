@@ -6,6 +6,7 @@
 script = ExtResource("1")
 id = &"longer_echo"
 title = "Echoes last longer"
+benefit = "Echoes stay %d%% longer"
 base_cost = 8.0
 growth = 1.12
 effect_per_level = 1.2

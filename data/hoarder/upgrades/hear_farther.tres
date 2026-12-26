@@ -6,6 +6,7 @@
 script = ExtResource("1")
 id = &"hear_farther"
 title = "Hear farther"
+benefit = "Pings reach %d%% farther"
 base_cost = 10.0
 growth = 1.15
 effect_per_level = 1.12

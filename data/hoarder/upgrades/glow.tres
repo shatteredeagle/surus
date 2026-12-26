@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/rules/upgrade_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"glow"
+title = "Water glows"
+benefit = "A faint light in the dark, seen %d%% farther each level"
+base_cost = 15.0
+growth = 1.15
+effect_per_level = 1.25

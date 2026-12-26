@@ -9,10 +9,13 @@ const BRIGHTNESS := 1.5
 ## Seconds to go fully dark or fully bright.
 const SETTLE_SECONDS := 1.5
 const CLOSE_GLOW := 0.5
+const HALO_RADIUS := 6.0
 
 var brain: HunterBrain
 
 var _tuning: HunterTuning
+var _stats: HoarderStats
+var _halo := Halo.create(HALO_RADIUS, Palette.DANGER)
 var _bus: NoiseBus
 var _hoarder: Hoarder
 var _rng: RandomNumberGenerator
@@ -25,6 +28,7 @@ var _shown := 1.0
 
 func setup(
 	tuning: HunterTuning,
+	stats: HoarderStats,
 	bus: NoiseBus,
 	hoarder: Hoarder,
 	field: EchoField,
@@ -32,6 +36,7 @@ func setup(
 	rng: RandomNumberGenerator
 ) -> void:
 	_tuning = tuning
+	_stats = stats
 	_bus = bus
 	_hoarder = hoarder
 	_rng = rng
@@ -53,6 +58,7 @@ func setup(
 	_model.set_boost(BRIGHTNESS)
 	_model.set_longest_fade(1.6)
 	add_child(_model)
+	add_child(_halo)
 	field.register(get_instance_id(), _model)
 	bus.noise_made.connect(_on_noise)
 
@@ -110,6 +116,8 @@ func _show(delta: float, gap: float) -> void:
 	_model.set_ambient_share(0.0 if resting else _shown)
 	var closeness := clampf(1.0 - gap / maxf(_tuning.rest_show_range, 0.1), 0.0, 1.0)
 	_model.set_glow(CLOSE_GLOW * sqrt(closeness) if resting else 0.0)
+	# Going dark hides this glow too.
+	_halo.shine(_stats.glow_at(gap) * _shown if _stats.tuning.glow_hunters else 0.0)
 
 
 func _dig(delta: float) -> void:

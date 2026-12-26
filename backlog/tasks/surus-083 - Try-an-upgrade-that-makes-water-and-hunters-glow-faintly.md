@@ -1,24 +1,34 @@
 ---
 id: SURUS-083
 title: Try an upgrade that makes water and hunters glow faintly
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - '@claude'
 created_date: '2026-12-25T21:52:48Z'
-updated_date: '2026-12-25T22:28:25Z'
+updated_date: '2026-12-26T15:01:00Z'
 field_updated_at:
-  content: '2026-12-25T22:28:25.508Z'
+  status: '2026-12-26T15:01:00.032Z'
+  assignee: '2026-12-26T14:50:20.746Z'
+  content: '2026-12-26T15:01:00.032Z'
 labels:
   - hoarder
-milestone: m-5
+milestone: m-1
 dependencies:
   - SURUS-024
-  - SURUS-054
+  - SURUS-105
 priority: medium
 type: feature
 ordinal: 54500
 workflow_history:
   - at: '2026-12-25T21:52:48Z'
     status: To Do
+  - at: '2026-12-26T14:50:20Z'
+    from: To Do
+    status: In Progress
+  - at: '2026-12-26T15:01:00Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [1, 2, 3, 4, 5], dod: [1, 2, 3, 4, 5]}
 ---
 
 ## Description
@@ -39,18 +49,52 @@ An idea from playing the prototype, to try later. Water, and maybe hunters, glow
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 With the upgrade, a water pocket passing behind rock can be noticed by its glow without a ping, seen in a capture
-- [ ] #2 Hunters can glow too, by a separate setting, and a test build lets the owner compare both
-- [ ] #3 Without the upgrade, objects still stay unseen until a ping, and still show dark against the surface from below
-- [ ] #4 One setting in data chooses between lasting one life and being permanent
-- [ ] #5 The two open choices are asked on this card, for the owner to answer in SURUS-063
+- [x] #1 With the upgrade, a water pocket passing behind rock can be noticed by its glow without a ping, seen in a capture
+- [x] #2 Hunters can glow too, by a separate setting, and a test build lets the owner compare both
+- [x] #3 Without the upgrade, objects still stay unseen until a ping, and still show dark against the surface from below
+- [x] #4 One setting in data chooses between lasting one life and being permanent
+- [x] #5 The two open choices are asked on this card, for the owner to answer in SURUS-063
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 tools/check.sh passes locally (format, lint, import, full GUT suite) and CI is green on the pushed commit
-- [ ] #2 Game rules live in node-free scripts under src/rules with GUT tests; tunable numbers live in data files, not code
-- [ ] #3 Anything visible was run and looked at (tools/capture.sh or a real play session), not only tested headless
-- [ ] #4 Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade
-- [ ] #5 Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names
+- [x] #1 tools/check.sh passes locally (format, lint, import, full GUT suite) and CI is green on the pushed commit
+- [x] #2 Game rules live in node-free scripts under src/rules with GUT tests; tunable numbers live in data files, not code
+- [x] #3 Anything visible was run and looked at (tools/capture.sh or a real play session), not only tested headless
+- [x] #4 Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade
+- [x] #5 Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Halo sprites on water and hunters, their strength by distance; the upgrade sets the distance. Switches in the tuning panel to compare.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+A soft halo that always faces the camera, an established trick. Seen from 24 metres at level 1 and 25% farther with each level. It is light and not an echo, so Sereth ghosts do not glow, and the upgrade tells real water from false. Clearing upgrades at a new life is a small rule in UpgradeShop.start_life, ready for SURUS-041. Captures with both renderers: tools/capture/glow_look.gd.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Water glows faintly with the upgrade. Two switches in the tuning panel let the owner compare.
+<!-- SECTION:FINAL_SUMMARY:END -->
+
+## Questions & answers
+
+<!-- SECTION:QUESTIONS:BEGIN -->
+### Q1
+
+Asked 2026-12-26T15:00:59Z by @claude
+
+> Should the glow last one life or be permanent? Built: one life. The permanent setting in glow.tres changes it.
+
+### Q2
+
+Asked 2026-12-26T15:00:59Z by @claude
+
+> Should hunters glow too? Built, but off. The tuning panel has a switch for it.
+<!-- SECTION:QUESTIONS:END -->

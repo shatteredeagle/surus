@@ -27,6 +27,15 @@ func lose_share(share: float) -> float:
 	return lost
 
 
+## Clears the currency and every upgrade that is not permanent.
+func start_life() -> void:
+	currency = 0.0
+	for def: UpgradeDef in defs:
+		if not def.permanent:
+			_owned.erase(def.id)
+	changed.emit()
+
+
 func owned(id: StringName) -> int:
 	return _owned.get(id, 0)
 
@@ -49,9 +58,10 @@ func buy(def: UpgradeDef) -> bool:
 	return true
 
 
-## Total multiplier from an upgrade, 1.0 when it is not owned or does not exist.
-func effect(id: StringName) -> float:
+## Total multiplier from an upgrade, 1.0 when it is not owned or does not exist. The first
+## [param free] levels only switch something on and do not multiply.
+func effect(id: StringName, free: int = 0) -> float:
 	for def: UpgradeDef in defs:
 		if def.id == id:
-			return def.effect(owned(id))
+			return def.effect(maxi(owned(id) - free, 0))
 	return 1.0

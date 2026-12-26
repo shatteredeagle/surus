@@ -51,6 +51,8 @@ func _physics_process(delta: float) -> void:
 		_add_pocket(12.0 if first_fill else _out_of_sight())
 	_until_noise -= delta
 	for pocket: WaterPocket in _pockets:
+		pocket.glow(_stats.glow_at(pocket.global_position.distance_to(_hoarder.global_position)))
+	for pocket: WaterPocket in _pockets:
 		if pocket.touches(_hoarder.global_position):
 			_drain(pocket, delta)
 			return

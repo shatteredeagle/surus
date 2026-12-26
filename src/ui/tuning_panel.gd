@@ -28,6 +28,8 @@ const SLIDERS: Array[Array] = [
 	[&"drain_growth", "Run: loses faster each second by", 0.001, 0.05, 0.001],
 	[&"energy_per_water", "Run: energy from each water", 0.0, 3.0, 0.05],
 	[&"water_lost", "Caught: share of found water lost", 0.0, 1.0, 0.05],
+	[&"glow_range", "Glow: seen within (metres)", 5.0, 80.0, 1.0],
+	[&"glow_brightness", "Glow: brightness", 0.0, 1.5, 0.05],
 	[&"dash_speed", "Dash: speed (times full speed)", 1.0, 5.0, 0.1],
 	[&"dash_seconds", "Dash: length (seconds)", 0.1, 1.5, 0.05],
 	[&"dash_wait", "Dash: wait (seconds)", 0.0, 10.0, 0.25],
@@ -62,6 +64,12 @@ const SWITCHES: Array[Array] = [
 	[&"shelves_on", "Echo shelves"],
 	[&"sereth_on", "Sereth ghosts"],
 	[&"edges_on", "Coloured screen edge"],
+]
+
+## Switches that are not hazards, so "all" leaves them alone.
+const EXTRAS: Array[Array] = [
+	[&"glow_always", "Water glows without the upgrade"],
+	[&"glow_hunters", "Hunters glow when water does"],
 ]
 
 var _tuning: HoarderTuning
@@ -103,6 +111,9 @@ func setup(sources: Array[Resource]) -> void:
 		_switches[spec[0]] = Button.new()
 		_add_button(rows, _switches[spec[0]], toggle.bind(spec[0]))
 	_add_button(rows, _all, toggle_all)
+	for spec: Array in EXTRAS:
+		_switches[spec[0]] = Button.new()
+		_add_button(rows, _switches[spec[0]], toggle.bind(spec[0]))
 	for spec: Array in SLIDERS:
 		_add_slider(rows, spec)
 	_add_button(rows, _invert, toggle_invert)
@@ -140,7 +151,7 @@ func values_as_text() -> String:
 		if not is_equal_approx(value, _default(property)):
 			line += "  (default %s)" % snappedf(_default(property), 0.001)
 		lines.append(line)
-	for spec: Array in SWITCHES:
+	for spec: Array in SWITCHES + EXTRAS:
 		lines.append("%s = %s" % [spec[0], is_on(spec[0] as StringName)])
 	lines.append("invert_pitch = %s" % _tuning.invert_pitch)
 	for device: int in Input.get_connected_joypads():
@@ -210,7 +221,7 @@ func reset() -> void:
 	for property: StringName in _sliders:
 		_sliders[property].value = _to_slider(property, _default(property))
 	_tuning.invert_pitch = (_defaults[0] as HoarderTuning).invert_pitch
-	for spec: Array in SWITCHES:
+	for spec: Array in SWITCHES + EXTRAS:
 		var switch: StringName = spec[0]
 		_source(switch).set(switch, _defaults[_index_of(switch)].get(switch))
 	_refresh_buttons()
@@ -279,7 +290,7 @@ func _add_button(rows: VBoxContainer, button: Button, action: Callable) -> void:
 
 func _refresh_buttons() -> void:
 	_copy.text = "Copy values"
-	for spec: Array in SWITCHES:
+	for spec: Array in SWITCHES + EXTRAS:
 		var state := "on" if is_on(spec[0] as StringName) else "off"
 		_switches[spec[0]].text = "%s: %s" % [spec[1], state]
 	_all.text = "Turn all hazards off" if _any_on() else "Turn all hazards on"

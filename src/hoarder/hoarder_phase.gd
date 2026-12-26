@@ -93,7 +93,7 @@ func _ready() -> void:
 
 	hunter.position = HoarderWorld.AREAS[&"crossed_beams"]
 	add_child(hunter)
-	hunter.setup(hunter_tuning, bus, hoarder, field, body_material, _rng)
+	hunter.setup(hunter_tuning, stats, bus, hoarder, field, body_material, _rng)
 	hunter.caught_hoarder.connect(_on_caught)
 
 	add_child(camera_rig)
@@ -110,7 +110,7 @@ func _ready() -> void:
 	between.buy_asked.connect(buy_upgrade)
 	between.redraw_asked.connect(redraw_offer)
 	between.next_run_asked.connect(start_run)
-	clock.start()
+	clock.start(stats.toughness())
 	if player_controlled:
 		_add_player()
 
@@ -185,7 +185,7 @@ func start_run() -> void:
 	water.refill()
 	field.forget_pings()
 	_until_ping = 0.0
-	clock.start()
+	clock.start(stats.toughness())
 	if _input != null:
 		_input.active = true
 		touch.set_playing(true)
@@ -257,8 +257,11 @@ func _on_ghost_touched() -> void:
 
 func _on_caught(by: Hunter) -> void:
 	times_caught += 1
-	var lost := clock.lose_share(hunter_tuning.water_lost)
 	hoarder.push(by.global_position.direction_to(hoarder.global_position) * 16.0)
+	if clock.absorb_hit():
+		hud.say("Caught, but tough enough: lost nothing")
+		return
+	var lost := clock.lose_share(hunter_tuning.water_lost)
 	hud.say("Caught: lost %d water" % roundi(lost))
 
 

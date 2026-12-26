@@ -2,7 +2,7 @@ extends GutTest
 ## Sends real device events through the engine, so a broken input map cannot pass.
 
 ## The on and off switches and the one for all of them come before the sliders.
-const SWITCH_ROWS := 9
+const SWITCH_ROWS := 11
 
 var _phase: HoarderPhase
 
