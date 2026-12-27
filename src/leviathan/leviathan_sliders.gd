@@ -18,6 +18,8 @@ const SLIDERS: Array[Array] = [
 	[&"camera_lead", "Camera: turns to where you aim", 0.0, 1.0, 0.05],
 	[&"bank_degrees", "Camera: lean in turns (degrees)", 0.0, 40.0, 1.0],
 	[&"hearing", "Hearing (times normal)", 0.2, 3.0, 0.05],
+	[&"speed_cost", "Hearing: share lost at top speed", 0.0, 1.0, 0.05],
+	[&"speed_curve", "Hearing: curve (1 is even)", 0.5, 4.0, 0.1],
 	[&"rumble_reach", "Rumble: shows rock within, at top speed", 0.0, 400.0, 10.0],
 	[&"rumble_brightness", "Rumble: brightness", 0.0, 1.5, 0.05],
 	[&"hoarder_ping_reach", "Hoarder pings: light within (units)", 20.0, 400.0, 10.0],

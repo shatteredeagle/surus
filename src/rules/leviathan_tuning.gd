@@ -27,6 +27,12 @@ extends SwimTuning
 @export_group("Hearing")
 ## How far it hears, as a multiple of how far each noise carries.
 @export var hearing := 1.0
+## Share of its hearing that top speed takes away. Zero turns the effect off.
+@export var speed_cost := 0.65
+## Above 1, slow swimming costs little.
+@export var speed_curve := 1.5
+## How fast hearing follows the speed.
+@export var speed_response := 1.5
 ## Faint light on everything near the camera. Normally only sound shows the world.
 @export var ambient_brightness := 0.0
 ## Its own rumble shows rock this far away, at rest and at top speed.
@@ -43,7 +49,7 @@ extends SwimTuning
 @export var hoarder_ping_reach := 130.0
 @export var hoarder_wait_shortest := 6.0
 @export var hoarder_wait_longest := 10.0
-@export var ping_heard_farther := 6.0
+@export var ping_heard_farther := 10.0
 @export var ping_speed := 90.0
 @export var echo_fade := 4.0
 

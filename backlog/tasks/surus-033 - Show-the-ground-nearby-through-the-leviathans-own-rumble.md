@@ -5,11 +5,11 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-25T21:10:31Z'
-updated_date: '2026-12-26T21:49:14Z'
+updated_date: '2026-12-27T00:25:25Z'
 field_updated_at:
   status: '2026-12-26T21:49:14.388Z'
   assignee: '2026-12-26T21:40:56.436Z'
-  content: '2026-12-26T21:49:14.388Z'
+  content: '2026-12-27T00:25:25.957Z'
 labels:
   - leviathan
   - sound-sense
@@ -79,6 +79,8 @@ Built together: food fields that hum, one shared listener type for eyes and ears
 
 <!-- SECTION:NOTES:BEGIN -->
 Default, not yet the owner's choice. A turn away from rock needs 82 units at top speed and the rumble shows 176; at 30 percent thrust 32 and 94.
+
+2026-12-27: the owner keeps this.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

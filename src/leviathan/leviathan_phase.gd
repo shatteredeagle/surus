@@ -29,6 +29,7 @@ var food := FeedingGround.new()
 var camera_rig := FollowCamera.new()
 var panel := TuningPanel.new()
 var hud := LeviathanHud.new()
+var rush_cue := RushCue.new()
 var hoarders: Array[NoiseMaker] = []
 ## Only there when a person plays.
 var touch: TouchControls
@@ -76,6 +77,7 @@ func _ready() -> void:
 	var audio := NoiseAudio.new()
 	add_child(audio)
 	audio.setup(bus, ears, leviathan)
+	add_child(rush_cue)
 	add_child(hud)
 	hud.setup()
 	hud.show_hint(InputHints.swimming("", OS.has_feature("web")))
@@ -95,6 +97,7 @@ func _physics_process(delta: float) -> void:
 	field.pings_light_rock = tuning.pings_light_rock
 	_keep_hoarders()
 	var share := leviathan.speed_share()
+	ears.rush.tick(delta, share, tuning.speed_response)
 	hunger.tick(delta, share)
 	if not hunger.is_running():
 		return
@@ -104,10 +107,11 @@ func _physics_process(delta: float) -> void:
 		_eat()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if _input != null and _input.active and not _input.is_touching():
 		leviathan.controls.mouth = Input.is_action_pressed(&"ping")
 	_show_rumble()
+	rush_cue.show_lost(1.0 - ears.speed_share_left(), delta)
 	leviathan.show_effort()
 	world.show_near(leviathan.global_position)
 	_ear.global_transform = Transform3D(
@@ -126,6 +130,7 @@ func live_again() -> void:
 	camera_rig.snap()
 	food.grow()
 	field.forget_pings()
+	ears.rush.reset()
 	hud.start()
 	hunger.start()
 	leviathan.set_physics_process(true)

@@ -106,6 +106,24 @@ static func _dig(time: float, noise: float) -> float:
 	return (scrape + growl) * sin(PI * time / 0.55) * 0.8
 
 
+## Endless rushing sand. The end is blended into the start, so the loop has no click.
+static func rushing() -> AudioStreamWAV:
+	var stream := _render(4.0, func(_time: float, noise: float) -> float: return noise * 0.8)
+	var data := stream.data
+	var blend := RATE / 2
+	var length := data.size() / 2 - blend
+	for index: int in blend:
+		var part := float(index) / blend
+		var start := data.decode_s16(index * 2) * sqrt(part)
+		var end := data.decode_s16((length + index) * 2) * sqrt(1.0 - part)
+		data.encode_s16(index * 2, clampi(roundi(start + end), -32768, 32767))
+	data.resize(length * 2)
+	stream.data = data
+	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	stream.loop_end = length
+	return stream
+
+
 static func _render(seconds: float, wave: Callable) -> AudioStreamWAV:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 1

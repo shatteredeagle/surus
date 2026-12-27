@@ -1,4 +1,5 @@
 ---
+updated_date: '2026-12-27T00:25:25Z'
 id: decision-008
 title: Light up whatever makes noise for the leviathan
 date: '2026-12-26T21:40:55Z'
@@ -19,7 +20,7 @@ Anything that emits noise lights up for the leviathan. Silent things stay dark.
 ## Consequences
 
 <!-- SECTION:CONSEQUENCES:BEGIN -->
-One rule covers food, creatures, machines and hoarders. Silent rock needs another warning. As defaults to judge in SURUS-039, not decided: the leviathan's own rumble shows rock close by, and hoarder pings light what they reach. Each has a switch.
+One rule covers food, creatures, machines and hoarders. Silent rock needs another warning. The owner tried both answers built for that and keeps them: the leviathan's own rumble shows rock close by, and hoarder pings light what they reach. The switches stay for comparing.
 <!-- SECTION:CONSEQUENCES:END -->
 
 ## Alternatives

@@ -1,12 +1,15 @@
 ---
 id: SURUS-031
 title: Make speed cost hearing
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - '@claude'
 created_date: '2026-12-25T21:10:30Z'
-updated_date: '2026-12-25T22:28:11Z'
+updated_date: '2026-12-27T00:38:48Z'
 field_updated_at:
-  content: '2026-12-25T22:28:11.394Z'
+  status: '2026-12-27T00:38:48.936Z'
+  assignee: '2026-12-27T00:25:25.735Z'
+  content: '2026-12-27T00:38:48.936Z'
 labels:
   - leviathan
   - sound-sense
@@ -21,6 +24,13 @@ ordinal: 31000
 workflow_history:
   - at: '2026-12-25T21:10:31Z'
     status: To Do
+  - at: '2026-12-27T00:25:25Z'
+    from: To Do
+    status: In Progress
+  - at: '2026-12-27T00:38:48Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [1, 2, 3, 4, 5], dod: [1, 2, 3, 4, 5]}
 ---
 
 ## Description
@@ -41,18 +51,36 @@ A fast leviathan gets to its meal earlier, but a slow one knows where the meal a
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Hearing range shrinks smoothly as speed rises, following a curve in the data file, and returns when slowing
-- [ ] #2 What is seen and what is heard use the same range, checked in a test
-- [ ] #3 The player can see and hear the loss as it happens, without reading a number
-- [ ] #4 The cue does not flicker at a steady speed
-- [ ] #5 Strength is a live slider, and zero turns the effect off fully
+- [x] #1 Hearing range shrinks smoothly as speed rises, following a curve in the data file, and returns when slowing
+- [x] #2 What is seen and what is heard use the same range, checked in a test
+- [x] #3 The player can see and hear the loss as it happens, without reading a number
+- [x] #4 The cue does not flicker at a steady speed
+- [x] #5 Strength is a live slider, and zero turns the effect off fully
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 tools/check.sh passes locally (format, lint, import, full GUT suite) and CI is green on the pushed commit
-- [ ] #2 Game rules live in node-free scripts under src/rules with GUT tests; tunable numbers live in data files, not code
-- [ ] #3 Anything visible was run and looked at (tools/capture.sh or a real play session), not only tested headless
-- [ ] #4 Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade
-- [ ] #5 Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names
+- [x] #1 tools/check.sh passes locally (format, lint, import, full GUT suite) and CI is green on the pushed commit
+- [x] #2 Game rules live in node-free scripts under src/rules with GUT tests; tunable numbers live in data files, not code
+- [x] #3 Anything visible was run and looked at (tools/capture.sh or a real play session), not only tested headless
+- [x] #4 Techniques were checked against established practice; anything homemade is named in the notes and labelled homemade
+- [x] #5 Code and player-facing text use original names only (mote, hoarder, leviathan), no Dune names
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+SpeedHearing rule from smoothed speed; LeviathanEars applies it, so eyes and ears share it; dark streaked edges and a rushing sound as cue; slider; scripted lives at several speeds.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Top speed leaves 35 percent of hearing, along a curve of 1.5. Scripted lives, 8 of each, average seconds and motes a minute. Steady thrust 0.35: 332 and 164. 0.5: 316 and 214. 0.75: 185 and 232. 1.0: 131 and 257. Slowing to choose the next meal and then swimming at 0.5: 398 and 237; at 0.75: 312 and 212; at 1.0: 306 and 266. So stopping to listen pays at every speed. The steady 0.75 player lived 320 seconds before this card. The rushing sound was not listened to by a person.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Speed drowns out the world, for eyes and ears alike, with dark streaked edges and a rush of sand as the sign.
+<!-- SECTION:FINAL_SUMMARY:END -->

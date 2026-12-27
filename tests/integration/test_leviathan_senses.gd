@@ -155,3 +155,57 @@ func test_the_rumble_reaches_past_the_room_a_turn_needs() -> void:
 		assert_gt(reach, needed * 1.3)
 	Engine.time_scale = 1.0
 	Engine.physics_ticks_per_second = TICKS
+
+
+func _playing() -> int:
+	return (
+		_phase
+		. find_children("*", "AudioStreamPlayer3D", true, false)
+		. filter(
+			func(voice: AudioStreamPlayer3D) -> bool: return voice.stream != null and voice.playing
+		)
+		. size()
+	)
+
+
+func _stop_voices() -> void:
+	for voice: Node in _phase.find_children("*", "AudioStreamPlayer3D", true, false):
+		(voice as AudioStreamPlayer3D).stop()
+
+
+func test_at_speed_a_distant_thing_is_neither_seen_nor_heard() -> void:
+	var maker := _maker("Creature")
+	var body := maker.get_child(0) as EchoBody
+	maker.set_physics_process(false)
+	_phase.food.set_physics_process(false)
+	var far := _phase.leviathan.global_position + Vector3(maker.reach * 0.6, 0, 0)
+	for fast: bool in [false, true]:
+		_phase.ears.rush.tick(100.0, 1.0 if fast else 0.0, 1.0)
+		body.set_instance_shader_parameter(&"own_noise", Vector2(-1000, 0))
+		_stop_voices()
+		_phase.bus.make(maker.kind, far, maker.reach, 1.0, maker.get_instance_id())
+		assert_eq(_lit(body), not fast)
+		assert_eq(_playing(), 0 if fast else 1, "ears agree with eyes")
+
+
+func test_the_cue_rises_with_speed_and_is_steady_at_a_steady_speed() -> void:
+	await wait_process_frames(3)
+	assert_lt(_phase.rush_cue.strength(), 0.01)
+	var quiet := _phase.rush_cue.volume_db()
+	(_phase.get("_input") as PlayerInput).active = false
+	Engine.time_scale = 4.0
+	Engine.physics_ticks_per_second = TICKS * 4
+	_phase.leviathan.controls.thrust = 1.0
+	await wait_physics_frames(14 * TICKS)
+	var strength := _phase.rush_cue.strength()
+	assert_gt(strength, 0.6)
+	assert_gt(_phase.rush_cue.volume_db(), quiet + 20.0)
+	for _look: int in 30:
+		await wait_physics_frames(2)
+		assert_almost_eq(_phase.rush_cue.strength(), strength, 0.01, "no flicker")
+	Engine.time_scale = 1.0
+	Engine.physics_ticks_per_second = TICKS
+	_phase.panel.slider(&"speed_cost").value = 0.0
+	await wait_physics_frames(3)
+	await wait_process_frames(2)
+	assert_eq(_phase.rush_cue.strength(), 0.0)

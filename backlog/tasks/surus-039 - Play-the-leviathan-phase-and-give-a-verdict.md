@@ -5,9 +5,9 @@ status: To Do
 assignee:
   - '@owner'
 created_date: '2026-12-25T21:10:33Z'
-updated_date: '2026-12-26T14:22:59Z'
+updated_date: '2026-12-27T00:29:44Z'
 field_updated_at:
-  content: '2026-12-26T14:22:59.657Z'
+  content: '2026-12-27T00:29:44.186Z'
 labels:
   - needs-owner
   - leviathan
@@ -67,3 +67,9 @@ If it fails, new cards change this phase before any other work goes on.
 - [ ] #3 The verdict is pass or fail, in the owner's own words, with the build commit it applies to
 - [ ] #4 Each problem has a card or a recorded reason for none, and tuned values are in the data files, before SURUS-040 starts
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Already liked by the owner: distant rock shimmering into outline when far-off hoarders ping (SURUS-032).
+<!-- SECTION:NOTES:END -->

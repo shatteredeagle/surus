@@ -5,11 +5,11 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-25T21:10:31Z'
-updated_date: '2026-12-26T21:49:14Z'
+updated_date: '2026-12-27T00:29:44Z'
 field_updated_at:
   status: '2026-12-26T21:49:14.288Z'
   assignee: '2026-12-26T21:40:56.144Z'
-  content: '2026-12-26T21:49:14.288Z'
+  content: '2026-12-27T00:29:44.109Z'
 labels:
   - leviathan
   - sound-sense
@@ -80,6 +80,10 @@ Built together: food fields that hum, one shared listener type for eyes and ears
 
 <!-- SECTION:NOTES:BEGIN -->
 Default, not yet the owner's choice. Two switches: the hoarders, and whether their pings light the world. Play note, by scripted player and not by a person: a leviathan that goes only to food lit by a ping in the last 12 seconds lived 161 seconds on average over six lives, against 320 when hearing all food and 100 when blind.
+
+2026-12-27: the owner keeps this.
+
+Owner, 2026-12-27, while playing: rocks sometimes light up in the distance, and "that's *really* cool visual of the outline of something shimmering in the distance". Taken to be these pings. Protect this look when changing pings, rock or hearing. Pings now carry 10 times their reach to the eye, not 6, so that they still show while swimming fast (SURUS-031).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
