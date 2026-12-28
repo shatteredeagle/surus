@@ -5,16 +5,15 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-25T21:10:30Z'
-updated_date: '2026-12-28T23:50:29Z'
+updated_date: '2026-12-28T23:54:57Z'
 field_updated_at:
   status: '2026-12-28T23:50:29.129Z'
   assignee: '2026-12-28T23:24:46.869Z'
+  labels: '2026-12-28T23:54:57.764Z'
   content: '2026-12-28T23:50:29.129Z'
-  labels: '2026-12-28T23:50:29.242Z'
 labels:
   - leviathan
-  - SURUS-028
-  - '''Design doc section: The three phases'''
+  - proposed
   - homemade
 milestone: m-2
 dependencies:
