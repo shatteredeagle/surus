@@ -117,7 +117,8 @@ func _process(delta: float) -> void:
 	_ear.global_transform = Transform3D(
 		camera_rig.camera().global_basis.orthonormalized(), leviathan.global_position
 	)
-	hud.show_energy(hunger.energy / maxf(hunger_tuning.full_energy, 0.01), hunger.seconds)
+	camera_rig.zoom = leviathan.size
+	hud.show_energy(hunger, leviathan.speed_share())
 
 
 ## Starts a new life, with the food somewhere else.
@@ -127,6 +128,7 @@ func live_again() -> void:
 	eaten = 0
 	leviathan.restart(LeviathanWorld.START, Vector3.FORWARD)
 	leviathan.controls.mouth = false
+	camera_rig.zoom = 1.0
 	camera_rig.snap()
 	food.grow()
 	field.forget_pings()
@@ -148,21 +150,31 @@ func toggle_tuning() -> void:
 
 
 func _eat() -> void:
-	var energy := food.feed(leviathan.mouth(), tuning.mouth_reach)
+	var energy := food.feed(leviathan.mouth(), leviathan.mouth_reach())
 	if energy <= 0.0:
 		return
-	hunger.eat(energy)
+	_grow(hunger.eat(energy))
 	eaten += roundi(energy / maxf(food_tuning.mote_energy, 0.001))
 	if _until_gulp <= 0.0:
 		_until_gulp = GULP_SECONDS
 		bus.make(NoiseEvent.Kind.GULP, leviathan.mouth(), 120.0, 0.5, leviathan.get_instance_id())
 
 
+## Food past a full reserve makes it larger, and hungrier.
+func _grow(surplus: float) -> void:
+	if surplus <= 0.0:
+		return
+	if hunger.size == 1.0:
+		hud.say("Full. Eating more makes you grow, and a bigger body starves sooner")
+	hunger.size = Growth.next_size(hunger.size, surplus, tuning.growth_rate, tuning.largest_size)
+	leviathan.grow_to(hunger.size)
+
+
 func _on_starved(seconds: float) -> void:
 	leviathan.velocity = Vector3.ZERO
 	leviathan.set_physics_process(false)
 	panel.hide()
-	hud.end(seconds, eaten)
+	hud.end(seconds, eaten, hunger.size)
 	if _input != null:
 		_input.active = false
 		touch.set_playing(false)
@@ -215,6 +227,7 @@ func _add_player() -> void:
 	_input.device_changed.connect(_on_device_changed)
 	touch = TouchControls.new()
 	add_child(touch)
+	touch.tuning_place = Vector2(70, 42)
 	touch.setup(panel, ["Mouth", "", ""])
 	_input.setup(leviathan, tuning, panel)
 	_input.tuning_pressed.connect(toggle_tuning)

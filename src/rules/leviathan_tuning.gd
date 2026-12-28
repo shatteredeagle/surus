@@ -24,6 +24,11 @@ extends SwimTuning
 ## For comparing: eats without holding the button.
 @export var mouth_always_open := false
 
+@export_group("Growth")
+## Size gained for each unit of energy eaten beyond a full reserve.
+@export var growth_rate := 0.01
+@export var largest_size := 2.5
+
 @export_group("Hearing")
 ## How far it hears, as a multiple of how far each noise carries.
 @export var hearing := 1.0

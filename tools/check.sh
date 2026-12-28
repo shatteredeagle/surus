@@ -47,7 +47,8 @@ fi
 step "Ten minutes of scripted play"
 tools/soak.sh 10
 step "Leviathan lives"
-tools/leviathan_lives.sh 2
+# This player slows down to listen, which is the skill the game asks for.
+tools/leviathan_lives.sh 2 0.75 pause
 step "Test players finish short games"
 tools/bots.sh --seeds 1 --minutes 1 --only all --out build/bots-check
 printf '\nAll checks passed.\n'

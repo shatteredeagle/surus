@@ -209,3 +209,36 @@ func test_the_cue_rises_with_speed_and_is_steady_at_a_steady_speed() -> void:
 	await wait_physics_frames(3)
 	await wait_process_frames(2)
 	assert_eq(_phase.rush_cue.strength(), 0.0)
+
+
+func test_eating_when_full_grows_everything_and_a_new_life_is_small() -> void:
+	(_phase.get("_input") as PlayerInput).active = false
+	var leviathan := _phase.leviathan
+	_phase.hunger.energy = 50.0
+	_phase.food.fields[0].food.center = leviathan.global_position
+	leviathan.controls.mouth = true
+	await wait_physics_frames(40)
+	assert_gt(_phase.eaten, 0)
+	assert_eq(_phase.hunger.size, 1.0, "hungry food only feeds")
+	var mouth := leviathan.mouth_reach()
+	var loss := _phase.hunger.drain_rate(0.5)
+	_phase.call("_grow", 80.0)
+	await wait_physics_frames(1)
+	assert_lt(leviathan.size, 1.1, "it swells and does not jump")
+	Engine.time_scale = 4.0
+	Engine.physics_ticks_per_second = TICKS * 4
+	await wait_physics_frames(6 * TICKS)
+	Engine.time_scale = 1.0
+	Engine.physics_ticks_per_second = TICKS
+	await wait_process_frames(2)
+	assert_almost_eq(leviathan.size, 1.8, 0.01)
+	assert_gt(leviathan.mouth_reach(), mouth * 1.7)
+	assert_almost_eq(_phase.camera_rig.zoom, leviathan.size, 0.01)
+	assert_gt(_phase.hunger.drain_rate(0.5), loss * 1.7)
+	var energy := _phase.hud.get("_energy") as EnergyBar
+	assert_gt(energy.loss_width(), 1.0, "the bar shows what hunger takes")
+	_phase.hunger.energy = 0.001
+	await wait_physics_frames(3)
+	_phase.live_again()
+	assert_eq(leviathan.size, 1.0)
+	assert_eq(_phase.hunger.size, 1.0)

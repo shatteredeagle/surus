@@ -8,9 +8,9 @@ extends Resource
 @export var drain_at_rest := 0.5
 ## Added at full speed. It grows with the square of speed, so rushing costs far more.
 @export var drain_at_speed := 1.2
-## Drain is multiplied by size to this power. Below 1, a larger body burns more in all but
-## less for its size, as animals do.
-@export var size_power := 0.75
+## Drain is multiplied by size to this power. Above 1, a larger body empties its reserve
+## sooner. That is the price of growing.
+@export var size_power := 1.25
 ## How much of the first drain is added with each second lived. This ends most lives.
 @export var drain_growth := 0.0043
 ## No life is longer than this many seconds, however much it eats.

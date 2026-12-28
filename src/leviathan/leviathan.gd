@@ -7,8 +7,12 @@ const RADIUS := 3.2
 const PARTS := 26
 ## The mouth opens in a third of a second.
 const GAPE_SPEED := 3.0
+## How fast the body catches up with its new size.
+const SWELL := 1.2
 
 var path: BodyPath
+## Size of the body, as a multiple of the size it starts with. It follows [method grow_to].
+var size := 1.0
 
 var _tuning: LeviathanTuning
 var _yaw := 0.0
@@ -17,6 +21,8 @@ var _pitch := 0.0
 var _spin := Vector2.ZERO
 var _parts: Array[EchoBody] = []
 var _lips: EchoBody
+var _shape := SphereShape3D.new()
+var _wanted_size := 1.0
 ## How far the mouth is open, from 0 to 1.
 var _gape := 0.0
 
@@ -27,11 +33,10 @@ func setup(tuning: LeviathanTuning, material: Material) -> void:
 	collision_layer = Layers.LEVIATHAN
 	collision_mask = Layers.ROCK
 	var shape := CollisionShape3D.new()
-	var sphere := SphereShape3D.new()
-	sphere.radius = RADIUS
-	shape.shape = sphere
+	_shape.radius = RADIUS
+	shape.shape = _shape
 	add_child(shape)
-	path = BodyPath.new(tuning.body_length)
+	path = BodyPath.new(tuning.body_length * tuning.largest_size)
 	path.restart(global_position, heading)
 	_build_body(material)
 	_place_parts()
@@ -39,6 +44,8 @@ func setup(tuning: LeviathanTuning, material: Material) -> void:
 
 func _physics_process(delta: float) -> void:
 	_steer(delta)
+	size = lerpf(size, _wanted_size, 1.0 - exp(-SWELL * delta))
+	_shape.radius = radius()
 	var open := controls.mouth or _tuning.mouth_always_open
 	_gape = move_toward(_gape, 1.0 if open else 0.0, delta * GAPE_SPEED)
 	velocity = BurrowMotion.step_velocity(
@@ -53,15 +60,18 @@ func _physics_process(delta: float) -> void:
 	)
 	move_and_slide()
 	# It cannot leave the sand yet. Breaking through the dunes is SURUS-035.
-	if position.y > -RADIUS:
-		position.y = -RADIUS
+	if position.y > -radius():
+		position.y = -radius()
 		velocity.y = minf(velocity.y, 0.0)
 	path.move_head(global_position)
 	_place_parts()
 
 
-## Puts it still at a place, stretched out straight behind its head.
+## Puts it still at a place, small again and stretched out straight behind its head.
 func restart(place: Vector3, way: Vector3) -> void:
+	size = 1.0
+	_wanted_size = 1.0
+	_shape.radius = RADIUS
 	global_position = place
 	velocity = Vector3.ZERO
 	controls.aim(way)
@@ -73,13 +83,27 @@ func restart(place: Vector3, way: Vector3) -> void:
 	_place_parts()
 
 
+## The body swells to this size over the next seconds.
+func grow_to(new_size: float) -> void:
+	_wanted_size = new_size
+
+
+func radius() -> float:
+	return RADIUS * size
+
+
+## How far from the middle of the mouth it eats.
+func mouth_reach() -> float:
+	return _tuning.mouth_reach * size
+
+
 func is_mouth_open() -> bool:
 	return _gape > 0.5
 
 
 ## Middle of the open mouth, a little ahead of the head.
 func mouth() -> Vector3:
-	return global_position + heading * RADIUS
+	return global_position + heading * radius()
 
 
 func speed_share() -> float:
@@ -138,22 +162,22 @@ func _build_body(material: Material) -> void:
 
 
 func _place_parts() -> void:
-	var spacing := _tuning.body_length / PARTS
+	var spacing := _tuning.body_length * size / PARTS
 	for index: int in PARTS:
 		var back := index * spacing
 		var place := path.at(back)
 		var ahead := path.at(back - spacing) if index > 0 else place + heading * spacing
 		var along := index / float(PARTS - 1)
-		var width := RADIUS * lerpf(1.0, 0.2, pow(along, 1.8)) * (0.85 if index == 0 else 1.0)
+		var width := radius() * lerpf(1.0, 0.2, pow(along, 1.8)) * (0.85 if index == 0 else 1.0)
 		var way := ahead - place
 		if way.is_zero_approx() or way.cross(Vector3.UP).is_zero_approx():
 			way = heading
 		var basis_now := Basis.looking_at(way, Vector3.UP)
-		var size := Vector3(width, width, maxf(spacing * 0.8, width * 0.55))
-		_parts[index].global_transform = Transform3D(basis_now.scaled_local(size), place)
+		var shape := Vector3(width, width, maxf(spacing * 0.8, width * 0.55))
+		_parts[index].global_transform = Transform3D(basis_now.scaled_local(shape), place)
 	# The lips spread as far as the mouth reaches, so the player sees what it will take.
 	var face := _parts[0].global_basis.orthonormalized() * Basis(Vector3.RIGHT, PI / 2.0)
-	var spread := lerpf(RADIUS * 0.8, _tuning.mouth_reach, _gape)
+	var spread := lerpf(radius() * 0.8, mouth_reach(), _gape)
 	_lips.global_transform = Transform3D(
-		face.scaled_local(Vector3(spread, RADIUS, spread)), mouth()
+		face.scaled_local(Vector3(spread, radius(), spread)), mouth()
 	)

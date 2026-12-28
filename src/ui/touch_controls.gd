@@ -13,6 +13,9 @@ const STICK_AREA := Vector2(250, 200)
 ## The left stick only goes up. The other ways need an action that does nothing.
 const UNUSED := &"touch_unused"
 
+## Middle of the tuning button. The hoarder has text in the corner.
+var tuning_place := Vector2(340, 42)
+
 var _panel: TuningPanel
 var _burrow := VirtualJoystick.new()
 var _steer := VirtualJoystick.new()
@@ -91,7 +94,7 @@ func _lay_out() -> void:
 	_ping.position = screen + Vector2(-305, -62)
 	_dash.position = screen + Vector2(-300, -160)
 	_listen.position = screen + Vector2(-210, -275)
-	_tuning.position = Vector2(340, 42)
+	_tuning.position = tuning_place
 
 
 ## A stick hidden under a thumb would stay pushed, and only a new size makes it let go.

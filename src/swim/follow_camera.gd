@@ -3,6 +3,9 @@ extends Node3D
 ## Follows from behind, leans a little into turns, and always settles back to a level horizon.
 ## The spring arm is Godot's standard way to keep a camera out of walls.
 
+## Moves everything farther back for a larger body.
+var zoom := 1.0
+
 var _swimmer: Swimmer
 var _tuning: SwimTuning
 var _arm := SpringArm3D.new()
@@ -41,15 +44,15 @@ func _physics_process(delta: float) -> void:
 	global_position = global_position.lerp(_swimmer.global_position, minf(follow * 2.5, 1.0))
 	var wanted := Basis.looking_at(_way(), Vector3.UP).get_rotation_quaternion()
 	_arm.quaternion = _arm.quaternion.slerp(wanted, follow)
-	_arm.spring_length = _tuning.camera_distance
+	_arm.spring_length = _tuning.camera_distance * zoom
 
 	var back := _arm.global_basis.z
 	var place := _arm.global_position + back * _arm.get_hit_length()
-	var room := _arm.get_hit_length() / maxf(_tuning.camera_distance, 0.01)
-	var height := _tuning.camera_height * lerpf(room, 1.0, _tuning.camera_height_kept)
+	var room := _arm.get_hit_length() / maxf(_tuning.camera_distance * zoom, 0.01)
+	var height := _tuning.camera_height * zoom * lerpf(room, 1.0, _tuning.camera_height_kept)
 	place.y = minf(place.y + _room_above(place, height), -_tuning.camera_below_surface)
 	_camera.global_position = place
-	var ahead := _swimmer.global_position - back * _tuning.camera_look_ahead
+	var ahead := _swimmer.global_position - back * _tuning.camera_look_ahead * zoom
 	if not (ahead - place).cross(Vector3.UP).is_zero_approx():
 		_camera.look_at(ahead, Vector3.UP)
 	# Lean follows the turn, so it is zero again as soon as the turn ends.

@@ -57,6 +57,16 @@ func reserve() -> float:
 	return _tuning.full_energy * size * (1.0 - pow(age, AGEING))
 
 
+## What a new body of size 1 can hold.
+func full_at_start() -> float:
+	return maxf(_tuning.full_energy, 0.01)
+
+
+## Energy left as a share of what the body can hold.
+func share() -> float:
+	return clampf(energy / maxf(reserve(), 0.01), 0.0, 1.0)
+
+
 ## Energy lost each second at a share of top speed.
 func drain_rate(speed_share: float) -> float:
 	var effort := _tuning.drain_at_rest + _tuning.drain_at_speed * speed_share * speed_share
@@ -78,6 +88,10 @@ func tick(delta: float, speed_share: float) -> void:
 	starved.emit(seconds)
 
 
-func eat(food: float) -> void:
-	if _running:
-		energy = minf(energy + maxf(food, 0.0), reserve())
+## Returns the food that no longer fitted.
+func eat(food: float) -> float:
+	if not _running:
+		return 0.0
+	var wanted := energy + maxf(food, 0.0)
+	energy = minf(wanted, reserve())
+	return wanted - energy

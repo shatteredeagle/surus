@@ -7,6 +7,8 @@ signal leave_asked
 
 ## Presses are ignored this long, so that a held button does not skip the screen.
 const GUARD := 0.7
+## The bar marks the energy that hunger takes in this many seconds.
+const LOOK_AHEAD := 10.0
 
 var _energy := EnergyBar.new()
 var _hint := Label.new()
@@ -45,8 +47,12 @@ func setup() -> void:
 	_build_over()
 
 
-func show_energy(share: float, seconds: float) -> void:
-	if _energy.show_share(share, seconds):
+## A larger body has a longer bar.
+func show_energy(hunger: HungerClock, speed_share: float) -> void:
+	_energy.show_room(hunger.reserve() / hunger.full_at_start())
+	_energy.show_loss(hunger.drain_rate(speed_share) * LOOK_AHEAD / maxf(hunger.reserve(), 0.01))
+	_energy.show_title("Energy" if hunger.size < 1.05 else "Energy   size %.1f" % hunger.size)
+	if _energy.show_share(hunger.share(), hunger.seconds):
 		say("Starving")
 
 
@@ -65,10 +71,11 @@ func hint_text() -> String:
 
 
 ## Shows how the life went.
-func end(seconds: float, eaten: int) -> void:
+func end(seconds: float, eaten: int, size: float) -> void:
 	var whole := roundi(seconds)
 	_story.text = (
-		"You starved after %d:%02d, having eaten %d motes." % [whole / 60, whole % 60, eaten]
+		"You starved after %d:%02d, having eaten %d motes. Size %.1f."
+		% [whole / 60, whole % 60, eaten, size]
 	)
 	_over.show()
 	_guard = GUARD

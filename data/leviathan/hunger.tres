@@ -7,6 +7,6 @@ script = ExtResource("1")
 full_energy = 100.0
 drain_at_rest = 0.5
 drain_at_speed = 1.2
-size_power = 0.75
+size_power = 1.25
 drain_growth = 0.0043
 longest_life = 600.0

@@ -2,8 +2,9 @@ extends SceneTree
 ## Lives a few leviathan lives with scripted players, faster than real time, and prints how
 ## long each lasted. The listener swims to the best food it can hear, and the blind one goes
 ## straight ahead. Fails if listening does not pay.
-## Usage: tools/leviathan_lives.sh [lives] [thrust] [pause]
+## Usage: tools/leviathan_lives.sh [lives] [thrust] [pause] [small]
 ## With "pause" the listener slows down to choose its next meal, and only then swims on.
+## With "small" it shuts its mouth at three quarters full, so it never grows.
 
 const SCENE := "res://src/leviathan/leviathan_phase.tscn"
 
@@ -11,6 +12,7 @@ var _phase: LeviathanPhase
 var _lives := 3
 var _thrust := 0.75
 var _pausing := false
+var _staying_small := false
 var _done := 0
 var _listening := true
 var _seconds: Dictionary[bool, Array] = {true: [], false: []}
@@ -26,6 +28,7 @@ func _initialize() -> void:
 	if args.size() > 1:
 		_thrust = args[1].to_float()
 	_pausing = args.has("pause")
+	_staying_small = args.has("small")
 	_phase = (load(SCENE) as PackedScene).instantiate() as LeviathanPhase
 	_phase.player_controlled = false
 	root.add_child(_phase)
@@ -38,7 +41,7 @@ func _physics_process(_delta: float) -> bool:
 	if not _phase.hunger.is_running():
 		return _finish_life()
 	var leviathan := _phase.leviathan
-	leviathan.controls.mouth = true
+	leviathan.controls.mouth = not _staying_small or _phase.hunger.share() < 0.75
 	var choosing := _listening and _pausing and _goal == null
 	leviathan.controls.thrust = 0.1 if choosing else _thrust
 	if _listening:
@@ -84,8 +87,13 @@ func _finish_life() -> bool:
 	_seconds[_listening].append(_phase.hunger.seconds)
 	print(
 		(
-			"%s: %d seconds, %d motes"
-			% ["Listening" if _listening else "Blind", _phase.hunger.seconds, _phase.eaten]
+			"%s: %d seconds, %d motes, size %.1f"
+			% [
+				"Listening" if _listening else "Blind",
+				_phase.hunger.seconds,
+				_phase.eaten,
+				_phase.hunger.size
+			]
 		)
 	)
 	_done += 1
