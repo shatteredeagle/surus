@@ -219,10 +219,13 @@ func test_eating_when_full_grows_everything_and_a_new_life_is_small() -> void:
 	leviathan.controls.mouth = true
 	await wait_physics_frames(40)
 	assert_gt(_phase.eaten, 0)
-	assert_eq(_phase.hunger.size, 1.0, "hungry food only feeds")
+	var fed := _phase.hunger.size
+	assert_gt(fed, 1.0, "every meal counts")
+	assert_lt(fed, 1.1, "but only a little")
 	var mouth := leviathan.mouth_reach()
 	var loss := _phase.hunger.drain_rate(0.5)
-	_phase.call("_grow", 80.0)
+	leviathan.controls.mouth = false
+	_phase.call("_grow", 0.0, 80.0)
 	await wait_physics_frames(1)
 	assert_lt(leviathan.size, 1.1, "it swells and does not jump")
 	Engine.time_scale = 4.0
@@ -231,7 +234,8 @@ func test_eating_when_full_grows_everything_and_a_new_life_is_small() -> void:
 	Engine.time_scale = 1.0
 	Engine.physics_ticks_per_second = TICKS
 	await wait_process_frames(2)
-	assert_almost_eq(leviathan.size, 1.8, 0.01)
+	assert_almost_eq(leviathan.size, _phase.hunger.size, 0.01)
+	assert_gt(leviathan.size, fed + 0.79)
 	assert_gt(leviathan.mouth_reach(), mouth * 1.7)
 	assert_almost_eq(_phase.camera_rig.zoom, leviathan.size, 0.01)
 	assert_gt(_phase.hunger.drain_rate(0.5), loss * 1.7)

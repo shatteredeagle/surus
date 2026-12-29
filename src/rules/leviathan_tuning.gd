@@ -25,8 +25,10 @@ extends SwimTuning
 @export var mouth_always_open := false
 
 @export_group("Growth")
-## Size gained for each unit of energy eaten beyond a full reserve.
-@export var growth_rate := 0.01
+## Size gained for each unit of energy eaten. Tiny, so that overeating stays what matters.
+@export var growth_rate := 0.0005
+## Added for each unit eaten beyond a full reserve.
+@export var growth_bonus := 0.01
 @export var largest_size := 2.5
 
 @export_group("Hearing")

@@ -4,7 +4,7 @@ extends SceneTree
 ## straight ahead. Fails if listening does not pay.
 ## Usage: tools/leviathan_lives.sh [lives] [thrust] [pause] [small]
 ## With "pause" the listener slows down to choose its next meal, and only then swims on.
-## With "small" it shuts its mouth at three quarters full, so it never grows.
+## With "small" it shuts its mouth at three quarters full, so it hardly grows.
 
 const SCENE := "res://src/leviathan/leviathan_phase.tscn"
 

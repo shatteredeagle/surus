@@ -39,6 +39,7 @@ var _input: PlayerInput
 var _ear := AudioListener3D.new()
 var _rng := RandomNumberGenerator.new()
 var _until_swim_noise := 0.0
+var _overeaten := false
 var _until_gulp := 0.0
 
 
@@ -133,6 +134,7 @@ func live_again() -> void:
 	food.grow()
 	field.forget_pings()
 	ears.rush.reset()
+	_overeaten = false
 	hud.start()
 	hunger.start()
 	leviathan.set_physics_process(true)
@@ -153,20 +155,19 @@ func _eat() -> void:
 	var energy := food.feed(leviathan.mouth(), leviathan.mouth_reach())
 	if energy <= 0.0:
 		return
-	_grow(hunger.eat(energy))
+	_grow(energy, hunger.eat(energy))
 	eaten += roundi(energy / maxf(food_tuning.mote_energy, 0.001))
 	if _until_gulp <= 0.0:
 		_until_gulp = GULP_SECONDS
 		bus.make(NoiseEvent.Kind.GULP, leviathan.mouth(), 120.0, 0.5, leviathan.get_instance_id())
 
 
-## Food past a full reserve makes it larger, and hungrier.
-func _grow(surplus: float) -> void:
-	if surplus <= 0.0:
-		return
-	if hunger.size == 1.0:
-		hud.say("Full. Eating more makes you grow, and a bigger body starves sooner")
-	hunger.size = Growth.next_size(hunger.size, surplus, tuning.growth_rate, tuning.largest_size)
+## All food makes it a little larger, and food past a full reserve much more.
+func _grow(food_eaten: float, surplus: float) -> void:
+	if surplus > 0.0 and not _overeaten:
+		_overeaten = true
+		hud.say("Full. Overeating makes you grow fast, and a bigger body starves sooner")
+	hunger.size = Growth.next_size(hunger.size, food_eaten, surplus, tuning)
 	leviathan.grow_to(hunger.size)
 
 

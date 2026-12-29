@@ -22,11 +22,19 @@ func test_only_food_past_a_full_reserve_is_left_to_grow_on() -> void:
 	assert_eq(clock.energy, clock.reserve())
 
 
-func test_size_grows_with_surplus_up_to_a_limit_and_never_shrinks() -> void:
-	assert_eq(Growth.next_size(1.0, 0.0, 0.01, 2.5), 1.0)
-	assert_almost_eq(Growth.next_size(1.0, 10.0, 0.01, 2.5), 1.1, 0.0001)
-	assert_eq(Growth.next_size(1.0, 9999.0, 0.01, 2.5), 2.5)
-	assert_eq(Growth.next_size(3.0, 10.0, 0.01, 2.5), 3.0)
+func test_all_food_grows_a_little_and_surplus_much_more() -> void:
+	var fed := Growth.next_size(1.0, 10.0, 0.0, _tuning)
+	var overfed := Growth.next_size(1.0, 10.0, 10.0, _tuning)
+	assert_almost_eq(fed, 1.0 + 10.0 * _tuning.growth_rate, 0.0001)
+	assert_almost_eq(overfed, fed + 10.0 * _tuning.growth_bonus, 0.0001)
+	assert_gt(fed, 1.0)
+	assert_gt(overfed - 1.0, (fed - 1.0) * 10.0, "overeating is the real way to grow")
+
+
+func test_size_has_a_limit_and_never_shrinks() -> void:
+	assert_eq(Growth.next_size(1.2, 0.0, 0.0, _tuning), 1.2)
+	assert_eq(Growth.next_size(1.0, 9999.0, 9999.0, _tuning), _tuning.largest_size)
+	assert_eq(Growth.next_size(3.0, 10.0, 10.0, _tuning), 3.0)
 
 
 func test_hunger_follows_the_rule_for_size() -> void:

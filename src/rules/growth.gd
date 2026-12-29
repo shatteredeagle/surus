@@ -1,8 +1,10 @@
 class_name Growth
 extends RefCounted
-## Food becomes size only once the reserve is full, so a leviathan that stops eating in time
-## stays small.
+## All food makes the leviathan a little larger. Food beyond a full reserve adds a bonus, and
+## that is the real way to get big.
 
 
-static func next_size(size: float, surplus: float, rate: float, largest: float) -> float:
-	return maxf(size, minf(size + maxf(surplus, 0.0) * rate, largest))
+## [param food] is everything eaten, and [param surplus] the part that no longer fitted.
+static func next_size(size: float, food: float, surplus: float, tuning: LeviathanTuning) -> float:
+	var gain := maxf(food, 0.0) * tuning.growth_rate + maxf(surplus, 0.0) * tuning.growth_bonus
+	return maxf(size, minf(size + gain, tuning.largest_size))
